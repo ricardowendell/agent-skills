@@ -17,17 +17,16 @@ pre-commit:
       run: uv run ruff format --check .
     typecheck:
       run: uv run mypy .
-    security:
-      # Block on audit findings when online; skip when the index is unreachable
-      # so an offline laptop doesn't train people to bypass hooks.
-      run: |
-        if ! uv run pip-audit; then
-          if curl -sI https://pypi.org >/dev/null 2>&1; then
-            echo "Security audit reported vulnerabilities."
-            exit 1
-          fi
-          echo "Offline — skipping security audit."
-        fi
+    spell:
+      glob: "*.{py,pyi,toml,md,yml,yaml,json}"
+      # `--force-exclude` keeps the repo's ignores in charge when Lefthook
+      # passes the paths explicitly; `--sort` keeps the output stable.
+      run: typos --force-exclude --sort {staged_files}
+    secrets:
+      # Content scan of the staged diff: the filename list above cannot see a
+      # token pasted into a source file. Offline and fast; the full history
+      # scan is the `secrets` recipe, which CI runs.
+      run: gitleaks git --staged --redact --no-banner
 
 pre-push:
   commands:
@@ -35,6 +34,10 @@ pre-push:
       run: uv run pytest
     docs-check:
       run: uv run python docs_check.py
+    links:
+      # Offline: local paths and anchors only, so pre-push never depends on the
+      # network. The external URLs are checked by `just links-online` in CI.
+      run: lychee --offline --include-fragments --no-progress docs/
 
 commit-msg:
   commands:

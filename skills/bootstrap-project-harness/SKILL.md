@@ -256,6 +256,7 @@ docs/
    will be) the manager.
    - TS: install with the detected package manager — `npm install -D @commitlint/cli @commitlint/config-conventional && npx lefthook install`, `pnpm add -D … && pnpm exec lefthook install`, or `bun add -d … && bun x lefthook install` — plus `templates/ts/commitlint.config.cjs` when no commitlint config exists. Husky or pre-commit present → merge the pre-commit/pre-push commands into its config and skip the Lefthook install (diagnostic).
    - Python: `uv add --dev commitizen` (config lives in `pyproject.toml`), then install lefthook per its docs.
+   - Both hook files call `gitleaks` and `typos` from PATH at pre-commit, and `lychee` at pre-push. Confirm each with `command -v` and record its version in the completion report; if a binary is missing, drop that command and name the skip — never leave a hook that fails on a missing tool.
 7. **Staged-file config.** Nothing to add on the default path: `lefthook.yml`
    runs the formatter and linter on `{staged_files}` with `stage_fixed`, so a
    separate `lint-staged.config.mjs` would be a second tool for the same job.
@@ -263,7 +264,7 @@ docs/
    dependency), leave it in place and do not also add the Lefthook staging
    commands. Python: nothing here — `ruff` config lives in `pyproject.toml`
    (step 9).
-8. Add `justfile` from `templates/<stack>/justfile.template`. The template is the default's shape: on an existing stack, keep the project's `justfile`, add only the missing recipes, and make each recipe call the detected package manager and runner (`npm run …`, `pnpm run …`, `bun run …`) instead of the template's `bun`. **TS:** the TypeScript template carries four recipes beyond a typical project — `coverage`, `audit`, `build`, `install` — and each must be present after this step; when a recipe already exists, keep its body and add only the ones that are missing. **Python (uv):** the template has none of those four — `check` runs `pip-audit` and `fresh` is the install — so do not invent them.
+8. Add `justfile` from `templates/<stack>/justfile.template`. The template is the default's shape: on an existing stack, keep the project's `justfile`, add only the missing recipes, and make each recipe call the detected package manager and runner (`npm run …`, `pnpm run …`, `bun run …`) instead of the template's `bun`. **TS:** the template carries `coverage`, `audit`, `build`, `install` plus the gate recipes `spell`, `secrets`, `deps`, `links`, `links-online` — each must be present after this step; when a recipe already exists, keep its body and add only the ones that are missing. **Python (uv):** the template carries `spell`, `secrets`, `deps`, `links` and `links-online` but none of `coverage`, `audit`, `build`, `install` — `fresh` is the install — so do not invent them.
 9. **Deps and scripts** (**merge — never overwrite**). TS: when the repo has no
    `package.json`, add it from `templates/ts/package.json.template`; otherwise
    merge the script **keys** that template carries — `test`, `test:watch`,
@@ -291,10 +292,10 @@ docs/
     `references/typescript.md`); a limit the tool cannot express is recorded, not
     dropped. Never add a second linter. Python: `ruff check` (already configured
     in step 9).
-12. Add `docs-check`, `spec-sha`/`spec_sha` and (TS) `audit-gate.mjs` from `templates/<stack>/` (`templates/ts/audit-gate.mjs`) — the audit gate is what the hooks and CI call, so it must land with them.
+12. Add `docs-check`, `spec-sha`/`spec_sha` and (TS) `audit-gate.mjs` from `templates/<stack>/` (`templates/ts/audit-gate.mjs`) — the audit gate is what the hooks and CI call, so it must land with them. The `spell`, `secrets`, `deps` and `links*` recipes call `typos`, `gitleaks`, `osv-scanner` and `lychee`; each is a host binary, so confirm it is on PATH and report the version, or omit the recipe and record the skip.
 13. Write `docs/WORKFLOW.md` from `templates/WORKFLOW.md`, write `docs/pipeline.md` from `templates/pipeline.md.template`, and add `.opencode/opencode.json` from `templates/.opencode/opencode.json` at the repo root (**merge — never overwrite**).
 14. (Optional) TS only: add dependency-cruiser from `templates/ts/dependency-cruiser-rules.md`.
-15. (Optional) Add CI from `templates/<stack>/.github/workflows/ci.yml.template`. The template is a **shape**, not a command set: replace its setup/install/run lines with the detected runtime, package manager and runner (`actions/setup-node` + `npm ci`, `pnpm/action-setup`, or `oven-sh/setup-bun`), drop `build` for an API/backend, and if the repo already has a workflow, merge the jobs into it instead of adding a second CI file.
+15. (Optional) Add CI from `templates/<stack>/.github/workflows/ci.yml.template`. The template is a **shape**, not a command set: replace its setup/install/run lines with the detected runtime, package manager and runner (`actions/setup-node` + `npm ci`, `pnpm/action-setup`, or `oven-sh/setup-bun`), drop `build` for an API/backend, and if the repo already has a workflow, merge the jobs into it instead of adding a second CI file. When the workflow runs `just ci`, install `typos`, `gitleaks`, `osv-scanner` and `lychee` on the runner first, with exact versions; a third-party action that installs them is pinned by full commit SHA, like every other action.
 
 > Optional sidecar: `templates/ts/.nvmrc.template` (TS) or `templates/python/.python-version.template` (Python) for runtime version pinning.
 
@@ -476,8 +477,8 @@ against a Biome or Vitest repo.
 # replace the list with detection's answer: package.json, tsconfig.json, plus
 # exactly one lockfile and the formatter/linter config files it named
 for f in package.json tsconfig.json .prettierrc .oxlintrc.json; do ls "$f" 2>/dev/null || echo "MISSING $f"; done
-# the TS template's four extra recipes, plus the shared check/ci gate
-for r in check coverage audit build install; do grep -qE "^$r:" justfile && echo "OK $r" || echo "MISSING $r"; done
+# the TS template's extra recipes, plus the shared gate recipes
+for r in check coverage audit build install spell secrets deps links links-online; do grep -qE "^$r:" justfile && echo "OK $r" || echo "MISSING $r"; done
 npm run typecheck        # or pnpm run / bun run
 npm run lint             # the detected linter's script; check its own success line
 npm test                 # the detected runner's script
@@ -488,6 +489,7 @@ npm run build            # library/CLI profile only; skipped and named for an AP
 
 ```bash
 ls .python-version pyproject.toml uv.lock
+for r in check ci spell secrets deps links links-online; do grep -qE "^$r:" justfile && echo "OK $r" || echo "MISSING $r"; done
 uv run ruff check .
 uv run ruff format --check .
 uv run mypy .

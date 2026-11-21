@@ -6,11 +6,32 @@
 check:
     npm run check
 
-# check, then the audit fails closed, then docs and the optional build
-ci: check
+# check, then every closed gate: audit, lockfile scan, secrets, spelling,
+# links and the optional build
+ci: check spell secrets deps links-online
     node audit-gate.mjs --fail-on-unavailable
     npm run docs:check
     npm run build --if-present
+
+# spelling over the whole tree (the pre-commit hook checks staged files only)
+spell:
+    typos --sort
+
+# secret scan over the whole history; the hook scans only the staged diff
+secrets:
+    gitleaks git --redact --no-banner
+
+# dependency scan from the lockfile, across npm/pnpm/bun and any uv.lock
+deps:
+    osv-scanner scan source -r . --allow-no-lockfiles
+
+# offline link and anchor check; the `links-online` variant reaches the network
+links:
+    lychee --offline --include-fragments --no-progress docs/
+
+# full link check for CI: a dead external URL is only visible online
+links-online:
+    lychee --no-progress docs/
 
 # type gate (tsc --noEmit)
 typecheck:

@@ -222,6 +222,17 @@ the audit is scheduled nightly as well as run on pull requests.
 A skipped audit is never reported as a pass: local-fast prints that the audit
 did not run.
 
+### Content gates
+
+`typos` checks staged files at pre-commit and the whole tree in CI; a false
+positive is fixed in `_typos.toml`, never by `--no-verify`. `lychee --offline`
+at pre-push resolves local paths and anchors only; the network pass
+(`links-online`) belongs to CI, where a dead external URL is a red build.
+`gitleaks` scans the staged diff at pre-commit and the full history in CI; a
+real hit is rotated, never baselined. These four binaries (`typos`, `gitleaks`,
+`osv-scanner`, `lychee`) are host tools, not `devDependencies`, so a result that
+depends on one reports its version.
+
 ### Pins and frozen installs
 
 - Exact versions in `devDependencies`; a committed `package-lock.json`;
@@ -241,9 +252,9 @@ did not run.
 
 | Tier | Checks | Skipped, and named |
 | --- | --- | --- |
-| local-fast (pre-commit) | `format:check`, `lint`, `typecheck`, `test` on changed files | audit, build, coverage |
-| pre-push | the above plus `build` | coverage and the security scans |
-| PR | `npm ci`, `check`, audit, OSV, CodeQL, Gitleaks; Node 24 and the 22.18 floor | the release tag |
+| local-fast (pre-commit) | `format:check`, `lint`, `typecheck`, `test` on changed files; `typos` and `gitleaks --staged` on the same files | audit, build, coverage, links |
+| pre-push | the above plus `build`, `docs:check` and `lychee --offline` | coverage and the network scans |
+| PR | `npm ci`, `check`, audit, OSV, CodeQL, Gitleaks, `spell`, `links-online`; Node 24 and the 22.18 floor | the release tag |
 | nightly/release | PR set plus coverage, full audit, semver/CHANGELOG/tag | — |
 
 `--no-verify` is a human escape hatch, not a CI behaviour.
