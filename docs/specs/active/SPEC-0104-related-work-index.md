@@ -14,13 +14,17 @@ files:
   - docs/specs/active/SPEC-0104-related-work-index.md
   - scripts/lib/related.mjs
   - scripts/lib/related.test.mjs
+  - scripts/lib/related-log.mjs
+  - scripts/lib/related-log.test.mjs
   - scripts/related.mjs
   - scripts/related-eval.mjs
+  - scripts/related-log.mjs
   - commands/groom.md
   - skills/groom-backlog/SKILL.md
 tests:
   - node --test scripts/lib/related.test.mjs
-  - node scripts/related-eval.mjs --json
+  - node --test scripts/lib/related-log.test.mjs
+  - node scripts/related-eval.mjs --limit 0 --json
 ---
 
 # SPEC-0104: Related-Work Index For Grooming
@@ -149,6 +153,39 @@ RELATED_BASE_URL=http://127.0.0.1:1235/v1 RELATED_MODEL=embeddinggemma-300m-q8 r
 - **Limits.** Relation R@5 tops out at 45% across five encoders, so the output
   is a list for a human. The PT cell is 85% on nomic and 100% on
   embeddinggemma. No model was adopted on size alone.
+
+## Value evidence
+
+Full-corpus retrospective, no sampling, default embedder pinned to `@q8_0`
+(`node scripts/related-eval.mjs --limit 0`):
+
+| Cell | n | R@1 | R@3 | R@5 | R@5 95% CI | MRR |
+| --- | --- | --- | --- | --- | --- | --- |
+| self (plumbing only) | 107 | 97% | 100% | 100% | 97–100% | 0.99 |
+| relation | 70 | 7% | 24% | 36% | 26–47% | 0.21 |
+| one `source_docs` link | 42 | 10% | 29% | 43% | 29–58% | 0.25 |
+| several links | 28 | 4% | 18% | 25% | 13–43% | 0.14 |
+| PT task → spec | 89 | 63% | 85% | 89% | 81–94% | 0.75 |
+
+Rank-stable, 34 ms p95. The earlier 45% relation figure was a 20-query sample;
+the full set is 36% and its upper bound is 47%.
+
+**Claims, decided before the run:**
+
+- Relation R@5 upper bound 47% < 50% — **this is not duplicate detection.**
+  Stop describing it that way; it is a lookup.
+- PT→spec R@5 lower bound 81% ≥ 80% — **the governing-spec claim holds.** "Which
+  spec covers this backlog item?" is answered four times in five, and the
+  identifier path makes exact IDs near-certain.
+- Self-retrieval is plumbing, not value: a title appears in its own document.
+
+**Prospective half.** The retrospective measures what the index can find;
+only real sessions say whether finding it changes anything. `related-log`
+appends one JSONL line per groom (item, the top 5 returned, what was opened,
+changed or not) to `docs/evals/related-outcomes.jsonl`. The rule is fixed:
+after three sessions, keep the tool if at least one session changed because of
+a hit, or if at least 30% of sessions opened one; otherwise drop or narrow it.
+`related-log --report` applies the rule.
 
 ## Open Questions
 
