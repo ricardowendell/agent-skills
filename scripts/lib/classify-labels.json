@@ -1,0 +1,191 @@
+{
+  "about": "Register labels for the process-inbox classifier eval. Machine-local: paths point outside this repo, and the eval skips a note that is missing or whose hash changed.",
+  "labelled_at": "2026-11-21",
+  "rubric": "firm = records something already decided (constraint, spec, principle, decision); exploratory = proposes, recommends, evaluates, compares or asks; rumination = reflection with no product direction. mixed = the note both settles and leaves open.",
+  "entries": [
+    {
+      "id": "2026-05-10-interromper-otimizacao-infinita",
+      "path": "/Users/wendell/Projects/Personal/consciente/docs/inbox/2026-05-10-interromper-otimizacao-infinita.md",
+      "sha": "ff07807d86300723",
+      "register": "firm",
+      "mixed": false,
+      "why": "states a product constraint: the app must interrupt infinite optimisation"
+    },
+    {
+      "id": "2026-05-11-decisao-modos-do-dia",
+      "path": "/Users/wendell/Projects/Personal/consciente/docs/inbox/2026-05-11-decisao-modos-do-dia.md",
+      "sha": "31c374f9c1784740",
+      "register": "firm",
+      "mixed": false,
+      "why": "decision note; the day modes are defined and named"
+    },
+    {
+      "id": "2026-05-13-guardrails-anti-todo-list",
+      "path": "/Users/wendell/Projects/Personal/consciente/docs/inbox/2026-05-13-guardrails-anti-todo-list.md",
+      "sha": "8b1e2942498b4bd2",
+      "register": "firm",
+      "mixed": false,
+      "why": "records the decision and its guardrails ('a decisão mais importante é esta')"
+    },
+    {
+      "id": "2026-05-10-design-principles-suficiente",
+      "path": "/Users/wendell/Projects/Personal/consciente/docs/inbox/2026-05-10-design-principles-suficiente.md",
+      "sha": "bced177a27cf7faa",
+      "register": "firm",
+      "mixed": false,
+      "why": "ten design principles with product implications, stated as settled"
+    },
+    {
+      "id": "2026-05-18-cloudflare-first-deploy",
+      "path": "/Users/wendell/Projects/Personal/consciente/docs/inbox/2026-05-18-cloudflare-first-deploy.md",
+      "sha": "ac55dc0b292069af",
+      "register": "firm",
+      "mixed": false,
+      "why": "deploy direction decided: Cloudflare-first, with a spike condition"
+    },
+    {
+      "id": "2026-05-10-encerramento-noturno",
+      "path": "/Users/wendell/Projects/Personal/consciente/docs/inbox/2026-05-10-encerramento-noturno.md",
+      "sha": "9e28e93ec6d11358",
+      "register": "firm",
+      "mixed": false,
+      "why": "product principle stated as a requirement ('o app deve te ajudar')"
+    },
+    {
+      "id": "2026-05-10-travei-fluxo-pratico",
+      "path": "/Users/wendell/Projects/Personal/consciente/docs/inbox/2026-05-10-travei-fluxo-pratico.md",
+      "sha": "ab26f93a9f3940a1",
+      "register": "firm",
+      "mixed": false,
+      "why": "specifies a flow: the questions and the tone it must have"
+    },
+    {
+      "id": "2026-05-11-tailwind-shadcn-next-spec",
+      "path": "/Users/wendell/Projects/Personal/consciente/docs/inbox/2026-05-11-tailwind-shadcn-next-spec.md",
+      "sha": "f0b15c4ddd96ffac",
+      "register": "firm",
+      "mixed": false,
+      "why": "commits: the next spec will start using Tailwind/shadcn"
+    },
+    {
+      "id": "2026-05-17-ritmos-pos-v1",
+      "path": "/Users/wendell/Projects/Personal/consciente/docs/inbox/2026-05-17-ritmos-pos-v1.md",
+      "sha": "68eb2b09f4bd8ae5",
+      "register": "firm",
+      "mixed": false,
+      "why": "commits: ritmos is a post-v1 feature"
+    },
+    {
+      "id": "2026-11-01-agentic-reasoning-survey",
+      "path": "/Users/wendell/Projects/AI Development/forge/docs/inbox/2026-11-01-agentic-reasoning-survey.md",
+      "sha": "f4b0ac46530f7274",
+      "register": "exploratory",
+      "mixed": false,
+      "why": "survey of an article; implications proposed, nothing decided"
+    },
+    {
+      "id": "2026-11-03-egm-para-agent-skills",
+      "path": "/Users/wendell/.agents/docs/inbox/2026-11-03-egm-para-agent-skills.md",
+      "sha": "e2277fbae26653fa",
+      "register": "exploratory",
+      "mixed": false,
+      "why": "recommendations for evaluation; the note says nothing was implemented"
+    },
+    {
+      "id": "2026-06-09-progressao-de-skills-e-expansao",
+      "path": "/Users/wendell/Projects/games/mud/docs/inbox/2026-06-09-progressao-de-skills-e-expansao.md",
+      "sha": "23008fcbcd5b450f",
+      "register": "exploratory",
+      "mixed": false,
+      "why": "'proposta crua': a raw proposal"
+    },
+    {
+      "id": "2026-05-13-horizontes-coisas-maiores-sem-projeto",
+      "path": "/Users/wendell/Projects/Personal/consciente/docs/inbox/2026-05-13-horizontes-coisas-maiores-sem-projeto.md",
+      "sha": "af7e2db6ecc45957",
+      "register": "exploratory",
+      "mixed": false,
+      "why": "'Eu criaria um conceito diferente' plus a 'Coisas a decidir' list"
+    },
+    {
+      "id": "2026-05-13-llms-locais-ollama-router",
+      "path": "/Users/wendell/Projects/Personal/consciente/docs/inbox/2026-05-13-llms-locais-ollama-router.md",
+      "sha": "a69500370ae9fbba",
+      "register": "exploratory",
+      "mixed": false,
+      "why": "'pelo menos para testar': an option to try"
+    },
+    {
+      "id": "2026-05-15-weekly-review-test-complexity",
+      "path": "/Users/wendell/Projects/Personal/consciente/docs/inbox/2026-05-15-weekly-review-test-complexity.md",
+      "sha": "48035a5546a70337",
+      "register": "exploratory",
+      "mixed": false,
+      "why": "'vale revisar se': a review question"
+    },
+    {
+      "id": "forge-pdlc-agent-skills-direcao",
+      "path": "/Users/wendell/Projects/AI Development/forge/docs/inbox/forge-pdlc-agent-skills-direcao.md",
+      "sha": "d37407c1eee7d2a2",
+      "register": "exploratory",
+      "mixed": false,
+      "why": "opens with 'Status: proposta arquitetural'"
+    },
+    {
+      "id": "2026-05-12-feedback-uso-travei",
+      "path": "/Users/wendell/Projects/Personal/consciente/docs/inbox/2026-05-12-feedback-uso-travei.md",
+      "sha": "3b734daf3a5cdd3c",
+      "register": "exploratory",
+      "mixed": false,
+      "why": "feedback as questions and options ('como podemos melhorar?')"
+    },
+    {
+      "id": "2026-05-12-feedback-fechamento-do-dia",
+      "path": "/Users/wendell/Projects/Personal/consciente/docs/inbox/2026-05-12-feedback-fechamento-do-dia.md",
+      "sha": "2180e10ebdbd1dd5",
+      "register": "exploratory",
+      "mixed": false,
+      "why": "'não sei se ...'; several open questions about the flow"
+    },
+    {
+      "id": "2026-11-19-experimentos-priorizados-survey-bootstrap-review",
+      "path": "/Users/wendell/.agents/docs/inbox/2026-11-19-experimentos-priorizados-survey-bootstrap-review.md",
+      "sha": "647f344c32bb7679",
+      "register": "exploratory",
+      "mixed": false,
+      "why": "ranks options; explicitly expected opportunity, not measured or decided"
+    },
+    {
+      "id": "2026-05-10-sequencia-implementacao",
+      "path": "/Users/wendell/Projects/Personal/consciente/docs/inbox/2026-05-10-sequencia-implementacao.md",
+      "sha": "1a40e9d9cc6280e3",
+      "register": "exploratory",
+      "mixed": false,
+      "why": "'Sequência recomendada': a recommendation, not a decision"
+    },
+    {
+      "id": "2026-06-09-furos-no-game-design",
+      "path": "/Users/wendell/Projects/games/mud/docs/inbox/2026-06-09-furos-no-game-design.md",
+      "sha": "174f66dde94f7e65",
+      "register": "exploratory",
+      "mixed": false,
+      "why": "'Recomendações de melhoria' for a later processing"
+    },
+    {
+      "id": "2026-05-11-topbar-reference-5-estados",
+      "path": "/Users/wendell/Projects/Personal/consciente/docs/inbox/2026-05-11-topbar-reference-5-estados.md",
+      "sha": "e5704dcf4eb8de4a",
+      "register": "firm",
+      "mixed": true,
+      "why": "visual reference for implementation, plus a 'não decidir agora' section"
+    },
+    {
+      "id": "2026-05-11-conversa-psicologo-sugestoes",
+      "path": "/Users/wendell/Projects/Personal/consciente/docs/inbox/2026-05-11-conversa-psicologo-sugestoes.md",
+      "sha": "509f3cd777515c73",
+      "register": "exploratory",
+      "mixed": true,
+      "why": "suggestions from a conversation: some firm principles, several open ones"
+    }
+  ]
+}
