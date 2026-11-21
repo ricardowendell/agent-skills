@@ -132,7 +132,7 @@ export function validateAnswer(value) {
   }
 }
 
-export async function classify({ baseURL, model, text, variant = "v2", timeoutMs = 120000 }) {
+export async function classify({ baseURL, model, text, variant = "v2", timeoutMs = 120000, nonce = "" }) {
   const prompt = buildPrompt({ text, variant })
   const started = Date.now()
   const response = await fetch(`${String(baseURL).replace(/\/$/, "")}/chat/completions`, {
@@ -141,7 +141,7 @@ export async function classify({ baseURL, model, text, variant = "v2", timeoutMs
     body: JSON.stringify({
       model,
       messages: [
-        { role: "system", content: "You classify product notes. Answer with JSON only." },
+        { role: "system", content: `You classify product notes. Answer with JSON only.${nonce ? ` ${nonce}` : ""}` },
         { role: "user", content: prompt },
       ],
       temperature: 0,
@@ -162,4 +162,90 @@ export async function classify({ baseURL, model, text, variant = "v2", timeoutMs
   const raw = payload.choices?.[0]?.message?.content ?? ""
   const checked = validateAnswer(parseAnswer(raw))
   return { ...checked, raw, ms: Date.now() - started, variant }
+}
+
+/* --------------------------------------------------------------- sections --- */
+
+/**
+ * Split a note on level-2 headings. The H1 is context for every section, not a
+ * section of its own; a note without headings is one section.
+ */
+export function splitSections(text, { maxChars = 4000, minChars = 20 } = {}) {
+  const body = String(text).replace(/^---\n[\s\S]*?\n---\n/, "")
+  const lines = body.split("\n")
+  const title = (lines.find((line) => /^#\s+/.test(line)) ?? "").replace(/^#\s+/, "").trim()
+  const sections = []
+  let heading = title || "(note)"
+  let bucket = []
+  const flush = () => {
+    const content = bucket.filter((line) => !/^#\s+/.test(line)).join("\n").trim()
+    if (content.length >= minChars) sections.push({ heading, text: content.slice(0, maxChars) })
+    bucket = []
+  }
+  for (const line of lines) {
+    const h2 = line.match(/^##\s+(.+)$/)
+    if (h2) {
+      flush()
+      heading = h2[1].trim()
+      continue
+    }
+    bucket.push(line)
+  }
+  flush()
+  if (sections.length) return { title, sections }
+  const whole = body.trim().slice(0, maxChars)
+  return { title, sections: whole ? [{ heading: title || "(note)", text: whole }] : [] }
+}
+
+/**
+ * Weighted plurality over sections, with mixed as "settles somewhere and
+ * explores somewhere". Ties go to exploratory: the safe direction.
+ */
+export function aggregateSections(results) {
+  const byRegister = new Map()
+  for (const result of results) {
+    byRegister.set(result.register, (byRegister.get(result.register) ?? 0) + (result.weight ?? result.text?.length ?? 1))
+  }
+  const ranked = [...byRegister.entries()].sort((a, b) => {
+    if (b[1] !== a[1]) return b[1] - a[1]
+    const safe = (name) => (name === "exploratory" ? 0 : 1)
+    return safe(a[0]) - safe(b[0])
+  })
+  const registers = new Set(results.map((result) => result.register))
+  const destinations = [...new Set(results.flatMap((result) => result.destinations))].filter((name) => name !== "none")
+  return {
+    register: ranked[0][0],
+    mixed: registers.has("firm") && [...registers].some((name) => name !== "firm"),
+    destinations: destinations.length ? destinations : ["none"],
+    confidence: results.reduce((sum, result) => sum + (result.confidence ?? 0), 0) / results.length,
+    why: results
+      .slice(0, 5)
+      .map((result) => `${result.heading}: ${result.register}`)
+      .join("; "),
+  }
+}
+
+/** Classify each section, then aggregate. One model call per section. */
+export async function classifySections({ baseURL, model, text, nonce = "", timeoutMs = 120000 }) {
+  const { title, sections } = splitSections(text)
+  const results = []
+  let ms = 0
+  for (const section of sections) {
+    const answer = await classify({
+      baseURL,
+      model,
+      text: `Note: ${title || "(untitled)"}\nSection: ${section.heading}\n\n${section.text}`,
+      nonce,
+      timeoutMs,
+    })
+    ms += answer.ms
+    if (answer.ok) results.push({ ...answer, heading: section.heading, weight: section.text.length })
+  }
+  if (!results.length) return { ok: false, reason: "every section failed the contract", ms, sections: [] }
+  return {
+    ok: true,
+    ...aggregateSections(results),
+    ms,
+    sections: results.map((result) => ({ heading: result.heading, register: result.register })),
+  }
 }

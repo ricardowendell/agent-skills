@@ -11,10 +11,12 @@ import {
   DESTINATIONS,
   PROMPTS,
   REGISTERS,
+  aggregateSections,
   buildPrompt,
   keywordBaseline,
   parseAnswer,
   prepareNote,
+  splitSections,
   validateAnswer,
 } from "./classify.mjs"
 
@@ -77,4 +79,34 @@ test("the baseline settles only when nothing sounds open", () => {
 
 test("the baseline never claims mixed", () => {
   assert.equal(keywordBaseline("decidido, mas talvez").mixed, false)
+})
+
+test("sections split on H2 with the title as context", () => {
+  const note = "# Ledger\n\nIntro paragraph long enough to be its own section.\n\n## Scope\n\nScope body long enough to matter here.\n\n## Open\n\nMaybe another option could work here.\n"
+  const { title, sections } = splitSections(note)
+  assert.equal(title, "Ledger")
+  assert.deepEqual(sections.map((s) => s.heading), ["Ledger", "Scope", "Open"])
+})
+
+test("a note without headings is one section", () => {
+  const { sections } = splitSections("Just a short note with no headings at all, still readable.")
+  assert.equal(sections.length, 1)
+})
+
+test("aggregation is weighted and marks a mixed note", () => {
+  const result = aggregateSections([
+    { register: "firm", weight: 300, destinations: ["product"], confidence: 0.9, heading: "Decision" },
+    { register: "exploratory", weight: 100, destinations: ["backlog"], confidence: 0.8, heading: "Open" },
+  ])
+  assert.equal(result.register, "firm")
+  assert.equal(result.mixed, true)
+  assert.deepEqual(result.destinations, ["product", "backlog"])
+})
+
+test("a tie goes to exploratory", () => {
+  const result = aggregateSections([
+    { register: "firm", weight: 100, destinations: ["product"], confidence: 1, heading: "A" },
+    { register: "exploratory", weight: 100, destinations: ["none"], confidence: 1, heading: "B" },
+  ])
+  assert.equal(result.register, "exploratory")
 })

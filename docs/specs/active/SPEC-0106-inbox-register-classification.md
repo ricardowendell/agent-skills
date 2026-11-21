@@ -114,11 +114,26 @@ either, and it costs a model call per note.
   A per-section classifier on a stronger model is the only version worth
   retesting; a single label on a 4B is not.
 
+## Follow-up: per-section classification
+
+The one design the skill actually names was tested on the same 23 labels:
+split on `##`, classify every section with v2, then take a weighted plurality;
+`mixed` is true when a firm and a non-firm section coexist.
+
+| Method | Accuracy | Danger | Timid | Mixed recall |
+| --- | --- | --- | --- | --- |
+| sections | 65% (15/23) | 1 | 6 | 0% |
+| v2 single label | 70% (16/23) | 1 | 4 | 50% |
+| cue baseline | 78% (18/23) | 0 | 5 | — |
+
+Sectioning made it worse. With only a heading and a few lines, every section
+reads as "exploratory", and the aggregation never sees the firm/exploratory
+split it exists to detect. The skill's per-section rule preserves mixed notes
+for a human; it does not produce a better single label. No further
+classification work without a stronger model.
+
 ## Open Questions
 
-- Would segmenting the note by `##` and classifying each section change the
-  outcome? It matches the skill's instruction, and it is the one design the
-  experiment did not test.
 - Do 4 arguable labels out of 23 make the labelled set too small to rank the
   methods? Yes for a 5-point margin; the sensitivity table is the honest bound.
 - No backlog task, so the spec sits outside the PDLC queue.

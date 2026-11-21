@@ -6,10 +6,11 @@
 // notes live outside this repo, so a missing note or a changed hash is reported
 // and skipped rather than scored.
 //
-// Two prompts and one baseline are compared:
-//   v1  the three definitions (what anyone writes first)
-//   v2  the same plus a decision test and the over-claiming failure mode
-//   heuristic  cue words, settles only when nothing sounds open
+// Methods:
+//   baseline   cue words, settles only when nothing sounds open
+//   v1         the three definitions (what anyone writes first)
+//   v2         the same plus a decision test and the over-claiming failure mode
+//   sections   the skill's own shape: classify each `##` section, aggregate
 //
 // Exits 0 when the comparison ran, 1 on a bad invocation or unreadable labels,
 // 2 when the model endpoint is unreachable. Not a gate.
@@ -17,19 +18,23 @@
 import { createHash } from "node:crypto"
 import { existsSync, readFileSync } from "node:fs"
 
-import { classify, keywordBaseline, prepareNote } from "./lib/classify.mjs"
+import { classify, classifySections, keywordBaseline, prepareNote } from "./lib/classify.mjs"
 
 const USAGE = `Usage: classify-eval [options]
 
 Options:
+  --methods <list>   comma list from baseline,v1,v2,sections (default: all)
   --labels <path>    label file (default: scripts/lib/classify-labels.json)
   --model <id>       chat model (default: google/gemma-4-e4b)
   --base-url <url>   endpoint (default: http://127.0.0.1:1234/v1)
   --json             machine output
   -h, --help`
 
+const METHODS = ["baseline", "v1", "v2", "sections"]
+
 function parseArgs(argv) {
   const options = {
+    methods: METHODS,
     labels: new URL("./lib/classify-labels.json", import.meta.url).pathname,
     model: process.env.CLASSIFY_MODEL || "google/gemma-4-e4b",
     baseURL: process.env.CLASSIFY_BASE_URL || "http://127.0.0.1:1234/v1",
@@ -43,13 +48,16 @@ function parseArgs(argv) {
       if (next === undefined) throw new Error(`${arg} needs a value`)
       return next
     }
-    if (arg === "--labels") options.labels = value()
+    if (arg === "--methods") options.methods = value().split(",").map((name) => name.trim()).filter(Boolean)
+    else if (arg === "--labels") options.labels = value()
     else if (arg === "--model") options.model = value()
     else if (arg === "--base-url") options.baseURL = value()
     else if (arg === "--json") options.json = true
     else if (arg === "-h" || arg === "--help") options.help = true
     else throw new Error(`unknown option ${arg}`)
   }
+  const unknown = options.methods.filter((name) => !METHODS.includes(name))
+  if (unknown.length) throw new Error(`unknown method(s): ${unknown.join(", ")}`)
   return options
 }
 
@@ -81,10 +89,12 @@ function score(cases, key) {
   let mixedGold = 0
   let mixedHit = 0
   let mixedPred = 0
+  let ms = 0
   const wrong = []
   for (const item of cases) {
     const prediction = item[key]
     if (!prediction) continue
+    ms += prediction.ms ?? 0
     if (prediction.register === item.register) correct++
     if (item.register !== "firm" && prediction.register === "firm") danger++
     if (item.register === "firm" && prediction.register !== "firm") timid++
@@ -100,7 +110,20 @@ function score(cases, key) {
     timid,
     mixedRecall: mixedGold ? mixedHit / mixedGold : null,
     mixedPrecision: mixedPred ? mixedHit / mixedPred : null,
+    msPerNote: cases.length ? Math.round(ms / cases.length) : 0,
     wrong,
+  }
+}
+
+async function applyMethod({ name, cases, options }) {
+  for (const item of cases) {
+    if (name === "baseline") {
+      item.baseline = keywordBaseline(item.text)
+    } else if (name === "v1" || name === "v2") {
+      item[name] = await classify({ baseURL: options.baseURL, model: options.model, text: item.text, variant: name })
+    } else {
+      item.sections = await classifySections({ baseURL: options.baseURL, model: options.model, text: item.text })
+    }
   }
 }
 
@@ -114,25 +137,34 @@ async function main() {
   const { labels, cases, skipped } = loadCases(options.labels)
   if (!cases.length) throw new Error(`no usable note in ${options.labels}`)
 
-  for (const item of cases) {
-    item.heuristic = keywordBaseline(item.text)
-    item.v1 = await classify({ baseURL: options.baseURL, model: options.model, text: item.text, variant: "v1" })
-    item.v2 = await classify({ baseURL: options.baseURL, model: options.model, text: item.text, variant: "v2" })
+  for (const name of options.methods) {
+    process.stderr.write(`method ${name}\n`)
+    await applyMethod({ name, cases, options })
   }
 
-  const results = { heuristic: score(cases, "heuristic"), v1: score(cases, "v1"), v2: score(cases, "v2") }
-  const failures = cases.filter((item) => !item.v2.ok).map((item) => ({ id: item.id, reason: item.v2.reason }))
+  const results = Object.fromEntries(options.methods.map((name) => [name, score(cases, name)]))
+  const primary = options.methods.includes("sections") ? "sections" : options.methods.filter((m) => m !== "baseline").at(-1)
+  const primaryResult = results[primary]
+  const baselineResult = results.baseline ?? null
   const verdict = {
-    v2_accuracy: Number(results.v2.accuracy.toFixed(3)),
-    v2_danger: results.v2.danger,
-    v2_mixed_recall: results.v2.mixedRecall,
-    beats_baseline: results.v2.accuracy >= results.heuristic.accuracy + 0.05,
+    primary,
+    accuracy: Number(primaryResult.accuracy.toFixed(3)),
+    danger: primaryResult.danger,
+    mixed_recall: primaryResult.mixedRecall,
+    beats_baseline: baselineResult ? primaryResult.accuracy >= baselineResult.accuracy + 0.05 : null,
     pass:
-      results.v2.accuracy >= 0.85 &&
-      results.v2.danger <= 1 &&
-      (results.v2.mixedRecall ?? 0) >= 0.5 &&
-      results.v2.accuracy >= results.heuristic.accuracy + 0.05,
+      primaryResult.accuracy >= 0.85 &&
+      primaryResult.danger <= 1 &&
+      (primaryResult.mixedRecall ?? 0) >= 0.5 &&
+      (!baselineResult || primaryResult.accuracy >= baselineResult.accuracy + 0.05),
   }
+
+  const failures = cases
+    .filter((item) => {
+      const value = item[primary]
+      return value && value.ok === false
+    })
+    .map((item) => ({ id: item.id, reason: item[primary].reason }))
 
   const payload = {
     model: options.model,
@@ -140,12 +172,11 @@ async function main() {
     labelled_at: labels.labelled_at,
     rubric: labels.rubric,
     measured_at: new Date().toISOString(),
+    methods: options.methods,
     cases: cases.map((item) => ({
       id: item.id,
       gold: { register: item.register, mixed: item.mixed },
-      heuristic: pick(item.heuristic),
-      v1: pick(item.v1),
-      v2: pick(item.v2),
+      ...Object.fromEntries(options.methods.map((name) => [name, pick(item[name])])),
     })),
     skipped,
     failures,
@@ -159,38 +190,38 @@ async function main() {
   }
 
   const row = (name, r) =>
-    `${name.padEnd(10)} ${String(r.n).padStart(3)}  ${(r.accuracy * 100).toFixed(0).padStart(3)}%  ` +
+    `${name.padEnd(9)} ${String(r.n).padStart(3)}  ${(r.accuracy * 100).toFixed(0).padStart(3)}%  ` +
     `${String(r.danger).padStart(2)}      ${String(r.timid).padStart(2)}     ` +
-    `${r.mixedRecall === null ? " - " : `${Math.round(r.mixedRecall * 100)}%`}`
+    `${r.mixedRecall === null ? " - " : `${Math.round(r.mixedRecall * 100)}%`}      ${String(r.msPerNote).padStart(4)}`
   process.stdout.write(`model ${options.model}  notes ${cases.length}${skipped.length ? `  skipped ${skipped.length}` : ""}\n`)
-  process.stdout.write(`           n    acc  danger  timid  mixed\n`)
-  process.stdout.write(`${row("heuristic", results.heuristic)}\n`)
-  process.stdout.write(`${row("v1", results.v1)}\n`)
-  process.stdout.write(`${row("v2", results.v2)}\n\n`)
+  process.stdout.write(`          n    acc  danger  timid  mixed   ms\n`)
+  for (const name of options.methods) process.stdout.write(`${row(name, results[name])}\n`)
+  process.stdout.write("\n")
 
   if (failures.length) {
     for (const failure of failures) process.stdout.write(`contract failure ${failure.id}: ${failure.reason}\n`)
   }
-  const missed = [...new Set([...results.v1.wrong, ...results.v2.wrong].map((row) => row.id))]
-  for (const id of missed) {
-    const item = cases.find((entry) => entry.id === id)
+  for (const item of cases) {
+    const value = item[primary]
+    if (!value || value.register === item.register) continue
     process.stdout.write(
-      `${id}\n  gold ${item.register}${item.mixed ? " (mixed)" : ""} · v1 ${item.v1.register} · v2 ${item.v2.register}` +
-        `\n  v2 why: ${String(item.v2.why ?? item.v2.reason).slice(0, 160)}\n`,
+      `${item.id}\n  gold ${item.register}${item.mixed ? " (mixed)" : ""} · ${primary} ${value.register ?? value.reason}` +
+        `\n  why: ${String(value.why ?? value.reason ?? "").slice(0, 160)}\n`,
     )
   }
   for (const item of skipped) process.stdout.write(`skipped ${item.id}: ${item.reason}\n`)
   process.stdout.write(
-    `\nverdict: ${verdict.pass ? "the classifier earns its place" : "not good enough to route notes"}` +
-      ` (accuracy ${(verdict.v2_accuracy * 100).toFixed(0)}%, danger ${verdict.v2_danger},` +
-      ` mixed recall ${verdict.v2_mixed_recall === null ? "n/a" : `${Math.round(verdict.v2_mixed_recall * 100)}%`})\n`,
+    `\nverdict (${primary}): ${verdict.pass ? "the classifier earns its place" : "not good enough to route notes"}` +
+      ` (accuracy ${(verdict.accuracy * 100).toFixed(0)}%, danger ${verdict.danger},` +
+      ` mixed recall ${verdict.mixed_recall === null ? "n/a" : `${Math.round(verdict.mixed_recall * 100)}%`})\n`,
   )
   return 0
 }
 
 function pick(value) {
+  if (value === undefined) return null
   return {
-    ok: value.ok,
+    ok: value.ok ?? true,
     register: value.register ?? null,
     mixed: value.mixed ?? null,
     destinations: value.destinations ?? null,
