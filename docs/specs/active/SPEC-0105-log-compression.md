@@ -9,7 +9,8 @@ updated_at: 2026-11-21
 source_docs: []
 related_decisions: []
 depends_on: []
-blocks: []
+blocks:
+  - docs/specs/active/SPEC-0107-model-stability-deviant-inputs.md
 files:
   - docs/specs/active/SPEC-0105-log-compression.md
   - scripts/lib/compress.mjs

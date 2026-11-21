@@ -10,7 +10,17 @@
 // that exceeds the budget, context goes before marker lines do.
 
 export const MARKER =
-  /(^|\s)(FAIL|FAILED|FAILURE|ERROR|FATAL|ERRO|Traceback|panic:|AssertionError|Error:|✗|✖|×|error\[E)/
+  /(^|\s)(FAIL|FAILED|FAILURE|ERROR|FATAL|ERRO|Traceback|panic:|AssertionError|Error:|✗|✖|✕|×|●|error\[E|Exceeded timeout|Test timed out|timed out)/
+
+/** Longest slice of one line the digest, the prompt and the report will carry. */
+export const MAX_LINE_CHARS = 800
+
+/** Keep the head of a huge line, and say how much was cut. */
+export function capLine(text, maxChars = MAX_LINE_CHARS) {
+  const line = String(text)
+  if (line.length <= maxChars) return line
+  return `${line.slice(0, maxChars)}… (+${line.length - maxChars} chars)`
+}
 
 /** Split into lines, normalising CRLF and dropping ANSI colour. */
 export function toLines(text) {
@@ -53,7 +63,7 @@ export function selectDigest(lines, { head = 20, tail = 20, context = 4, maxLine
   }
 
   return {
-    rows: rows.map((n) => ({ n, text: lines[n - 1] })),
+    rows: rows.map((n) => ({ n, text: capLine(lines[n - 1]) })),
     total,
     markers: markers.length,
     truncated,
@@ -92,10 +102,10 @@ export function validateSelection(value, { allowed, limit }) {
   return { ok: true, lines: unique, why: typeof value.why === "string" ? value.why.trim() : "" }
 }
 
-/** Format a selection as `N| text`, prefixed per line. */
-export function renderSelection(lines, selected, { marker = ">" } = {}) {
+/** Format a selection as `N| text`, prefixed per line; huge lines stay capped. */
+export function renderSelection(lines, selected, { marker = ">", maxChars = MAX_LINE_CHARS } = {}) {
   return selected
-    .map((n) => `${marker} ${n}| ${lines[n - 1] ?? ""}`)
+    .map((n) => `${marker} ${n}| ${capLine(lines[n - 1] ?? "", maxChars)}`)
     .join("\n")
 }
 
@@ -148,7 +158,7 @@ export const SELECTION_SCHEMA = {
  * answer is an error (CLI) or a data point (eval). It never returns lines that
  * were not offered.
  */
-export async function chatSelect({ baseURL, model, prompt, allowed, limit, timeoutMs = 180000 }) {
+export async function chatSelect({ baseURL, model, prompt, allowed, limit, timeoutMs = 180000, nonce = "" }) {
   let text = prompt
   let reason = ""
   let raw = ""
@@ -163,7 +173,10 @@ export async function chatSelect({ baseURL, model, prompt, allowed, limit, timeo
       body: JSON.stringify({
         model,
         messages: [
-          { role: "system", content: "You triage build logs. Answer with JSON only." },
+          {
+            role: "system",
+            content: `You triage build logs. Answer with JSON only.${nonce ? ` ${nonce}` : ""}`,
+          },
           { role: "user", content: text },
         ],
         temperature: 0,

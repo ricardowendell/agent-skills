@@ -9,6 +9,7 @@ import assert from "node:assert/strict"
 
 import {
   MARKER,
+  MAX_LINE_CHARS,
   buildPrompt,
   heuristicSelect,
   parseModelJson,
@@ -18,6 +19,7 @@ import {
   validateSelection,
   widen,
 } from "./compress.mjs"
+import { timeoutFixture } from "./compress-fixtures.mjs"
 
 function noisyLog({ passes = 120, failAt = 121 } = {}) {
   const lines = []
@@ -119,4 +121,24 @@ test("the prompt states the budget and uses original numbers", () => {
   assert.match(prompt, /at most 7 line numbers/)
   assert.match(prompt, /^121\| /m)
   assert.match(prompt, /^123\| /m)
+})
+
+test("a timeout with no FAIL marker still reaches the digest", () => {
+  const fixture = timeoutFixture()
+  const digest = selectDigest(toLines(fixture.text))
+  const numbers = new Set(digest.rows.map((row) => row.n))
+  for (const cause of fixture.causes) assert.ok(numbers.has(cause), `missing timeout cause line ${cause}`)
+})
+
+test("one huge line is capped in the digest, the prompt and the report", () => {
+  const huge = `ERROR upload failed: ${"x".repeat(200000)}`
+  const lines = ["head", huge, "tail"]
+  const digest = selectDigest(lines)
+  const row = digest.rows.find((entry) => entry.n === 2)
+  assert.ok(row.text.length <= MAX_LINE_CHARS + 40)
+  assert.match(row.text, /\+199\d+ chars/)
+  const prompt = buildPrompt({ rows: digest.rows, total: 3, limit: 5 })
+  assert.ok(prompt.length < 5000, `prompt was ${prompt.length} chars`)
+  const rendered = renderSelection(lines, [2])
+  assert.ok(rendered.length <= MAX_LINE_CHARS + 60)
 })

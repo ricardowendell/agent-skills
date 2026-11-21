@@ -15,12 +15,12 @@
 // Exits 0 when the comparison ran, 1 on a bad fixture, 2 when the model
 // endpoint is unreachable. Not a gate.
 
-import { spawnSync } from "node:child_process"
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
+import { mkdtempSync, rmSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 
 import { buildPrompt, chatSelect, heuristicSelect, selectDigest, toLines } from "./lib/compress.mjs"
+import { buriedFixture, cleanFixture, decoyFixture, nodeFixture, pythonFixture } from "./lib/compress-fixtures.mjs"
 
 const USAGE = `Usage: compress-eval [options]
 
@@ -56,115 +56,7 @@ function parseArgs(argv) {
   return options
 }
 
-/* ------------------------------------------------------------- fixtures --- */
-
 const linesOf = (text) => toLines(text)
-const causeLines = (lines, patterns) => {
-  const found = []
-  lines.forEach((line, index) => {
-    if (patterns.some((pattern) => pattern.test(line))) found.push(index + 1)
-  })
-  return found
-}
-
-function nodeFixture(root) {
-  const dir = join(root, "node")
-  mkdirSync(join(dir, "test"), { recursive: true })
-  writeFileSync(
-    join(dir, "test", "ledger.test.mjs"),
-    [
-      'import test from "node:test"',
-      'import assert from "node:assert/strict"',
-      "for (let i = 0; i < 25; i++) test(`case ${i} handles input`, () => assert.equal(i + 1, i + 1))",
-      'test("reconciles the ledger", () => assert.equal(1400, 1500))',
-      "for (let i = 25; i < 50; i++) test(`case ${i} handles input`, () => assert.equal(i, i))",
-      "",
-    ].join("\n"),
-  )
-  const run = spawnSync("node", ["--test"], { cwd: dir, encoding: "utf8", timeout: 60000 })
-  const text = `node --test\n${run.stdout ?? ""}${run.stderr ?? ""}`
-  const lines = linesOf(text)
-  return {
-    name: "node-test",
-    text,
-    causes: causeLines(lines, [/reconciles the ledger/, /AssertionError/, /expected .* equal/]),
-  }
-}
-
-function pythonFixture(root) {
-  const dir = join(root, "python")
-  mkdirSync(dir, { recursive: true })
-  writeFileSync(
-    join(dir, "sample_test.py"),
-    [
-      "import unittest",
-      "",
-      "class Sample(unittest.TestCase):",
-      "    def test_ok(self):",
-      "        self.assertEqual(1, 1)",
-      "",
-      "    def test_ledger(self):",
-      "        self.assertEqual(1400, 1500)",
-      "",
-    ].join("\n"),
-  )
-  const run = spawnSync("python3", ["-m", "unittest", "-v", "sample_test"], { cwd: dir, encoding: "utf8", timeout: 60000 })
-  const text = `python -m unittest\n${run.stdout ?? ""}${run.stderr ?? ""}`
-  const lines = linesOf(text)
-  return {
-    name: "python-unittest",
-    text,
-    causes: causeLines(lines, [/FAIL: test_ledger/, /AssertionError/]),
-  }
-}
-
-/** Deterministic RNG so the decoy fixture is the same on every run. */
-function mulberry32(seed) {
-  let a = seed
-  return () => {
-    a |= 0
-    a = (a + 0x6d2b79f5) | 0
-    let t = Math.imul(a ^ (a >>> 15), 1 | a)
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
-}
-
-function decoyFixture() {
-  const random = mulberry32(11)
-  const lines = []
-  for (let i = 0; i < 150; i++) lines.push(`  PASS  test/case_${i}.test.ts > handles scenario ${i} (${Math.floor(random() * 40 + 2)} ms)`)
-  for (let i = 0; i < 30; i++) lines.push(`  ERROR metrics: optional sink ${i} unavailable, retrying`)
-  const failLine = lines.push("  FAIL  test/invoice.test.ts > totals the invoice")
-  lines.push("")
-  const causeLine = lines.push("  AssertionError: expected 120 to equal 150")
-  lines.push("    at test/invoice.test.ts:88:11")
-  lines.push("")
-  for (let i = 0; i < 100; i++) lines.push(`  PASS  test/case_${200 + i}.test.ts > handles scenario ${200 + i} (${Math.floor(random() * 40 + 2)} ms)`)
-  lines.push("  ℹ tests 281", "  ℹ pass 280", "  ℹ fail 1")
-  return {
-    name: "decoys",
-    text: lines.join("\n"),
-    causes: [failLine, causeLine],
-  }
-}
-
-function buriedFixture() {
-  const lines = []
-  for (let i = 0; i < 15; i++) lines.push(`  PASS  test/case_${i}.ts > ok (${i} ms)`)
-  const failLine = lines.push("  FAIL  test/export.test.ts > writes the csv header")
-  const causeLine = lines.push("  TypeError: Cannot read properties of undefined (reading 'join')")
-  lines.push("    at test/export.test.ts:14:9")
-  for (let i = 0; i < 300; i++) lines.push(`  PASS  test/case_${100 + i}.ts > ok (${i % 30} ms)`)
-  return { name: "buried", text: lines.join("\n"), causes: [failLine, causeLine] }
-}
-
-function cleanFixture() {
-  const lines = []
-  for (let i = 0; i < 200; i++) lines.push(`  PASS  test/case_${i}.ts > ok (${i % 30} ms)`)
-  lines.push("  ℹ tests 200", "  ℹ pass 200", "  ℹ fail 0")
-  return { name: "clean", text: lines.join("\n"), causes: [] }
-}
 
 /* --------------------------------------------------------------- scoring --- */
 
