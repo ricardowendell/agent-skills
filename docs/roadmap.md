@@ -55,6 +55,12 @@ makes one horizon active, and a ready spec for a later horizon is visible in
 | **V0.12.0** | #10, #8 | a visual change is planned and an experience reviewed from reproducible evidence, under declared human review |
 | **V0.13.0** | #9, #25 | framing and executable divergence are adopted only if they beat the existing composition |
 
+**V0.10.0 progress:** #27 shipped — `SPEC-0108` is implemented and verified; the
+oracle, the 25-fixture corpus and the measurement are in
+[`evals/prose-safety.md`](evals/prose-safety.md). #26 is next, from the defaults
+recorded on the issue: 12 frozen cases, a 48-draw screen, a 288-draw wave and the
+three model tiers.
+
 The order inside V0.10.0 is a dependency, not a preference: #27 is the
 deterministic oracle #26 needs, and #28 is a vocabulary sensor that opens only if
 #26's result justifies it. V0.11.0 is independent and cheap to stage. V0.12.0

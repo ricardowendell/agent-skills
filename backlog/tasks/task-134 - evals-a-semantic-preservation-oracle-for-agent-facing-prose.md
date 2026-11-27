@@ -1,9 +1,10 @@
 ---
 id: TASK-134
 title: 'evals: a semantic preservation oracle for agent-facing prose'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-27T20:34:00Z'
+updated_date: '2026-11-27T22:44:00Z'
 labels:
   - evals
   - prose
@@ -23,7 +24,7 @@ Origin: issue #27 (approved complement, 2026-11-27), horizon V0.10.0. Build the 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The frozen corpus detects every seeded critical loss (exception deleted, negation inverted, authority changed, modality weakened) and no benign rewrite produces a critical finding.
-- [ ] #2 The checker emits stable rule IDs and links source and candidate spans; an unresolved conflict abstains instead of inventing a resolution.
-- [ ] #3 A run is read-only (corpus hash unchanged) and offline; the evidence page reports recall, false positives, runtime and review cost.
+- [x] #1 The frozen corpus detects every seeded critical loss (exception deleted, negation inverted, authority changed, modality weakened) and no benign rewrite produces a critical finding.
+- [x] #2 The checker emits stable rule IDs and links source and candidate spans; an unresolved conflict abstains instead of inventing a resolution.
+- [x] #3 A run is read-only (corpus hash unchanged) and offline; the evidence page reports recall, false positives, runtime and review cost.
 <!-- AC:END -->
