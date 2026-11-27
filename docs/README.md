@@ -12,6 +12,7 @@ templates.
 | Path | Holds |
 | --- | --- |
 | `roadmap.md` | the release order and its claims; not a policy |
+| `milestones/` | release horizons: the pdlc manifest catalog, capability vocabulary and activation runbook |
 | `inbox/` | raw analyses, processed in place (`status: processed`) |
 | `specs/` | `SPEC-NNNN-*.md` — the durable record of why the harness changed |
 | `specs/active/` | the pdlc work queue; `plan`, `prompt`, `verify` and `merge` read here |
@@ -38,9 +39,11 @@ what has actually been measured.
 The process policy is [`pipeline.md`](pipeline.md): mode, release tier, retry
 budget and the `lint`/`selftest` gates. A spec enters the queue as
 `specs/active/SPEC-NNNN-*.md` with `status: ready`, a `task:` binding and a
-`files:` list; `pdlc plan` sees only that queue. After `verify` and `merge`, the
-task closes and the run record lands in `runs/`. Specs already implemented move
-to `specs/` as the durable record, untouched by the cycle.
+`files:` list, plus `milestone:` and `capabilities:` under the active release
+horizon ([`milestones/README.md`](milestones/README.md)); `pdlc plan` sees only
+that queue and schedules only the active horizon. After `verify` and `merge`,
+the task closes and the run record lands in `runs/`. Specs already implemented
+move to `specs/` as the durable record, untouched by the cycle.
 
 ## Where to start
 

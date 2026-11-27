@@ -1,0 +1,112 @@
+# Release horizons — manifest catalog
+
+One manifest per release horizon. This directory is the `milestones.directory`
+declared in the frontmatter of [`docs/pipeline.md`](../pipeline.md), and this
+README is documentation: the resolver ignores `README.md`, so only `<id>.md`
+files are manifests.
+
+This repository configures `docs/milestones` explicitly instead of using pdlc's
+default (`docs/backlog/milestones`): `docs/backlog/` is the consuming project's
+product backlog and does not exist here (see [`docs/README.md`](../README.md)).
+The parser validates the configured path like any other repo-relative
+directory, so this is a supported layout, not a workaround. Anyone following
+pdlc's own guide should read the path from the policy block, not from the
+default.
+
+The policy block activates one horizon. A ready spec for a later horizon stays
+visible in `plan` as `horizon_deferred` and is never dispatched;
+`plan` reports the horizon, while `dispatch`, `resume` and `verify` refuse every
+non-current code before any side effect. `groom` stays the candidate-consistency
+gate and does not own horizons. Advancing the horizon is a **human policy
+commit**; a tag alone advances nothing.
+
+## Catalog
+
+| Manifest | GitHub milestone | Issues | Capabilities | Outcome |
+| --- | --- | --- | --- | --- |
+| [`V0.10.0.md`](V0.10.0.md) | `0.10.0` | #27, #26, #28 (conditional) | `prose`, `evals`, `release` | A rewrite is checked by an obligation oracle; controlled language is adopted only on measured cost |
+| [`V0.11.0.md`](V0.11.0.md) | `0.11.0` | #24 | `learning`, `evals`, `release` | A correction becomes one cited proposal for an existing target |
+| [`V0.12.0.md`](V0.12.0.md) | `0.12.0` | #10, #8 | `design`, `evals`, `release` | A visual change is planned and an experience reviewed from reproducible evidence, with declared human review |
+| [`V0.13.0.md`](V0.13.0.md) | `0.13.0` | #9, #25 | `design`, `evals`, `release` | Framing and executable divergence are adopted only if they beat the existing composition |
+
+Parked with no horizon: #20, #21 and #22. Each waits on a real consumer, and a
+manifest is a release claim; a horizon is written when the trigger fires. The
+triggers are recorded on the issues and in [`docs/roadmap.md`](../roadmap.md).
+
+## Capability vocabulary
+
+A manifest authorizes only the capabilities its issues need; a spec declares the
+subset it uses and is refused (`horizon_capability_denied`) outside it.
+
+| Capability | What it covers |
+| --- | --- |
+| `prose` | agent-facing prose: controlled language, semantic preservation, prose sensors |
+| `learning` | evidence-backed learning from corrections, rejections and repeated nudges |
+| `design` | visual change planning, experience review, framing and executable divergence |
+| `evals` | corpus content, fixtures, measurements and published evidence (the harness mechanism stays frozen) |
+| `release` | version cuts, `CHANGELOG.md`, tags and release-blocking fixes |
+| `data` | reserved for a data-product horizon once a real consumer appears (#20, #21) |
+| `protocol` | reserved for generated-UI contract work once a real consumer appears (#22) |
+
+`data` and `protocol` are not authorized by any manifest yet, so a spec that
+declares them is refused until its horizon exists.
+
+## Activation
+
+Activation is a human policy commit, not an agent step: `docs/pipeline.md` is the
+execution policy, and a change there needs its existing human gate and an
+independent review. The order is:
+
+1. The catalog lands with the block still absent, and in-flight runs finish or
+   are deliberately cancelled. A pending spec without `milestone:` is refused as
+   `horizon_missing` the moment the block appears.
+2. A human adds the block to the **frontmatter** of `docs/pipeline.md`, before the
+   closing `---`; the policy parser ignores the body:
+
+   ```yaml
+   pdlc_version: ">=1.9.0" # milestones shipped in pdlc 1.9.0
+   milestones:
+     version: 1
+     directory: docs/milestones
+     active: V0.10.0
+     require_explicit_ready: true
+   ```
+
+3. Groomed specs then declare `milestone: V0.10.0` and, when they need it,
+   `capabilities: [prose, evals]`. `plan` lists a future horizon without
+   scheduling it; `dispatch`, `resume` and `verify` refuse every non-current
+   code; `dispatch --quick` refuses with `horizon_missing` because a quick
+   statement has no spec to bind.
+4. Moving to the next horizon is another human policy commit that changes
+   `active` (and, when the manifest changes, its pinned SHA-256). The active
+   identity enters `policy_hash`, so advancing after a `verify` revokes that
+   verification and preserves branch, worktree and evidence for a fresh
+   authorized cycle. Advance between waves, not mid-wave.
+
+`require_explicit_ready: true` additionally refuses a spec with no `status` as
+`readiness_status_missing`. It changes `plan`, `dispatch` and `resume` for every
+candidate, so choose it deliberately; every spec in this queue already carries a
+`status`.
+
+## Rollback
+
+To stop using horizons, remove the `milestones:` block (or restore the previous
+`active` value) in a reviewed commit. The active identity enters `policy_hash`,
+so removing or changing it revokes any branch verified under the old
+authorization — the intended effect, with the branch, worktree and evidence kept.
+
+Rollback never rewrites history:
+
+- merged specs and recorded run/verification evidence keep the `policy_hash`
+  that was in force when they ran;
+- historical (implemented) specs are not retrofitted with a `milestone:` and do
+  not need one to be re-read;
+- the manifests stay on disk as documentation; a future activation can point at
+  the same catalog.
+
+## Non-goals
+
+This catalog is not a GitHub sync, not a scheduler and not an automatic release
+trigger. GitHub milestones are a manual mirror for tracking; the policy block is
+the gate. The catalog does not migrate the historical spec corpus and does not
+change the milestone parser or its validation rules.

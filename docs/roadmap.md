@@ -40,6 +40,33 @@ real finding is routing (`TASK-101`). The data-product program (#13–#21) is
 groomed (`SPEC-0082`) and queued, but deliberately deferred: no release is
 assigned and dispatch follows the 0.8.x P1s.
 
+## Release horizons (2026-11-27)
+
+The repository now runs with pdlc release horizons. The catalog is
+[`milestones/`](milestones/README.md); the policy block in `docs/pipeline.md`
+makes one horizon active, and a ready spec for a later horizon is visible in
+`plan` but never dispatched. This section is the order for the open issues; the
+0.9.x tables below are history, not the current queue.
+
+| Horizon | Issues | Claim |
+| --- | --- | --- |
+| **V0.10.0** (active) | #27, #26, #28 conditional | an obligation oracle checks a prose rewrite; controlled language is adopted only on measured cost |
+| **V0.11.0** | #24 | a correction becomes one cited proposal for an existing target, with no second store |
+| **V0.12.0** | #10, #8 | a visual change is planned and an experience reviewed from reproducible evidence, under declared human review |
+| **V0.13.0** | #9, #25 | framing and executable divergence are adopted only if they beat the existing composition |
+
+The order inside V0.10.0 is a dependency, not a preference: #27 is the
+deterministic oracle #26 needs, and #28 is a vocabulary sensor that opens only if
+#26's result justifies it. V0.11.0 is independent and cheap to stage. V0.12.0
+and V0.13.0 wait for the consumer and browser evidence the design specs already
+declare; `SPEC-0077` still says the harness does not measure a visual case.
+
+Three open issues are already decided in the repo and close with the decision
+memo: #16, #17 and #19 are `do not add`, measured by the composition screens and
+recorded in [`analysis/data-corpus/decision.md`](analysis/data-corpus/decision.md).
+Reopening needs a staged dbt/Databricks B arm, not another skill. #20, #21 and
+#22 stay parked without a horizon until a real consumer exists.
+
 ## Inputs
 
 GitHub issues are a durable input alongside `docs/inbox/` and the backlog. The
