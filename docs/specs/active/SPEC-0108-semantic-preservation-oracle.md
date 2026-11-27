@@ -1,7 +1,7 @@
 ---
 id: SPEC-0108
 title: The rewrite keeps every obligation it was given
-status: ready
+status: implemented
 priority: P1
 task: TASK-134
 milestone: V0.10.0
