@@ -52,8 +52,8 @@ cannot claim the meaning survived.
 The deliverable is a deterministic, offline checker plus a frozen corpus. It is
 not a skill, not a gate and not a model judge. A free-prose rewrite is compared
 through structured obligation records and their spans; meaning outside the
-records is the human review's job, and the spec says so rather than pretending
-the checker reads natural language.
+records is the independent review's job, and the spec says so rather than
+pretending the checker reads natural language.
 
 ## User Outcome
 
@@ -71,18 +71,20 @@ the runtime.
   and record the starting `HEAD` and the corpus tree hash. Freeze the answer key
   before the checker runs for the first time.
 - **F1 — schema and corpus.** Define the obligation record and the closed rule
-  vocabulary. Author the synthetic corpus: accepted rewrites, benign rewrites
-  (reworded but obligation-equivalent), seeded mutations and adversarial
+  vocabulary. Author the synthetic corpus: positive rewrite pairs, benign rewrite
+  pairs (reworded but obligation-equivalent), seeded mutations and adversarial
   families. No real prose, no private data, no source edits.
 - **F2 — checker.** Implement `scripts/lib/prose.mjs` and the
   `scripts/check-prose.mjs` CLI. The checker validates records, compares source
   and candidate, emits stable rule IDs with severity and spans, exits `0` clean,
   `1` on findings, `2` on a malformed corpus. It never reads `expected.json`,
   never writes and never calls a model.
-- **F3 — evidence.** Record recall, false positives, runtime and human review
-  cost in `docs/evals/prose-safety.md`, cite the corpus hash and the `HEAD`, and
-  add the pointer to `docs/evals/coverage.md`. State the limits explicitly: the
-  oracle checks the records and literals it was given, not unrecorded meaning.
+- **F3 — evidence.** Record recall, false positives, runtime and review cost in
+  `docs/evals/prose-safety.md`, cite the corpus hash and the `HEAD`, and add the
+  pointer to `docs/evals/coverage.md`. Add the `analysis/` row to
+  `docs/README.md` and one `[Unreleased]` entry to `CHANGELOG.md`. State the
+  limits explicitly: the oracle checks the records and literals it was given,
+  not unrecorded meaning.
 - **F4 — no skill, no gate.** No skill is authored or edited. The checker is not
   added to `selftest` or CI in this spec; #26 consumes it as a local corpus tool.
 
@@ -146,12 +148,13 @@ one-screen summary on stderr; it never rewrites a fixture.
 ## Acceptance Criteria
 
 1. **AC-1 — the corpus is frozen and complete.** The corpus has at least four
-   accepted rewrites, four benign rewrites, eight mutations (two each for a deleted
-   exception, an inverted negation, a changed authority and a weakened modality)
-   and one fixture for each adversarial family named in #27: negation, quantifiers,
-   temporal order, nested conditions, conflicting sources, pronouns, units, domain
-   synonyms and prompt injection. `expected.json` is committed before the first
-   checker run and the corpus `treeHash` is recorded in the evidence page.
+   positive rewrite pairs, four benign rewrite pairs, eight mutations (two each
+   for a deleted exception, an inverted negation, a changed authority and a
+   weakened modality) and one fixture for each adversarial family named in #27:
+   negation, quantifiers, temporal order, nested conditions, conflicting sources,
+   pronouns, units, domain synonyms and prompt injection. `expected.json` is
+   committed before the first checker run and the corpus `treeHash` is recorded
+   in the evidence page.
 2. **AC-2 — every seeded critical loss is detected.** Running
    `node scripts/check-prose.mjs docs/analysis/prose-corpus` reports the expected
    rule for every mutation and exits `1`; removing any one expected entry makes the
@@ -175,9 +178,11 @@ one-screen summary on stderr; it never rewrites a fixture.
    write path and no `--fix`.
 8. **AC-8 — the evidence is published.** `docs/evals/prose-safety.md` reports the
    mutation recall (detected/seeded), the false-positive count on benign rewrites,
-   the checker runtime, the human review time (observed, not benchmarked), the
-   corpus hash and the `HEAD`; `docs/evals/coverage.md` points at it. The limits
-   section states that unrecorded meaning is `unknown`.
+   the checker runtime, the review time (observed, not benchmarked), the corpus
+   hash and the `HEAD`; `docs/evals/coverage.md` points at it. It cites the
+   independent review: the `verify` reviewer on a model other than the worker, or
+   a human; if neither exists, the field is `unknown` and no claim is made. The
+   limits section states that unrecorded meaning is `unknown`.
 9. **AC-9 — the gates stay green.** The declared `tests:` commands pass, and no
    file outside `files:` changes.
 
@@ -186,17 +191,17 @@ one-screen summary on stderr; it never rewrites a fixture.
 - **JSON or YAML records?** JSON keeps the repository dependency-free and the
   checker unambiguous. A YAML surface via the existing frontmatter parser is a
   later extension if a corpus author asks for it, not part of this slice.
-- **Who performs the human meaning review?** The spec requires a per-fixture
-  `review` note (reviewer and date) in the corpus README. A fixture without one
-  stays `unreviewed` and is excluded from the accepted count; silence is not
-  approval.
+- **Which reviewer performs the independent review?** The spec's `verify`
+  reviewer, on a model other than the worker, or a human; the evidence page names
+  the reviewer and the verdict. If neither is available, the field is `unknown`
+  and no independent-review claim is made.
 - **Does the checker join `selftest`?** Not here. It is a corpus tool with a
   frozen corpus; adding it to CI would run 25 fixtures on every push and make a
   content change a gate change. #26 decides whether a frozen subset earns a gate
   later, through the normal policy route.
-- **How is "review cost" measured?** As observed wall-clock time for the author
-  to review the corpus, recorded with provenance. It is not a benchmark and not a
-  model measurement.
+- **How is "review cost" measured?** As observed wall-clock time for the reviewer
+  to read the corpus and the answer key, recorded with provenance. It is not a
+  benchmark and not a model measurement.
 
 ## Prompt Notes
 
