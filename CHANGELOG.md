@@ -9,6 +9,18 @@ skills, which cases, and which published measurements.
 
 ## [Unreleased]
 
+### Added
+
+- `check-prose`: a deterministic, offline checker and a frozen synthetic corpus
+  for the semantic preservation of agent-facing prose (SPEC-0108, issue #27).
+  Obligation records (actor, modality, condition, action, exception, scope,
+  evidence, stop) are validated against their source lines and compared field by
+  field; every difference is reported with a closed rule ID, a severity and both
+  spans, and a contradiction the records cannot settle abstains instead of
+  guessing. The 25-fixture corpus was frozen with its answer key before the first
+  run, and the evidence is in `docs/evals/prose-safety.md`. No skill, no gate and
+  no model: the checker is a local corpus tool that #26 consumes.
+
 ### Changed
 
 - `bootstrap-project-harness`: the product interview asks what is known instead

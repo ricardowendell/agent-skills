@@ -224,4 +224,20 @@ one-screen summary on stderr; it never rewrites a fixture.
 
 ## Results
 
-Not measured yet.
+- **The corpus is frozen and the seed is real.** 25 fixtures (4 positive, 4
+  benign, 8 seeded mutations, 9 adversarial families) with the answer key
+  committed at `9763a30` before the first checker run; corpus `treeHash`
+  `9e0d3e4e…aae211` over 126 files. Recall is 8/8 on the seeded mutations and
+  7/7 on the critical adversarial families; the 9 fixtures expected clean
+  produced 0 findings; the conflicting-sources fixture abstains.
+- **The checker is independent of the key and read-only.** The runner is
+  `scripts/lib/prose.test.mjs`; a test copies the corpus without any
+  `expected.json` and the emitted findings are unchanged, and the corpus hash is
+  identical before and after a run. Findings, not just counts, are the output:
+  16 findings (15 `critical`, 1 `abstain`) with both spans where both sides
+  exist.
+- **Limits.** Records and literals only: meaning no record captures is
+  `unknown`, and the independent review field is `unknown` until the `verify`
+  reviewer (or a human) reads the corpus and the key. The oracle is not a gate
+  and is not in `selftest`; #26 decides whether a frozen subset earns one.
+

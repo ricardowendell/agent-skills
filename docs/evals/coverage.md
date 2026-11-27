@@ -6,6 +6,10 @@ what has actually been measured. Counts come from
 directories; they are not estimates. Paths quoted inside a measurement note name
 the layout at the time of that run; SPEC-0058 moved the corpus out of the skill.
 
+The semantic-preservation oracle for agent-facing prose (SPEC-0108) is not a
+skill case and adds no row here: it is a local corpus tool with a frozen
+synthetic corpus, measured in [`prose-safety.md`](prose-safety.md).
+
 | Skill | Cases | Trigger | Manual | Fixture | Evidence recorded |
 | --- | --- | --- | --- | --- | --- |
 | `python-luminary` (draft) | 7 | 2 | 0 | trees 3, 5, 8, 9, 10 | **#10 separator at evidence level, reproduced on three trees: skill 5/5 vs control 0/5** (`2026-11-17T13-43-48--python-luminary` / `2026-11-17T10-18-13--python-luminary--without-skill`, both clean; earlier pairs `10-23-12` and `10-28-20`). The skill runs the bundled scan and names the defects with `file:line`; the control reads the module but never runs a tool, so `ran analyze.py|ruff|ty check` fails in every control draw. Screening first read 3/3 vs 0/3. Canary #1: 7/8 with one infrastructure stall (`2026-11-17T13-51-04`) and 10/12 on the earlier tree (`10-28-20`). #8 non-discriminator 1/1 vs 3/3 (`10-55-54`, control reused from `08-14-33`). #9 regression 1/3 vs 3/3 (`11-01-12`): r1 lost the unittest verdict to `| tail` plus `$?`, which reads tail's status, and r3 never loaded the skill. The artifact was re-measured after growing into a 142-line CLI over an eight-module package with an architecture shape block and project-rooted tools (`6bb8632`); the separator did not move. Earlier rounds retired cases 6 and 7 and measured no separation for micro-fix judgment on deepseek-v4.1-flash and gpt-oss-120b, which is why the candidate is scoped to codebase analysis |
