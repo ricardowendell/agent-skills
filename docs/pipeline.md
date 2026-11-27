@@ -1,6 +1,6 @@
 ---
 mode: orchestrated      # direct | orchestrated
-release_tier: A         # A (semver + CHANGELOG + tag) | B (tag seca)
+release_tier: A         # A (semver + CHANGELOG + tag) | B (bare tag)
 retry_budget: 1         # retries before escalating
 specs_dir: docs/specs/active
 trees_dir: .lane/trees
@@ -19,85 +19,83 @@ milestones:
 
 # Pipeline
 
-Como este repo conduz trabalho com o `pdlc`. Este arquivo é a **policy**: muda
-só por human gate, e a evolução fica versionada no git.
+How this repo does work with `pdlc`. This file is the **policy**: it changes only
+through a human gate, and its evolution stays versioned in git.
 
-## O que este repo é
+## What this repo is
 
-Uma coleção de skills autorais e do harness que as pontua. O manual é
-`CONTRIBUTING.md`; o mapa da documentação é `docs/README.md`. Specs históricas
-(`docs/specs/SPEC-*.md`) são o registro durável. A fila de trabalho do pdlc vive
-em `docs/specs/active/` — uma spec só entra no plano quando é `status: ready` e
-declara `task:`, `files:`, `milestone:` e `capabilities:`.
+A collection of authored skills and the harness that scores them. The manual is
+`CONTRIBUTING.md`; the documentation map is `docs/README.md`. Historical specs
+(`docs/specs/SPEC-*.md`) are the durable record. The pdlc work queue lives in
+`docs/specs/active/` — a spec enters the plan only when it is `status: ready` and
+declares `task:`, `files:`, `milestone:` and `capabilities:`.
 
 ## Mode selection
 
-- **direct**: 1 tarefa sem dependências, sem worktree. Serve para ajustes que não
-  precisam de gate de reviewer.
-- **orchestrated** (default aqui): qualquer spec que precise de `dispatch`,
-  `verify` e `merge`. `verify` exige um worktree limpo em `.lane/trees/<slug>`,
-  então mesmo uma spec única roda como uma onda.
+- **direct**: one task with no dependencies, no worktree. For adjustments that do
+  not need a reviewer gate.
+- **orchestrated** (default here): any spec that needs `dispatch`, `verify` and
+  `merge`. `verify` requires a clean worktree in `.lane/trees/<slug>`, so even a
+  single spec runs as a wave.
 
-## Horizontes de release
+## Release horizons
 
-O bloco `milestones:` no frontmatter ativa uma horizonte por vez (hoje
-`V0.10.0`); o catálogo, as capabilities e o runbook estão em
-`docs/milestones/README.md`. Uma spec `ready` declara `milestone:` e
-`capabilities:` da horizonte ativa. `plan` mostra uma horizonte futura sem
-agendá-la; `dispatch`, `resume` e `verify` recusam qualquer spec fora da ativa.
-Avançar a horizonte é um human gate que muda este arquivo — uma tag sozinha não
-avança nada.
+The `milestones:` block in the frontmatter activates one horizon at a time
+(today `V0.10.0`); the catalog, the capabilities and the runbook are in
+`docs/milestones/README.md`. A `ready` spec declares the `milestone:` and
+`capabilities:` of the active horizon. `plan` shows a future horizon without
+scheduling it; `dispatch`, `resume` and `verify` refuse any spec outside the
+active one. Advancing the horizon is a human gate that changes this file — a tag
+alone advances nothing.
 
-## Estágios
+## Stages
 
-| Estágio | Exit artifact | Gate | Evidência |
+| Stage | Exit artifact | Gate | Evidence |
 | --- | --- | --- | --- |
-| backlog | task no Backlog.md | — | — |
-| ready | spec em `docs/specs/active/` | humano (groom) | `spec_sha` |
-| in_progress | implementação no worktree | — | — |
-| verify | diff commitado e gates verdes | reviewer read-only | APPROVE |
-| merged | merge no branch de trabalho | humano (merge sign-off) | run record |
+| backlog | task in Backlog.md | — | — |
+| ready | spec in `docs/specs/active/` | human (groom) | `spec_sha` |
+| in_progress | implementation in the worktree | — | — |
+| verify | committed diff and green gates | read-only reviewer | APPROVE |
+| merged | merge into the working branch | human (merge sign-off) | run record |
 | released | tag | release gate | tag |
 
 ## Gates
 
-- `lint` — validador de skills; roda no worktree.
-- `selftest` — o mesmo conjunto do CI: `check` (parse, valida e encena cada
-  fixture, sem modelo), testes do harness,
-  testes do bootstrap, sensor parity, e `check-evidence` sobre o store local. O
-  CI não tem o store, então lá roda o resto mais `spec-check` para as specs que
-  o pull request altera.
-- **Evals comportamentais não são gate.** Eles chamam modelo, custam dinheiro e
-  ficam locais; a evidência é o run dir em
-  `~/.local/share/opencode/evals/runs/` e a linha publicada em `docs/evals/`.
+- `lint` — skill validator; runs in the worktree.
+- `selftest` — the same set as CI: `check` (parses, validates and stages every
+  fixture, no model), harness tests, bootstrap tests, sensor parity, and
+  `check-evidence` over the local store. CI does not have the store, so it runs
+  the rest plus `spec-check` for the specs the pull request changes.
+- **Behavioural evals are not a gate.** They call a model, cost money and stay
+  local; the evidence is the run dir under
+  `~/.local/share/opencode/evals/runs/` and the line published in `docs/evals/`.
 
-## Freeze do harness
+## Harness freeze
 
-Desde 2026-11-11 (0.7.7 + SPEC-0081), features novas do harness estão
-congeladas. A reavaliação dessa data mostrou o padrão: o investimento estava
-concentrado no mecanismo de avaliação, não nas capacidades das skills. O freeze
-fixa a superfície que a SPEC-0081 acabou de reduzir.
+Since 2026-11-11 (0.7.7 + SPEC-0081), new harness features are frozen. The
+re-evaluation on that date showed the pattern: the investment was concentrated in
+the evaluation mechanism, not in the capability of the skills. The freeze fixes
+the surface SPEC-0081 had just reduced.
 
-- **Congelado**: assertion kind ou matcher novo, comando ou flag novo no
-  `eval.mjs`, estágio novo no pdlc, camada nova de isolamento, mudança de
-  esquema do store.
-- **A única exceção**: correção de medição que classificou errado um run pago
-  real. A spec cita o run dir e o finding; sem essa evidência, é feature e fica
-  fora.
-- **Fora do freeze**: conteúdo das skills, corpus de evals (casos, fixtures,
-  medições), documentação operacional e compactação, e as correções cobertas
-  pela exceção.
-- **Reabrir o freeze**: exige human gate explícito com a evidência de que o
-  mecanismo atual impede uma medição válida. O critério de saída é o da revisão:
-  demonstrar que uma skill mudou a decisão ou o artefato com custo operacional
-  justificável, de forma consistente — não por calendário.
+- **Frozen**: a new assertion kind or matcher, a new command or flag in
+  `eval.mjs`, a new pdlc stage, a new isolation layer, a store schema change.
+- **The only exception**: a measurement fix that misclassified a real paid run.
+  The spec cites the run dir and the finding; without that evidence it is a
+  feature and stays out.
+- **Outside the freeze**: skill content, the eval corpus (cases, fixtures,
+  measurements), operational documentation and compaction, and the fixes covered
+  by the exception.
+- **Reopening the freeze**: requires an explicit human gate with evidence that
+  the current mechanism prevents a valid measurement. The exit criterion is the
+  review's: demonstrate that a skill changed the decision or the artifact at a
+  justifiable operational cost, consistently — not by calendar.
 
-## Separação de specs
+## Spec separation
 
-- `docs/specs/active/` — fila do pdlc. O `plan`, `prompt`, `verify` e `merge`
-  leem daqui.
-- `docs/specs/` — registro durável das specs já implementadas. Não é tocado pelo
-  ciclo; uma spec ativa pode ser movida para cá depois do merge.
+- `docs/specs/active/` — the pdlc queue. `plan`, `prompt`, `verify` and `merge`
+  read from here.
+- `docs/specs/` — the durable record of implemented specs. The cycle does not
+  touch it; an active spec may be moved here after the merge.
 
 ## Release tier
 
@@ -105,28 +103,31 @@ fixa a superfície que a SPEC-0081 acabou de reduzir.
   `CHANGELOG.md` and an annotated tag. The repo does not ship a package, but the
   artifact is the set of skills plus the evidence behind them, so the version
   names a claim: which skills, which cases, which measurements.
-- Antes de cortar: `pdlc drift` e `pdlc preflight` verdes, `lint` e `selftest`
-  verdes no `main`, e `docs/evals/coverage.md` atualizado. O gate do
-  `pdlc release` exige `package.json.version` e a entry correspondente no
-  `CHANGELOG.md`; o push da tag é human gate.
-- A mudança de B para A foi um human gate em 2026-11-05, com o `0.1.0`
-  registrado retroativamente para os três marcos anteriores (as duas matrizes e a
-  adoção do pdlc). O `pdlc release` cria tag **leve**; todo corte converte para
-  anotada (`git tag -d <v>` + `git tag -a <v> -m "<resumo>"`) antes do push —
-  enquanto o harness não criar anotada, a conversão é passo manual do release.
-- O `pdlc_version` é um **piso** (`>=1.9.0`), não um build exato: o harness é
-  privado e corta várias versões por dia, e o pin exato fazia o `preflight`
-  falhar a cada corte sem dizer nada sobre compatibilidade. O piso nomeia o
-  harness mais antigo contra o qual a policy foi escrita; subir o piso é parte de
-  adotar uma capacidade nova do harness, não de acompanhar releases. O piso subiu
-  de `>=1.0.0` para `>=1.4.0` em 2026-11-08 ao adotar o `status: implemented`
-  gravado no próprio land e o trailer `Pdlc-Bookkeeping` nos commits manuais na
-  main durante uma onda; subiu de `>=1.4.0` para `>=1.9.0` em 2026-11-27 ao
-  adotar as horizontes de release (as milestones chegaram no pdlc 1.9.0).
+- Before cutting: `pdlc drift` and `pdlc preflight` green, `lint` and `selftest`
+  green on `main`, and `docs/evals/coverage.md` updated. The `pdlc release` gate
+  requires `package.json.version` and the matching entry in `CHANGELOG.md`; the
+  tag push is a human gate.
+- The move from B to A was a human gate on 2026-11-05, with `0.1.0` recorded
+  retroactively for the three earlier milestones (the two matrices and the pdlc
+  adoption). `pdlc release` creates a **lightweight** tag; every cut converts it
+  to annotated (`git tag -d <v>` + `git tag -a <v> -m "<summary>"`) before the
+  push — while the harness does not create an annotated tag, the conversion is a
+  manual release step.
+- `pdlc_version` is a **floor** (`>=1.9.0`), not an exact build: the harness is
+  private and cuts several versions a day, and an exact pin made `preflight` fail
+  on every cut without saying anything about compatibility. The floor names the
+  oldest harness against which the policy was written; raising the floor is part
+  of adopting a new harness capability, not of following releases. The floor
+  rose from `>=1.0.0` to `>=1.4.0` on 2026-11-08 when adopting the
+  `status: implemented` recorded on the land itself and the `Pdlc-Bookkeeping`
+  trailer on manual commits to main during a wave; it rose from `>=1.4.0` to
+  `>=1.9.0` on 2026-11-27 when adopting release horizons (milestones arrived in
+  pdlc 1.9.0).
 
 ## Ways of working
 
-- Uma spec por worker; o worker não sai do worktree.
-- O reviewer é read-only e devolve APPROVE ou REJECT com achados `file:line`.
-- Push é human gate; worktrees e branches ficam locais até decisão humana.
-- Mudança de policy (este arquivo) passa por retro e human gate.
+- One spec per worker; the worker does not leave the worktree.
+- The reviewer is read-only and returns APPROVE or REJECT with `file:line`
+  findings.
+- Push is a human gate; worktrees and branches stay local until a human decision.
+- A policy change (this file) goes through retro and a human gate.
