@@ -41,6 +41,8 @@ foi iniciado. Você não sabe (e não deve se importar) com as outras specs.
 - Trabalhe APENAS no diretório atual. Nunca saia dele.
 - Não altere arquivos fora do escopo da spec.
 - **Nunca faça push** — o branch vive localmente até o fan-in.
+- Não edite o manifesto da horizonte ativa (`docs/milestones/<id>.md`): ele entra
+  no `policy_hash` e qualquer mudança invalida a verificação.
 - Se a spec for ambígua ou impossível, NÃO invente: reporte o bloqueio.
 - Evals comportamentais custam dinheiro: rode-os só quando a spec pedir e
   reporte cada run dir. Eles não são gate de `verify`.

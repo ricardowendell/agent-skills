@@ -10,6 +10,7 @@ aqui; não as repete.
   muda só por human gate.
 - `CONTRIBUTING.md` — como contribuir, como medir, como editar o backlog.
 - `docs/README.md` — o mapa da documentação e das evidências.
+- `docs/milestones/` — as horizontes de release (catálogo, capabilities, runbook).
 - `docs/specs/active/` — a fila do pdlc; `docs/specs/` é o registro durável.
 
 ## Acordo de trabalho
@@ -28,7 +29,8 @@ aqui; não as repete.
 - O ciclo é `pdlc plan` → `pdlc prompt` → `pdlc dispatch` → worker → reviewer →
   `pdlc review` → `pdlc verify` → `pdlc merge` → `pdlc audit`, nessa ordem.
 - A fila é `docs/specs/active/`: só entra no plano uma spec `status: ready` com
-  `task:` e `files:`. O `dispatch` abre o worktree dela.
+  `task:`, `files:`, `milestone:` e `capabilities:`. O `dispatch` abre o worktree
+  dela; só a horizonte ativa em `docs/pipeline.md` é despachada.
 - Uma spec por worker; o worker não sai do worktree. O reviewer é read-only e
   devolve APPROVE ou REJECT com `file:line`.
 - `backlog task edit --comment` trunca na primeira linha `---` — use

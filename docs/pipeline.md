@@ -9,7 +9,12 @@ run_records_dir: runs
 agents_dir: .opencode/agents
 lint: node scripts/validate-skills.mjs --root skills
 selftest: node scripts/eval.mjs check --root skills && node --test scripts/lib/evals/*.test.mjs && node --test scripts/lib/*.test.mjs && node --test skills/bootstrap-project-harness/scripts/*.test.mjs && node scripts/check-sensor-parity.mjs && node scripts/check-evidence.mjs
-pdlc_version: ">=1.4.0"
+pdlc_version: ">=1.9.0"
+milestones:
+  version: 1
+  directory: docs/milestones
+  active: V0.10.0
+  require_explicit_ready: true
 ---
 
 # Pipeline
@@ -23,7 +28,7 @@ Uma coleção de skills autorais e do harness que as pontua. O manual é
 `CONTRIBUTING.md`; o mapa da documentação é `docs/README.md`. Specs históricas
 (`docs/specs/SPEC-*.md`) são o registro durável. A fila de trabalho do pdlc vive
 em `docs/specs/active/` — uma spec só entra no plano quando é `status: ready` e
-declara `task:` e `files:`.
+declara `task:`, `files:`, `milestone:` e `capabilities:`.
 
 ## Mode selection
 
@@ -32,6 +37,16 @@ declara `task:` e `files:`.
 - **orchestrated** (default aqui): qualquer spec que precise de `dispatch`,
   `verify` e `merge`. `verify` exige um worktree limpo em `.lane/trees/<slug>`,
   então mesmo uma spec única roda como uma onda.
+
+## Horizontes de release
+
+O bloco `milestones:` no frontmatter ativa uma horizonte por vez (hoje
+`V0.10.0`); o catálogo, as capabilities e o runbook estão em
+`docs/milestones/README.md`. Uma spec `ready` declara `milestone:` e
+`capabilities:` da horizonte ativa. `plan` mostra uma horizonte futura sem
+agendá-la; `dispatch`, `resume` e `verify` recusam qualquer spec fora da ativa.
+Avançar a horizonte é um human gate que muda este arquivo — uma tag sozinha não
+avança nada.
 
 ## Estágios
 
@@ -99,14 +114,15 @@ fixa a superfície que a SPEC-0081 acabou de reduzir.
   adoção do pdlc). O `pdlc release` cria tag **leve**; todo corte converte para
   anotada (`git tag -d <v>` + `git tag -a <v> -m "<resumo>"`) antes do push —
   enquanto o harness não criar anotada, a conversão é passo manual do release.
-- O `pdlc_version` é um **piso** (`>=1.4.0`), não um build exato: o harness é
+- O `pdlc_version` é um **piso** (`>=1.9.0`), não um build exato: o harness é
   privado e corta várias versões por dia, e o pin exato fazia o `preflight`
   falhar a cada corte sem dizer nada sobre compatibilidade. O piso nomeia o
   harness mais antigo contra o qual a policy foi escrita; subir o piso é parte de
   adotar uma capacidade nova do harness, não de acompanhar releases. O piso subiu
   de `>=1.0.0` para `>=1.4.0` em 2026-11-08 ao adotar o `status: implemented`
   gravado no próprio land e o trailer `Pdlc-Bookkeeping` nos commits manuais na
-  main durante uma onda.
+  main durante uma onda; subiu de `>=1.4.0` para `>=1.9.0` em 2026-11-27 ao
+  adotar as horizontes de release (as milestones chegaram no pdlc 1.9.0).
 
 ## Ways of working
 

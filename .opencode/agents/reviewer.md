@@ -26,9 +26,12 @@ Dado um worktree e a spec correspondente:
    worktree está limpo e commitado, então não há diff não commitado para ler.
 2. Compare a implementação contra os critérios de aceite da spec, um por um.
 3. Rode os gates declarados em `docs/pipeline.md` (`lint` e `selftest`).
-4. Se a spec citar run dirs de evals comportamentais, abra cada `result.json` e
+4. Confirme que a spec declara `milestone:` e `capabilities:` da horizonte ativa
+   em `docs/pipeline.md`, e que o diff não altera o manifesto ativo em
+   `docs/milestones/` (ele entra no `policy_hash`).
+5. Se a spec citar run dirs de evals comportamentais, abra cada `result.json` e
    `manifest.json` citado; claim sem run dir é REJECT, não "quase pronto".
-5. Decida:
+6. Decida:
    - **APPROVE** — atende à spec, gates verdes, sem regressões óbvias.
    - **REJECT** — lista objetivos e acionáveis, em ordem de severidade.
 
