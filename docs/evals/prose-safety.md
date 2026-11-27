@@ -24,12 +24,12 @@ corpus and its schema are in
 | False positives | **0** findings on the 9 fixtures expected clean (4 positive, 4 benign, `a08-domain-synonyms`) |
 | Conflict abstention | 1/1: `a05-conflicting-sources` reports `conflict_unresolved` at `severity: abstain` and exits `1` |
 | Total findings | 16 (15 `critical`, 1 `abstain`, 0 `advisory`) |
-| Review time | `unknown` — no independent review has run; not benchmarked, not estimated |
-| Independent review | `unknown` — no reviewer on a model other than the worker, and no human, has read the corpus and the key; no independent-review claim is made |
+| Review time | **13 s** observed (2026-11-27, 19:33:53–19:34:06 -0300) by `opencode-go/gpt-6-luna` reading the corpus and the answer key; observed, not benchmarked |
+| Independent review | `unknown` — the reviewer cannot verify model independence from the worker, and no human review has run; no independent-review claim is made |
 
-The review fields stay `unknown` rather than being filled with a worker's own
-reading. The `verify` stage records the reviewer and the observed wall-clock time
-it took to read the corpus and the answer key; until then no claim is supported.
+The review time is the reviewer's observed wall clock, not an estimate. The
+independent review stays `unknown`: a reviewer whose independence is unverified
+is not an independence claim, and no human has read the corpus and the key.
 
 ## What was run
 
