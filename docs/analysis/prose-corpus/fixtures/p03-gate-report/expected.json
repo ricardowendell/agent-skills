@@ -1,0 +1,5 @@
+{
+  "family": "positive",
+  "note": "The failure count, the flake exception and the exit code survive a rewrite.",
+  "findings": []
+}

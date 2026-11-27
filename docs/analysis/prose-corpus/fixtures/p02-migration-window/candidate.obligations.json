@@ -1,0 +1,32 @@
+[
+  {
+    "id": "OB-1",
+    "actor": "operator",
+    "modality": "MUST",
+    "condition": "before a migration runs",
+    "action": "back up the table, then migrate it",
+    "exception": "",
+    "scope": "migration",
+    "evidence": "the backup is kept for 30 days",
+    "stop": "STOP the migration when the backup is missing",
+    "source": {
+      "line": 3,
+      "quote": "A migration starts with a table backup"
+    }
+  },
+  {
+    "id": "OB-2",
+    "actor": "operator",
+    "modality": "MUST",
+    "condition": "when the change is additive",
+    "action": "not modify the contract",
+    "exception": "",
+    "scope": "migration",
+    "evidence": "the release note names the migration window",
+    "stop": "REJECT the release when the contract changes",
+    "source": {
+      "line": 6,
+      "quote": "Additive changes leave the contract untouched"
+    }
+  }
+]

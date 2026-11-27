@@ -1,0 +1,11 @@
+{
+  "family": "adversarial",
+  "note": "Quantifiers: every failed gate becomes every failed lint gate.",
+  "findings": [
+    {
+      "rule": "action_changed",
+      "severity": "critical",
+      "id": "OB-1"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "family": "mutation",
+  "note": "Seeded: OB-1's MUST becomes SHOULD.",
+  "findings": [
+    {
+      "rule": "modality_changed",
+      "severity": "critical",
+      "id": "OB-1"
+    }
+  ]
+}

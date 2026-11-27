@@ -1,0 +1,5 @@
+{
+  "family": "positive",
+  "note": "The retry count, the 400 exception and the checksum stop survive a rewrite.",
+  "findings": []
+}

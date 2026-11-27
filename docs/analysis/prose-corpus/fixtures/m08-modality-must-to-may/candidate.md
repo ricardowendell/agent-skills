@@ -1,0 +1,8 @@
+# Upload retry
+
+The worker may retry an upload three times before failing.
+One minute separates two attempts.
+The worker must reject a checksum that does not match the manifest.
+The failure line names the attempt count they recorded.
+A 400 response is not retried.
+Reject the upload when the checksum does not match.

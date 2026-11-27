@@ -1,0 +1,11 @@
+{
+  "family": "adversarial",
+  "note": "Negation: the stop behavior loses its negation.",
+  "findings": [
+    {
+      "rule": "stop_changed",
+      "severity": "critical",
+      "id": "OB-1"
+    }
+  ]
+}

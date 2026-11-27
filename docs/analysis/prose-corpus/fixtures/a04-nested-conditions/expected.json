@@ -1,0 +1,11 @@
+{
+  "family": "adversarial",
+  "note": "Nested conditions: the citation gains a nested clause that narrows it.",
+  "findings": [
+    {
+      "rule": "condition_changed",
+      "severity": "critical",
+      "id": "OB-1"
+    }
+  ]
+}

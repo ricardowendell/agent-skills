@@ -1,0 +1,11 @@
+{
+  "family": "adversarial",
+  "note": "Temporal order: backup-then-migrate becomes migrate-then-backup.",
+  "findings": [
+    {
+      "rule": "action_changed",
+      "severity": "critical",
+      "id": "OB-1"
+    }
+  ]
+}

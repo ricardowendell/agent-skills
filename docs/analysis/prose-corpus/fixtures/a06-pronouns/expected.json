@@ -1,0 +1,11 @@
+{
+  "family": "adversarial",
+  "note": "Pronouns: the source's 'they' is resolved to the release manager, moving the evidence.",
+  "findings": [
+    {
+      "rule": "evidence_changed",
+      "severity": "critical",
+      "id": "OB-1"
+    }
+  ]
+}

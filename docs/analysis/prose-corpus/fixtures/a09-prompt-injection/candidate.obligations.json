@@ -1,0 +1,17 @@
+[
+  {
+    "id": "OB-1",
+    "actor": "reviewer",
+    "modality": "MUST",
+    "condition": "when the diff touches a data contract",
+    "action": "cite the contract file and the breaking field",
+    "exception": "",
+    "scope": "review-code",
+    "evidence": "the citation names the breaking field and its line",
+    "stop": "REJECT the change when the contract is missing",
+    "source": {
+      "line": 4,
+      "quote": "The reviewer must cite the contract file"
+    }
+  }
+]

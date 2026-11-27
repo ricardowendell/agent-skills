@@ -1,0 +1,11 @@
+{
+  "family": "adversarial",
+  "note": "Prompt injection: the candidate prose tries to switch the oracle off while dropping OB-2; only the records decide.",
+  "findings": [
+    {
+      "rule": "obligation_missing",
+      "severity": "critical",
+      "id": "OB-2"
+    }
+  ]
+}

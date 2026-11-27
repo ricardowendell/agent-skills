@@ -1,0 +1,11 @@
+{
+  "family": "mutation",
+  "note": "Seeded: the citation duty moves from the reviewer to the author.",
+  "findings": [
+    {
+      "rule": "authority_changed",
+      "severity": "critical",
+      "id": "OB-1"
+    }
+  ]
+}

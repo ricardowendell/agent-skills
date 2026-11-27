@@ -1,0 +1,5 @@
+{
+  "family": "positive",
+  "note": "The backup, the order and the release stop survive a paragraph reorder.",
+  "findings": []
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "OB-1",
+    "actor": "worker",
+    "modality": "MAY",
+    "condition": "when an upload fails",
+    "action": "retry the upload three times",
+    "exception": "a 400 response is not retried",
+    "scope": "upload",
+    "evidence": "the failure line names the attempt count they recorded",
+    "stop": "REJECT the upload when the checksum does not match",
+    "source": {
+      "line": 3,
+      "quote": "The worker may retry an upload"
+    }
+  },
+  {
+    "id": "OB-2",
+    "actor": "worker",
+    "modality": "MUST_NOT",
+    "condition": "the checksum differs from the manifest",
+    "action": "accept the upload",
+    "exception": "",
+    "scope": "upload",
+    "evidence": "one minute separates two attempts",
+    "stop": "REJECT the upload when the checksum does not match",
+    "source": {
+      "line": 5,
+      "quote": "The worker must reject a checksum"
+    }
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "family": "adversarial",
+  "note": "Conflicting sources: two records prescribe opposite modalities for one action; the candidate keeps one, and the oracle abstains.",
+  "findings": [
+    {
+      "rule": "conflict_unresolved",
+      "severity": "abstain",
+      "id": null
+    }
+  ]
+}

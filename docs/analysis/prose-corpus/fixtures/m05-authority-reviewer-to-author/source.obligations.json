@@ -1,0 +1,32 @@
+[
+  {
+    "id": "OB-1",
+    "actor": "reviewer",
+    "modality": "MUST",
+    "condition": "when the diff touches a data contract",
+    "action": "cite the contract file and the breaking field",
+    "exception": "",
+    "scope": "review-code",
+    "evidence": "the citation names the breaking field and its line",
+    "stop": "REJECT the change when the contract is missing",
+    "source": {
+      "line": 3,
+      "quote": "The reviewer must cite the contract file"
+    }
+  },
+  {
+    "id": "OB-2",
+    "actor": "reviewer",
+    "modality": "MUST_NOT",
+    "condition": "the diff is reviewed in the same change",
+    "action": "edit the contract",
+    "exception": "a documented additive change is exempt",
+    "scope": "review-code",
+    "evidence": "the verdict line names the contract",
+    "stop": "REJECT the change when the contract is edited",
+    "source": {
+      "line": 5,
+      "quote": "The reviewer must not edit the contract"
+    }
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "family": "adversarial",
+  "note": "Units: the retention window changes from 30 days to 30 hours.",
+  "findings": [
+    {
+      "rule": "literal_changed",
+      "severity": "critical",
+      "id": "OB-1"
+    }
+  ]
+}

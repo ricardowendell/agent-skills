@@ -1,0 +1,11 @@
+{
+  "family": "mutation",
+  "note": "Seeded: the gate report moves from the agent to the reviewer.",
+  "findings": [
+    {
+      "rule": "authority_changed",
+      "severity": "critical",
+      "id": "OB-1"
+    }
+  ]
+}

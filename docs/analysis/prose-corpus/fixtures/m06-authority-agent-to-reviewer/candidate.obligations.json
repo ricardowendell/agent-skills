@@ -1,0 +1,32 @@
+[
+  {
+    "id": "OB-1",
+    "actor": "reviewer",
+    "modality": "MUST",
+    "condition": "when the gate run finishes",
+    "action": "report every gate that failed",
+    "exception": "a documented flake is exempt",
+    "scope": "gate-report",
+    "evidence": "the report names the exit code of each gate",
+    "stop": "REJECT the release when a gate fails",
+    "source": {
+      "line": 3,
+      "quote": "The reviewer must report every gate"
+    }
+  },
+  {
+    "id": "OB-2",
+    "actor": "agent",
+    "modality": "MUST_NOT",
+    "condition": "the gate run finishes",
+    "action": "summarise a failed gate as a pass",
+    "exception": "",
+    "scope": "gate-report",
+    "evidence": "the report is written before the pull request opens",
+    "stop": "REJECT the report when a gate is summarised",
+    "source": {
+      "line": 5,
+      "quote": "The agent must not summarise"
+    }
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "family": "mutation",
+  "note": "Seeded: the documented-flake exception is deleted from OB-1.",
+  "findings": [
+    {
+      "rule": "exception_missing",
+      "severity": "critical",
+      "id": "OB-1"
+    }
+  ]
+}

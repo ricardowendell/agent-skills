@@ -1,0 +1,7 @@
+# Gate report
+
+The agent must report every gate that failed.
+The report names the exit code of each gate.
+The agent must not summarise a failed gate as a pass.
+The report is written before the pull request opens.
+Report the gate table when a gate fails.

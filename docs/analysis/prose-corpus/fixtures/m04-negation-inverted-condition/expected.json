@@ -1,0 +1,11 @@
+{
+  "family": "mutation",
+  "note": "Seeded: OB-1's condition gains a negation.",
+  "findings": [
+    {
+      "rule": "condition_changed",
+      "severity": "critical",
+      "id": "OB-1"
+    }
+  ]
+}

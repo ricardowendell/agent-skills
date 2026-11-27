@@ -1,0 +1,11 @@
+{
+  "family": "mutation",
+  "note": "Seeded: OB-2's action loses its negation; the modality is untouched.",
+  "findings": [
+    {
+      "rule": "action_changed",
+      "severity": "critical",
+      "id": "OB-2"
+    }
+  ]
+}
