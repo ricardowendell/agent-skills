@@ -425,7 +425,9 @@ async function main() {
   const stored = loadState({ corpusHash: hash, fresh: opt.fresh })
   const state = {
     repo,
-    head,
+    // The recorded head is the last commit a draw was staged from, not the
+    // commit that happens to reprint the document.
+    head: stored?.head ?? head,
     tmp,
     byCase,
     corpusHash: hash,
@@ -479,6 +481,7 @@ async function main() {
       // The draw counts when it starts: a killed or aborted attempt is still a
       // draw, and the open record lets the next resume name it.
       state.draws++
+      state.head = head
       state.openDraw[key(cell)] = { case: cell.case, arm: cell.arm, at: new Date().toISOString() }
       saveState(state)
       try {
