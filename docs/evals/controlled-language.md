@@ -125,8 +125,9 @@ not a pass and not a failure; it leaves the arm's denominator.
 
 Limits of this record: one repetition per cell (a signal, not a rate); USD cost
 is `unknown` because the provider records `cost: 0`; the cells ran across three
-runner commits (`122ddb8`, `21e5cbb`, `0d4794b`) with the corpus and the graded
-skills unchanged (corpus `b7344826…`). No skill, fixture or corpus file moved.
+runner commits (`122ddb8`, `21e5cbb`, `0d4794b`) and the record was aggregated at
+`074fcfa`, with the corpus and the graded skills unchanged (corpus
+`b7344826…`). No skill, fixture or corpus file moved.
 Cases 04 and 05 change an eval **fixture** surface, not the skill: their four
 arms differ by `surfaceHash` while `skillHash` stays identical by design.
 

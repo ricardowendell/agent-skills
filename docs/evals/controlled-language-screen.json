@@ -2074,9 +2074,10 @@
     "one model: no second model and no strong-model baseline",
     "cost is measured in tokens; the provider records cost: 0, so USD is unknown, never zero",
     "an infrastructure draw (stall, timeout, provider abort) is excluded from the denominator and named",
-    "no behavioural retry; the harness infrastructure retry is recorded and named"
+    "no behavioural retry; the harness infrastructure retry is recorded and named",
+    "a case whose surface is an eval fixture changes the fixture, not the skill: its arms differ by surfaceHash while skillHash is identical by design"
   ],
-  "head": "0d4794b8e607b2d3ba7dfe0ea59e955f4fea7603",
+  "head": "074fcfa109eb11226cc8b054d02995cca1d08b17",
   "infrastructureRetries": [
     {
       "cell": "01-implement-from-prompt-1/B",
@@ -2133,9 +2134,5 @@
       "runDir": "2026-11-28T05-59-43--review-code--opencode-go-deepseek-v4-1-flash"
     }
   ],
-  "complete": true,
-  "notes": [
-    "case 04 and 05 change an eval fixture surface, not the skill: the four arms differ by surfaceHash while skillHash is identical by design",
-    "the 18 aborted draws were killed mid-flight by shell-daemon/window shutdowns; they started and left a manifest with status running and no result, so they are named here and excluded from every arm"
-  ]
+  "complete": true
 }
