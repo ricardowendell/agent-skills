@@ -16,6 +16,12 @@ from the totals. It was authored offline and has been measured by no model:
 | Instrument | Corpus | Split | Model | Evidence |
 | --- | --- | --- | --- | --- |
 | `decision-contract` | 80 authored cases, 5 families | development 40 / calibration 20 / held-out 20 | none (rules-only baseline) | [`semantic-decisions.md`](semantic-decisions.md) |
+| `correction-proposal` | 60 authored cases, 6 classes | development 30 / calibration 15 / held-out 15 | none (rules-only baseline) | [`correction-learning.md`](correction-learning.md) |
+
+The correction proposal contract (SPEC-0112) is the second such instrument and
+is likewise absent from the totals. It is synthetic and answers no model: the
+page records the rules-only floor, and the model arms and the pinned
+`learn-taste` comparison are not authorized.
 
 | Skill | Cases | Trigger | Manual | Fixture | Evidence recorded |
 | --- | --- | --- | --- | --- | --- |

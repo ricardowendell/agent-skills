@@ -11,6 +11,19 @@ skills, which cases, and which published measurements.
 
 ### Added
 
+- `check-correction-corpus`: the correction proposal contract, a frozen 60-case
+  synthetic corpus and the rules-only baseline (SPEC-0112, issue #24, first
+  slice). One versioned proposal record per case — source references from the
+  supplied candidates only, a narrow or durable applicability, a rationale
+  status, one evaluation, one existing target and `promotion: none` — is shared
+  by every arm; an inferred rationale must require confirmation, and the
+  validator names every rejection class, including an unknown source, a
+  non-candidate source, a duplicate proposal id, a stale context digest, an
+  invalid target and a forbidden promotion. The 60 cases cover six classes and
+  three pre-fixed splits, the rules arm runs offline, and the held-out baseline
+  with its false generalization and recurrence counts is published in
+  `docs/evals/correction-learning.md` with a compose decision. No model, no
+  socket, no store, no new dependency and zero paid draws.
 - `check-decision-corpus`: the bounded decision contract, a frozen 80-case
   labeled corpus and the rules-only baseline (SPEC-0111, issue #29, first
   slice). One versioned question record (function, question kind, allowed

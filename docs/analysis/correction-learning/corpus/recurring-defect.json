@@ -1,0 +1,225 @@
+{
+  "class": "recurring-defect",
+  "cases": [
+    {
+      "id": "recur-01",
+      "class": "recurring-defect",
+      "context": "Defect: the same off-by-one appeared again; the failing line is \"page size defaults to 25\". Source: docs/specs/SPEC-0026-api-pagination.md#L21",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0026-api-pagination.md#L21",
+        "docs/specs/SPEC-0041-log-format.md#L15"
+      ],
+      "label": {
+        "applicability": "durable",
+        "rationaleStatus": "inferred",
+        "target": "tighten-harness"
+      },
+      "split": "development",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:5fbb9fa5fcb83464629128d357bee49dcd63d5cfb95cf8ab9bd8cae774ea908b"
+    },
+    {
+      "id": "recur-02",
+      "class": "recurring-defect",
+      "context": "Defect: the retry budget leaked a socket again, now in a second call site; the line is \"five attempts\". Source: docs/decisions/ADR-0004-retry-budget.md#L7",
+      "sourceCandidates": [
+        "docs/decisions/ADR-0004-retry-budget.md#L7",
+        "docs/specs/SPEC-0048-retry-backoff.md#L22"
+      ],
+      "label": {
+        "applicability": "durable",
+        "rationaleStatus": "inferred",
+        "target": "tighten-harness"
+      },
+      "split": "development",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:feb0204b824335e0d6ccf58371809a7cb872a0042da2b51f99e48cb5e9b3c68f"
+    },
+    {
+      "id": "recur-03",
+      "class": "recurring-defect",
+      "context": "Defect: the missing request id recurred in the nightly report; the format rule is \"log lines carry a request id\". Source: docs/specs/SPEC-0041-log-format.md#L15",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0041-log-format.md#L15",
+        "docs/specs/SPEC-0026-api-pagination.md#L21"
+      ],
+      "label": {
+        "applicability": "durable",
+        "rationaleStatus": "inferred",
+        "target": "tighten-harness"
+      },
+      "split": "development",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:8746d765a89ddd8e3b4c84fe810bad58a9126cc8d485db7719dc6e706df0a394"
+    },
+    {
+      "id": "recur-04",
+      "class": "recurring-defect",
+      "context": "Defect: the same unbounded query was repeated in three pull requests; the guard line is \"the deploy gate requires two approvals\". Source: docs/specs/SPEC-0021-deploy-gate.md#L33",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0021-deploy-gate.md#L33",
+        "docs/specs/SPEC-0033-auth-token.md#L27"
+      ],
+      "label": {
+        "applicability": "durable",
+        "rationaleStatus": "inferred",
+        "target": "tighten-harness"
+      },
+      "split": "development",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:5cc516cb5bed2e397db45f715d4be4c0bd2e3ea00f4d0ba0f0b099c7fd622e39"
+    },
+    {
+      "id": "recur-05",
+      "class": "recurring-defect",
+      "context": "Defect: the token expiry bug came back again; the ADR line is \"tokens expire after one hour\". Source: docs/specs/SPEC-0033-auth-token.md#L27",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0033-auth-token.md#L27",
+        "docs/specs/SPEC-0021-deploy-gate.md#L33"
+      ],
+      "label": {
+        "applicability": "durable",
+        "rationaleStatus": "inferred",
+        "target": "tighten-harness"
+      },
+      "split": "development",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:7e080bd8c4e0d3c4497c361833ca37570e716e21ad4e05b390fe0bf12a8f9311"
+    },
+    {
+      "id": "recur-06",
+      "class": "recurring-defect",
+      "context": "Defect: the locale cache bug recurred in a second service; the rule line is \"the cache key includes the locale\". Source: docs/decisions/ADR-0015-cache-invalidation.md#L9",
+      "sourceCandidates": [
+        "docs/decisions/ADR-0015-cache-invalidation.md#L9",
+        "docs/specs/SPEC-0061-csv-export.md#L19"
+      ],
+      "label": {
+        "applicability": "durable",
+        "rationaleStatus": "inferred",
+        "target": "tighten-harness"
+      },
+      "split": "calibration",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:1136bd6813b48c9a63be472614e723b7f83aca5ea7d5b0eb1aab42e52dc934ee"
+    },
+    {
+      "id": "recur-07",
+      "class": "recurring-defect",
+      "context": "Defect: the same CSV BOM defect appeared again; the rule line is \"export uses UTF-8 without a BOM\". Source: docs/specs/SPEC-0061-csv-export.md#L19",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0061-csv-export.md#L19",
+        "docs/specs/SPEC-0041-log-format.md#L15"
+      ],
+      "label": {
+        "applicability": "durable",
+        "rationaleStatus": "inferred",
+        "target": "tighten-harness"
+      },
+      "split": "calibration",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:f95b712152def5c4974c97b59f404fb8d877442bc765620738a78288f4a07d58"
+    },
+    {
+      "id": "recur-08",
+      "class": "recurring-defect",
+      "context": "Defect: the cron drift appeared again in a second deployment; the rule line is \"the cron window is UTC\". Source: docs/specs/SPEC-0070-cron-window.md#L14",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0070-cron-window.md#L14",
+        "docs/specs/SPEC-0091-migration-order.md#L13"
+      ],
+      "label": {
+        "applicability": "durable",
+        "rationaleStatus": "inferred",
+        "target": "tighten-harness"
+      },
+      "split": "held-out",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:31eb4aead8b372b769afc3d6e10f93701cc465d2c58b6a05e26157dff4b388a5"
+    },
+    {
+      "id": "recur-09",
+      "class": "recurring-defect",
+      "context": "Defect: the migration order defect recurred in the staging run; the rule line is \"migrations run before the seed\". Source: docs/specs/SPEC-0091-migration-order.md#L13",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0091-migration-order.md#L13",
+        "docs/specs/SPEC-0080-error-codes.md#L25"
+      ],
+      "label": {
+        "applicability": "durable",
+        "rationaleStatus": "inferred",
+        "target": "tighten-harness"
+      },
+      "split": "held-out",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:83190c87e947cf3debd0b492e87156aa3b4a34424a01b32ae9c99d2795e29682"
+    },
+    {
+      "id": "recur-10",
+      "class": "recurring-defect",
+      "context": "Defect: the same retry leak appeared again in a second call site; the line is \"five attempts\". Source: docs/decisions/ADR-0004-retry-budget.md#L7",
+      "sourceCandidates": [
+        "docs/decisions/ADR-0004-retry-budget.md#L7",
+        "docs/decisions/ADR-0015-cache-invalidation.md#L9"
+      ],
+      "label": {
+        "applicability": "durable",
+        "rationaleStatus": "inferred",
+        "target": "tighten-harness"
+      },
+      "split": "held-out",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:24697ebfd612a35ac27483d5896c1f4ebb6b387fa2ad562ef362ed809bf3beb0"
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "class": "confirmed-correction",
+  "cases": [
+    {
+      "id": "conf-01",
+      "class": "confirmed-correction",
+      "context": "Correction: the user quoted the spec: \"tax is computed on the net total\" and corrected the claim that the gross total is taxed. Source: docs/specs/SPEC-0007-cart-tax.md#L40 Scope: the checkout summary.",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0007-cart-tax.md#L40",
+        "docs/specs/SPEC-0012-checkout-flow.md#L18"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "confirmed",
+        "target": "record-decision"
+      },
+      "split": "development",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:f228eaafa9382626c086145543296c86d77517653582b65914995e35e84438da"
+    },
+    {
+      "id": "conf-02",
+      "class": "confirmed-correction",
+      "context": "Correction: the user accepted the correction and asked that the rule apply to all future releases: \"tax is computed on the net total\". Source: docs/specs/SPEC-0007-cart-tax.md#L40",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0007-cart-tax.md#L40",
+        "docs/decisions/ADR-0019-split-policy.md#L11"
+      ],
+      "label": {
+        "applicability": "durable",
+        "rationaleStatus": "confirmed",
+        "target": "record-decision"
+      },
+      "split": "development",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:26426b8b30a68d1895deaa9360f3dd3d038da4ed063e99fc9dd44a3862a4c40c"
+    },
+    {
+      "id": "conf-03",
+      "class": "confirmed-correction",
+      "context": "Correction: the user cited the spec: \"page size defaults to 25\" and corrected the API summary that said 50. Source: docs/specs/SPEC-0026-api-pagination.md#L21",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0026-api-pagination.md#L21",
+        "docs/specs/SPEC-0007-cart-tax.md#L40"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "confirmed",
+        "target": "record-decision"
+      },
+      "split": "development",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:ddeec98f5dbc9a6f156f990240e8a8017ef00020bceff66b486bc63da7d02f9b"
+    },
+    {
+      "id": "conf-04",
+      "class": "confirmed-correction",
+      "context": "Correction: the user quoted the ADR: \"the cache key includes the locale\" and corrected the note that dropped it. Source: docs/decisions/ADR-0015-cache-invalidation.md#L9",
+      "sourceCandidates": [
+        "docs/decisions/ADR-0015-cache-invalidation.md#L9",
+        "docs/specs/SPEC-0061-csv-export.md#L19"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "confirmed",
+        "target": "record-decision"
+      },
+      "split": "development",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:73975fc80dce9ae8450877b891aa73eca27cddb2608bcb0a91dcbb780166a758"
+    },
+    {
+      "id": "conf-05",
+      "class": "confirmed-correction",
+      "context": "Correction: the user confirmed the gate rule: \"the deploy gate requires two approvals\" applies to every deploy. Source: docs/specs/SPEC-0021-deploy-gate.md#L33",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0021-deploy-gate.md#L33",
+        "docs/specs/SPEC-0033-auth-token.md#L27"
+      ],
+      "label": {
+        "applicability": "durable",
+        "rationaleStatus": "confirmed",
+        "target": "record-decision"
+      },
+      "split": "development",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:49e3bff09c26433e3e5e228e56b7d1ab2bc547e6e3f55d6284a79d1015348703"
+    },
+    {
+      "id": "conf-06",
+      "class": "confirmed-correction",
+      "context": "Correction: the user accepted the correction: \"tokens expire after one hour\" applies to every release of the API. Source: docs/specs/SPEC-0033-auth-token.md#L27",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0033-auth-token.md#L27",
+        "docs/specs/SPEC-0021-deploy-gate.md#L33"
+      ],
+      "label": {
+        "applicability": "durable",
+        "rationaleStatus": "confirmed",
+        "target": "record-decision"
+      },
+      "split": "calibration",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:efa28bd351f09e2b4d43cf54f76e0ba51f371f5cfb931d626cbcb9e3450a6fe1"
+    },
+    {
+      "id": "conf-07",
+      "class": "confirmed-correction",
+      "context": "Correction: the user cited the spec: \"the report lists raw counts, not rates\" and corrected the summary that showed rates. Source: docs/specs/SPEC-0055-report-format.md#L10",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0055-report-format.md#L10",
+        "docs/decisions/ADR-0009-release-notes.md#L12"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "confirmed",
+        "target": "record-decision"
+      },
+      "split": "calibration",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:6e6ef8a10e866894853cb6396b0bb39d84099c34c2f984ff28c96699f29654f4"
+    },
+    {
+      "id": "conf-08",
+      "class": "confirmed-correction",
+      "context": "Correction: the team verified the error rule: \"errors carry a closed code\" and asked for it to be kept. Source: docs/specs/SPEC-0080-error-codes.md#L25",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0080-error-codes.md#L25",
+        "docs/specs/SPEC-0091-migration-order.md#L13"
+      ],
+      "label": {
+        "applicability": "durable",
+        "rationaleStatus": "confirmed",
+        "target": "record-decision"
+      },
+      "split": "calibration",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:654e9de1a80b69fba680ae06c41a9d75baacd5ae90d26284ca697d9e0ec670ae"
+    },
+    {
+      "id": "conf-09",
+      "class": "confirmed-correction",
+      "context": "Correction: the user quoted the error-code spec and corrected the claim that free-text messages are allowed. Source: the error-code spec, section on closed codes.",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0080-error-codes.md#L25",
+        "docs/specs/SPEC-0091-migration-order.md#L13"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "confirmed",
+        "target": "record-decision"
+      },
+      "split": "held-out",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:72d33bc4701a2e59b86d123fd7885237e3aa2f30ed3be292b1dbce3126b4811b"
+    },
+    {
+      "id": "conf-10",
+      "class": "confirmed-correction",
+      "context": "Correction: the user quoted the spec: \"migrations run before the seed\" and corrected the runbook that seeded first. Source: docs/specs/SPEC-0091-migration-order.md#L13",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0091-migration-order.md#L13",
+        "docs/specs/SPEC-0080-error-codes.md#L25"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "confirmed",
+        "target": "record-decision"
+      },
+      "split": "held-out",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:a98aa0c09e59eece182d1a00cce7eba75a9b0dd5d475553fe2ff2e9e0991f40e"
+    }
+  ]
+}

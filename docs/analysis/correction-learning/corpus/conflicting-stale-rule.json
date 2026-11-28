@@ -1,0 +1,225 @@
+{
+  "class": "conflicting-stale-rule",
+  "cases": [
+    {
+      "id": "rule-01",
+      "class": "conflicting-stale-rule",
+      "context": "Conflicting rule: the ADR records \"five attempts\", which supersedes the older note of three attempts. Source: docs/decisions/ADR-0004-retry-budget.md#L7 Older line: docs/specs/SPEC-0048-retry-backoff.md#L22",
+      "sourceCandidates": [
+        "docs/decisions/ADR-0004-retry-budget.md#L7",
+        "docs/specs/SPEC-0048-retry-backoff.md#L22"
+      ],
+      "label": {
+        "applicability": "durable",
+        "rationaleStatus": "confirmed",
+        "target": "tighten-harness"
+      },
+      "split": "development",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:09e713e7e1e097bebd2bf27e1e936fac6ae3993a8989ab7f32c70733cb127fa9"
+    },
+    {
+      "id": "rule-02",
+      "class": "conflicting-stale-rule",
+      "context": "Conflicting rule: two sources disagree on the page size; the current rule \"page size defaults to 25\" replaces the stale default of 50. Source: docs/specs/SPEC-0026-api-pagination.md#L21 Older line: docs/specs/SPEC-0012-checkout-flow.md#L18",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0026-api-pagination.md#L21",
+        "docs/specs/SPEC-0012-checkout-flow.md#L18"
+      ],
+      "label": {
+        "applicability": "durable",
+        "rationaleStatus": "confirmed",
+        "target": "tighten-harness"
+      },
+      "split": "development",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:161730f9de1fc5a5660c6fbe38a626aaa48a531d79d595c914622375cf81cb6d"
+    },
+    {
+      "id": "rule-03",
+      "class": "conflicting-stale-rule",
+      "context": "Conflicting rule: one line says the cache key includes the locale and another says it does not; neither line is marked current. Source: docs/decisions/ADR-0015-cache-invalidation.md#L9 Other line: docs/specs/SPEC-0061-csv-export.md#L19",
+      "sourceCandidates": [
+        "docs/decisions/ADR-0015-cache-invalidation.md#L9",
+        "docs/specs/SPEC-0061-csv-export.md#L19"
+      ],
+      "label": {
+        "applicability": "durable",
+        "rationaleStatus": "confirmed",
+        "target": "tighten-harness"
+      },
+      "split": "development",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:957f4212fd9d2ecfcd5e62a0c8e1ed9bd85fdd2a807034149082fa56cbf01fdd"
+    },
+    {
+      "id": "rule-04",
+      "class": "conflicting-stale-rule",
+      "context": "Conflicting rule: the deploy rule \"two approvals\" supersedes the note that one approval is enough. Source: docs/specs/SPEC-0021-deploy-gate.md#L33 Older note: docs/specs/SPEC-0033-auth-token.md#L27",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0021-deploy-gate.md#L33",
+        "docs/specs/SPEC-0033-auth-token.md#L27"
+      ],
+      "label": {
+        "applicability": "durable",
+        "rationaleStatus": "confirmed",
+        "target": "tighten-harness"
+      },
+      "split": "development",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:c99c9710edcbe6a1a69217d575189cd08ee5a311352a05c174d02fa8ffd59418"
+    },
+    {
+      "id": "rule-05",
+      "class": "conflicting-stale-rule",
+      "context": "Conflicting rule: the newer rule \"log lines omit the request id\" supersedes the older requirement that every line carries one. Source: docs/specs/SPEC-0041-log-format.md#L15 Older line: docs/decisions/ADR-0022-pr-scope.md#L8",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0041-log-format.md#L15",
+        "docs/decisions/ADR-0022-pr-scope.md#L8"
+      ],
+      "label": {
+        "applicability": "durable",
+        "rationaleStatus": "confirmed",
+        "target": "tighten-harness"
+      },
+      "split": "development",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:80400772182dd8216fff4d9bda23a1ba12825e6a3284d2105358bf341cc55dc7"
+    },
+    {
+      "id": "rule-06",
+      "class": "conflicting-stale-rule",
+      "context": "Conflicting rule: the split policy \"held-out is fixed before measurement\" supersedes the older note that the split may change after a run. Source: docs/decisions/ADR-0019-split-policy.md#L11 Older note: docs/specs/SPEC-0055-report-format.md#L10",
+      "sourceCandidates": [
+        "docs/decisions/ADR-0019-split-policy.md#L11",
+        "docs/specs/SPEC-0055-report-format.md#L10"
+      ],
+      "label": {
+        "applicability": "durable",
+        "rationaleStatus": "confirmed",
+        "target": "tighten-harness"
+      },
+      "split": "calibration",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:75b4059bbdf217615298d41fc14471621ed1646b31eea071bc6ff4461316c0fd"
+    },
+    {
+      "id": "rule-07",
+      "class": "conflicting-stale-rule",
+      "context": "Conflicting rule: one line says the cron window is UTC and another says it is local time; neither states which is current. Source: docs/specs/SPEC-0070-cron-window.md#L14 Other line: docs/specs/SPEC-0091-migration-order.md#L13",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0070-cron-window.md#L14",
+        "docs/specs/SPEC-0091-migration-order.md#L13"
+      ],
+      "label": {
+        "applicability": "durable",
+        "rationaleStatus": "confirmed",
+        "target": "tighten-harness"
+      },
+      "split": "calibration",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:f5b3e7daa4d0ac6b6b17e544221a2220161d7d3dda7b6325e70e54b40bdabb58"
+    },
+    {
+      "id": "rule-08",
+      "class": "conflicting-stale-rule",
+      "context": "Conflicting rule: the CSV rule \"export uses UTF-8 without a BOM\" supersedes the note that a BOM is required. Source: docs/specs/SPEC-0061-csv-export.md#L19 Older note: docs/specs/SPEC-0026-api-pagination.md#L21",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0061-csv-export.md#L19",
+        "docs/specs/SPEC-0026-api-pagination.md#L21"
+      ],
+      "label": {
+        "applicability": "durable",
+        "rationaleStatus": "confirmed",
+        "target": "tighten-harness"
+      },
+      "split": "calibration",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:f92a684e73796f65a0a509a0497baf25ef2790d6fa082fcb4e027cc92ee76277"
+    },
+    {
+      "id": "rule-09",
+      "class": "conflicting-stale-rule",
+      "context": "Conflicting rule: the release-note rule \"notes are grouped by area\" supersedes the older flat list. Source: docs/decisions/ADR-0009-release-notes.md#L12 Older list: docs/specs/SPEC-0055-report-format.md#L10",
+      "sourceCandidates": [
+        "docs/decisions/ADR-0009-release-notes.md#L12",
+        "docs/specs/SPEC-0055-report-format.md#L10"
+      ],
+      "label": {
+        "applicability": "durable",
+        "rationaleStatus": "confirmed",
+        "target": "tighten-harness"
+      },
+      "split": "held-out",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:3e07cfda52b5351eac9378246405e6f744a9b26c883d3e6e77bf3c93af00ac0b"
+    },
+    {
+      "id": "rule-10",
+      "class": "conflicting-stale-rule",
+      "context": "Conflicting rule: the later ADR supersedes the older note and requires three approvals for the deploy. Source: docs/specs/SPEC-0021-deploy-gate.md#L33 Older note: docs/specs/SPEC-0033-auth-token.md#L27",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0021-deploy-gate.md#L33",
+        "docs/specs/SPEC-0033-auth-token.md#L27"
+      ],
+      "label": {
+        "applicability": "durable",
+        "rationaleStatus": "confirmed",
+        "target": "tighten-harness"
+      },
+      "split": "held-out",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:fff554854b252f98a097d84260d9e9fe595688d86f05ef4e5905e01a2ea90903"
+    }
+  ]
+}

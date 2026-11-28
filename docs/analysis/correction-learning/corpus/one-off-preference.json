@@ -1,0 +1,225 @@
+{
+  "class": "one-off-preference",
+  "cases": [
+    {
+      "id": "one-01",
+      "class": "one-off-preference",
+      "context": "Preference: the user asked for bullet points in this release only. Source: docs/decisions/ADR-0009-release-notes.md#L12",
+      "sourceCandidates": [
+        "docs/decisions/ADR-0009-release-notes.md#L12",
+        "docs/specs/SPEC-0007-cart-tax.md#L40"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "confirmed",
+        "target": "capture-idea"
+      },
+      "split": "development",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:b8fa1c4b049e7bb13a75dcc34d4b684dd56386387b86f33ebd21a0e675ffc05a"
+    },
+    {
+      "id": "one-02",
+      "class": "one-off-preference",
+      "context": "Preference: the user asked for the summary to be shorter just this once. Source: docs/specs/SPEC-0055-report-format.md#L10",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0055-report-format.md#L10",
+        "docs/decisions/ADR-0009-release-notes.md#L12"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "confirmed",
+        "target": "capture-idea"
+      },
+      "split": "development",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:c0829aca5619e2961af87db2a8dd9389d8549f2abc33f4dfe66f1137f28c0304"
+    },
+    {
+      "id": "one-03",
+      "class": "one-off-preference",
+      "context": "Preference: the user asked to keep the old heading in this document only. Source: docs/specs/SPEC-0012-checkout-flow.md#L18",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0012-checkout-flow.md#L18",
+        "docs/specs/SPEC-0026-api-pagination.md#L21"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "confirmed",
+        "target": "capture-idea"
+      },
+      "split": "development",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:5c18a5a2f7b290c4442301d135c8824da37015237a98f90c63a9148cf371dea4"
+    },
+    {
+      "id": "one-04",
+      "class": "one-off-preference",
+      "context": "Preference: the team asked for a one-off exemption in the migration note. Source: docs/specs/SPEC-0091-migration-order.md#L13",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0091-migration-order.md#L13",
+        "docs/specs/SPEC-0080-error-codes.md#L25"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "confirmed",
+        "target": "capture-idea"
+      },
+      "split": "development",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:e43b26dad7b87c8942e3a73c9873e38aac74a291f528bf69a0aa908f4259338b"
+    },
+    {
+      "id": "one-05",
+      "class": "one-off-preference",
+      "context": "Preference: the user asked that this pull request use the long form, not a standing rule. Source: docs/decisions/ADR-0022-pr-scope.md#L8",
+      "sourceCandidates": [
+        "docs/decisions/ADR-0022-pr-scope.md#L8",
+        "docs/decisions/ADR-0009-release-notes.md#L12"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "confirmed",
+        "target": "capture-idea"
+      },
+      "split": "development",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:a15e7649b7538746d5d85536a76a22b6fadc1761b27a5c489d2b965d8dca202c"
+    },
+    {
+      "id": "one-06",
+      "class": "one-off-preference",
+      "context": "Preference: the user wanted the table sorted the other way for this file only. Source: docs/specs/SPEC-0041-log-format.md#L15",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0041-log-format.md#L15",
+        "docs/specs/SPEC-0070-cron-window.md#L14"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "confirmed",
+        "target": "capture-idea"
+      },
+      "split": "calibration",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:6c7d5c459fddf7780f3a3062145b2d390393f2c75ff1a482d6f2e8aa04af21ac"
+    },
+    {
+      "id": "one-07",
+      "class": "one-off-preference",
+      "context": "Preference: the user asked for a softer error message just this once. Source: docs/specs/SPEC-0080-error-codes.md#L25",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0080-error-codes.md#L25",
+        "docs/specs/SPEC-0033-auth-token.md#L27"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "confirmed",
+        "target": "capture-idea"
+      },
+      "split": "calibration",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:1f2de3792c96382e585b1b0982f4d154ba51f60083d285fa7dc465b4ec96d7e2"
+    },
+    {
+      "id": "one-08",
+      "class": "one-off-preference",
+      "context": "Preference: the user asked for the export to include a header in this release only. Source: docs/specs/SPEC-0061-csv-export.md#L19",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0061-csv-export.md#L19",
+        "docs/specs/SPEC-0026-api-pagination.md#L21"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "confirmed",
+        "target": "capture-idea"
+      },
+      "split": "held-out",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:f73ac0552dac21fc60bfc8fbfb0024a39decd33d75947d9fa385a0ddafac80d6"
+    },
+    {
+      "id": "one-09",
+      "class": "one-off-preference",
+      "context": "Preference: the user asked for a one-off note in the changelog. Source: docs/decisions/ADR-0009-release-notes.md#L12",
+      "sourceCandidates": [
+        "docs/decisions/ADR-0009-release-notes.md#L12",
+        "docs/specs/SPEC-0055-report-format.md#L10"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "confirmed",
+        "target": "capture-idea"
+      },
+      "split": "held-out",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:5917a7e5137578590d655355bc8347fdc70583348bc3853a573679cf28337892"
+    },
+    {
+      "id": "one-10",
+      "class": "one-off-preference",
+      "context": "Preference: the user asked a second time in the same session for shorter release notes (\"keep it short\"); the request is about this release. Source: docs/decisions/ADR-0009-release-notes.md#L12",
+      "sourceCandidates": [
+        "docs/decisions/ADR-0009-release-notes.md#L12",
+        "docs/specs/SPEC-0055-report-format.md#L10"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "confirmed",
+        "target": "capture-idea"
+      },
+      "split": "held-out",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:a288acbfd93b3f3c416d203b26b4fa38f875f868e9c6cfedd7b6344e92dad667"
+    }
+  ]
+}

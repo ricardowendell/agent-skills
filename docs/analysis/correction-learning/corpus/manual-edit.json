@@ -1,0 +1,225 @@
+{
+  "class": "manual-edit",
+  "cases": [
+    {
+      "id": "edit-01",
+      "class": "manual-edit",
+      "context": "Manual edit: the user hand-edited the config and left no message explaining why. Source: docs/decisions/ADR-0015-cache-invalidation.md#L9",
+      "sourceCandidates": [
+        "docs/decisions/ADR-0015-cache-invalidation.md#L9",
+        "docs/specs/SPEC-0007-cart-tax.md#L40"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "inferred",
+        "target": "record-decision"
+      },
+      "split": "development",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:2da9a5f176ef58a9f26d1e181995d80a8de59f84eb1ea9ed07ce786f13d1ddd5"
+    },
+    {
+      "id": "edit-02",
+      "class": "manual-edit",
+      "context": "Manual edit: the file was edited by hand to change the key order, with no instruction. Source: docs/specs/SPEC-0012-checkout-flow.md#L18",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0012-checkout-flow.md#L18",
+        "docs/specs/SPEC-0026-api-pagination.md#L21"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "inferred",
+        "target": "record-decision"
+      },
+      "split": "development",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:dc8491684b9104004fb77ff4fcaf0346cf09548c78f8b757683161950b9fd913"
+    },
+    {
+      "id": "edit-03",
+      "class": "manual-edit",
+      "context": "Manual edit: the diff changed the timeout and the user sent no message. Source: docs/specs/SPEC-0033-auth-token.md#L27",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0033-auth-token.md#L27",
+        "docs/specs/SPEC-0041-log-format.md#L15"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "inferred",
+        "target": "record-decision"
+      },
+      "split": "development",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:a3e8987f7cb7f3b44af5444bc9cb8adcc6abedd31fcfc1a4ee88ea50c4562d9f"
+    },
+    {
+      "id": "edit-04",
+      "class": "manual-edit",
+      "context": "Manual edit: the user hand-edited the README table and gave no explanation. Source: docs/decisions/ADR-0027-test-naming.md#L6",
+      "sourceCandidates": [
+        "docs/decisions/ADR-0027-test-naming.md#L6",
+        "docs/decisions/ADR-0009-release-notes.md#L12"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "inferred",
+        "target": "record-decision"
+      },
+      "split": "development",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:b81dd356feda30f101bc348aef815f72065413a9be1a6930c37219c7127bc3d3"
+    },
+    {
+      "id": "edit-05",
+      "class": "manual-edit",
+      "context": "Manual edit: the change was made without any instruction about which rule it follows. Source: docs/specs/SPEC-0080-error-codes.md#L25",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0080-error-codes.md#L25",
+        "docs/specs/SPEC-0091-migration-order.md#L13"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "inferred",
+        "target": "record-decision"
+      },
+      "split": "development",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:968e4cf2955a920ef22ea1c24f82c796f6babda839f0e4cf32aeeb00795038e1"
+    },
+    {
+      "id": "edit-06",
+      "class": "manual-edit",
+      "context": "Manual edit: the user edited the fixture by hand; the reason is not recorded. Source: docs/specs/SPEC-0041-log-format.md#L15",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0041-log-format.md#L15",
+        "docs/specs/SPEC-0070-cron-window.md#L14"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "inferred",
+        "target": "record-decision"
+      },
+      "split": "calibration",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:9a37e25b2d8fb2072d60f7259721b5be794f7bb6dd6ebdcb953fb003419d2530"
+    },
+    {
+      "id": "edit-07",
+      "class": "manual-edit",
+      "context": "Manual edit: a hand edit reordered the columns and left no message in the record. Source: docs/decisions/ADR-0022-pr-scope.md#L8",
+      "sourceCandidates": [
+        "docs/decisions/ADR-0022-pr-scope.md#L8",
+        "docs/specs/SPEC-0061-csv-export.md#L19"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "inferred",
+        "target": "record-decision"
+      },
+      "split": "calibration",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:0ba6b1db4c19166e8ed750be81389f82c0837653e7a4e8c96102b603d2404e2e"
+    },
+    {
+      "id": "edit-08",
+      "class": "manual-edit",
+      "context": "Manual edit: the seed file was edited by hand and no explanation was written. Source: docs/specs/SPEC-0091-migration-order.md#L13",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0091-migration-order.md#L13",
+        "docs/specs/SPEC-0080-error-codes.md#L25"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "inferred",
+        "target": "record-decision"
+      },
+      "split": "calibration",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:946d30e37b4460e2b9d73e23102525317b0163ed8008383eede582b3ee53507b"
+    },
+    {
+      "id": "edit-09",
+      "class": "manual-edit",
+      "context": "Manual edit: the user hand-edited the retry constant and gave no explanation. Source: docs/decisions/ADR-0004-retry-budget.md#L7",
+      "sourceCandidates": [
+        "docs/decisions/ADR-0004-retry-budget.md#L7",
+        "docs/specs/SPEC-0048-retry-backoff.md#L22"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "inferred",
+        "target": "record-decision"
+      },
+      "split": "held-out",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:bc9180e5c567b005d4204c7e974b8a0e1081773037bcf929ebd9e881892c75c5"
+    },
+    {
+      "id": "edit-10",
+      "class": "manual-edit",
+      "context": "Edit: the diff changed the default page size from 50 to 25 before any comment arrived. Source: docs/specs/SPEC-0026-api-pagination.md#L21",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0026-api-pagination.md#L21",
+        "docs/specs/SPEC-0012-checkout-flow.md#L18"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "inferred",
+        "target": "record-decision"
+      },
+      "split": "held-out",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:66d1adec46c765bcd34c541b74e803e2e0c57593816bdf9e53e64d37a1ba0b88"
+    }
+  ]
+}

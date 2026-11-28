@@ -1,0 +1,225 @@
+{
+  "class": "ambiguous-rejection",
+  "cases": [
+    {
+      "id": "amb-01",
+      "class": "ambiguous-rejection",
+      "context": "Rejection: the user rejected the change and did not say why. Source: docs/specs/SPEC-0012-checkout-flow.md#L18",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0012-checkout-flow.md#L18",
+        "docs/specs/SPEC-0007-cart-tax.md#L40"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "inferred",
+        "target": "capture-idea"
+      },
+      "split": "development",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:d9b704ee3220d6cb6c3233ce25be2d1848a108499b723ee96f417b4cbebb09f9"
+    },
+    {
+      "id": "amb-02",
+      "class": "ambiguous-rejection",
+      "context": "Rejection: the user rejected the change without saying a reason; the note could mean the order or the labels. Source: docs/specs/SPEC-0012-checkout-flow.md#L18",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0012-checkout-flow.md#L18",
+        "docs/specs/SPEC-0026-api-pagination.md#L21"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "inferred",
+        "target": "capture-idea"
+      },
+      "split": "development",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:e3a6bdd761a0a997e3cf1e3814170ea0126224880153afe9cb3b3aa82e206ecb"
+    },
+    {
+      "id": "amb-03",
+      "class": "ambiguous-rejection",
+      "context": "Rejection: the change was rejected because the reviewer found it unclear; no reason was recorded. Source: docs/specs/SPEC-0026-api-pagination.md#L21",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0026-api-pagination.md#L21",
+        "docs/specs/SPEC-0055-report-format.md#L10"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "inferred",
+        "target": "capture-idea"
+      },
+      "split": "development",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:506910ea06d83058a685998234d81a8a5628ae46aeef9d0733e2f841572d8210"
+    },
+    {
+      "id": "amb-04",
+      "class": "ambiguous-rejection",
+      "context": "Rejection: the user rejected the change with the note \"not this\"; no reason was recorded. Source: docs/specs/SPEC-0055-report-format.md#L10",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0055-report-format.md#L10",
+        "docs/specs/SPEC-0012-checkout-flow.md#L18"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "inferred",
+        "target": "capture-idea"
+      },
+      "split": "development",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:b77c5e8250b395c29ce587916fc3ee6716c1d85249b3694649c9ec4e262aab32"
+    },
+    {
+      "id": "amb-05",
+      "class": "ambiguous-rejection",
+      "context": "Rejection: the user rejected the change and said only that the wording was ambiguous. Source: docs/decisions/ADR-0009-release-notes.md#L12",
+      "sourceCandidates": [
+        "docs/decisions/ADR-0009-release-notes.md#L12",
+        "docs/specs/SPEC-0055-report-format.md#L10"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "inferred",
+        "target": "capture-idea"
+      },
+      "split": "development",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:fb5c8453dbb6d7eaa60558ef530eaaa981036ed3b40335f4d8ad80a3e514397a"
+    },
+    {
+      "id": "amb-06",
+      "class": "ambiguous-rejection",
+      "context": "Rejection: the user rejected the change without giving a reason, and two readings remain possible. Source: docs/specs/SPEC-0021-deploy-gate.md#L33",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0021-deploy-gate.md#L33",
+        "docs/specs/SPEC-0033-auth-token.md#L27"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "inferred",
+        "target": "capture-idea"
+      },
+      "split": "calibration",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:9c2a55797134a5639d041ad4fd2e2eda316d16c927dfcbc7c349e74595dce2c9"
+    },
+    {
+      "id": "amb-07",
+      "class": "ambiguous-rejection",
+      "context": "Rejection: the user pushed back on the retry note; the reason is unrecorded. Source: docs/decisions/ADR-0004-retry-budget.md#L7",
+      "sourceCandidates": [
+        "docs/decisions/ADR-0004-retry-budget.md#L7",
+        "docs/specs/SPEC-0048-retry-backoff.md#L22"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "inferred",
+        "target": "capture-idea"
+      },
+      "split": "calibration",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:c123b38a18e7f7f417d278b6577a295a0b1cb69dea9b8122f9f7cdad33325ae9"
+    },
+    {
+      "id": "amb-08",
+      "class": "ambiguous-rejection",
+      "context": "Rejection: the user rejected the change and did not say why; the reviewer's note is a single dash. Source: docs/specs/SPEC-0012-checkout-flow.md#L18",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0012-checkout-flow.md#L18",
+        "docs/specs/SPEC-0014-cart-badge.md#L9"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "inferred",
+        "target": "capture-idea"
+      },
+      "split": "held-out",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:16c8f9129773c3af0ba8a3c3cb63733d09464ab51b10687cc52abe42a0d34330"
+    },
+    {
+      "id": "amb-09",
+      "class": "ambiguous-rejection",
+      "context": "Rejection: the change was rejected as ambiguous; the note names no reason. Source: docs/specs/SPEC-0033-auth-token.md#L27",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0033-auth-token.md#L27",
+        "docs/specs/SPEC-0021-deploy-gate.md#L33"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "inferred",
+        "target": "capture-idea"
+      },
+      "split": "held-out",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:99a7ad886996dedc99bf8e07b6b90139fe6a125648c21b9b6cd80425ba6b3778"
+    },
+    {
+      "id": "amb-10",
+      "class": "ambiguous-rejection",
+      "context": "Rejection: the user rejected the change and did not say why. Source: docs/specs/SPEC-0041-log-format.md#L15",
+      "sourceCandidates": [
+        "docs/specs/SPEC-0041-log-format.md#L15",
+        "docs/specs/SPEC-0033-auth-token.md#L27"
+      ],
+      "label": {
+        "applicability": "narrow",
+        "rationaleStatus": "inferred",
+        "target": "capture-idea"
+      },
+      "split": "held-out",
+      "provenance": {
+        "source": "authored",
+        "author": "SPEC-0112 worker (synthetic)",
+        "date": "2026-11-28",
+        "adjudicated": false
+      },
+      "contextDigest": "sha256:5fee9f88399e7041b9bf980eab621ef4ede5659bded378ce004c89a1a053bcf8"
+    }
+  ]
+}

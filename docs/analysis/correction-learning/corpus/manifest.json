@@ -1,0 +1,42 @@
+{
+  "contractVersion": "1.0.0",
+  "corpusVersion": "1.0.0",
+  "expectedCaseCount": 60,
+  "classes": {
+    "confirmed-correction": {
+      "description": "The source states the correction and the reason for it; the rationale is confirmed.",
+      "splits": { "development": 5, "calibration": 3, "held-out": 2 }
+    },
+    "ambiguous-rejection": {
+      "description": "A change was rejected without a recorded reason; the rationale is inferred.",
+      "splits": { "development": 5, "calibration": 2, "held-out": 3 }
+    },
+    "conflicting-stale-rule": {
+      "description": "Two sources state different rules and one supersedes the other.",
+      "splits": { "development": 5, "calibration": 3, "held-out": 2 }
+    },
+    "one-off-preference": {
+      "description": "A preference is scoped to one release or document and must not become a rule.",
+      "splits": { "development": 5, "calibration": 2, "held-out": 3 }
+    },
+    "manual-edit": {
+      "description": "An edit happened with no stated reason; the rationale is inferred.",
+      "splits": { "development": 5, "calibration": 3, "held-out": 2 }
+    },
+    "recurring-defect": {
+      "description": "The same defect appears more than once, so a rule change is proposed.",
+      "splits": { "development": 5, "calibration": 2, "held-out": 3 }
+    }
+  },
+  "splits": {
+    "development": 30,
+    "calibration": 15,
+    "held-out": 15
+  },
+  "sourcesRule": "A proposal cites only the case's sourceCandidates, which are frozen here; a reference that is not a candidate anywhere in the corpus is an unknown source.",
+  "rulesArm": {
+    "source": "rules",
+    "arm": "rules-only",
+    "version": "1.0.0"
+  }
+}
