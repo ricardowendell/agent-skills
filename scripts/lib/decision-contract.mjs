@@ -438,6 +438,9 @@ export function validateAnswer(question, answer, options = {}) {
     if (answer.rationale !== null && answer.rationale !== undefined) {
       add(errors, "range_violation", "rationale", "an abstained answer carries no rationale")
     }
+    if ("text" in answer) {
+      add(errors, "schema_mismatch", "text", "an abstained answer carries no text")
+    }
   } else {
     if (answer.abstainReason !== null && answer.abstainReason !== undefined) {
       add(errors, "range_violation", "abstainReason", "a deciding answer carries no abstainReason")

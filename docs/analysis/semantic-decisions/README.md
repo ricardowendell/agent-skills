@@ -109,7 +109,9 @@ one.
 
 A deciding answer without `scores` is rejected as `answer_unscored`; free text
 is never parsed into an explanation. A scores-only answer normalizes to
-`rationale: null`.
+`rationale: null`. An abstained answer carries no `text` field either: like a
+distribution or a rationale, free text on an abstention is rejected rather than
+silently dropped.
 
 ## Rejection classes
 
@@ -117,7 +119,7 @@ Every class is named; `scripts/lib/decision-contract.test.mjs` exercises each.
 
 | Error | Rejects |
 | --- | --- |
-| `schema_mismatch` | a missing field, a wrong type, an unknown field |
+| `schema_mismatch` | an answer with a missing field, a wrong type or an unknown field; a question with a missing field or a wrong type |
 | `enum_violation` | a question kind, function id, provenance source or abstain reason outside the closed set |
 | `range_violation` | a probability outside `[0,1]`, a distribution that does not cover every candidate or does not sum to 1, a budget or selection outside its bounds |
 | `duplicate_candidate_id` | a repeated candidate id, or a repeated selected id |

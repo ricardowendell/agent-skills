@@ -245,6 +245,12 @@ test("an abstention selects nothing and needs a frozen reason", () => {
       "range_violation",
     ),
   )
+  assert.ok(
+    codes(validateAnswer(q, answer(q, { abstained: true, selected: [], scores: {}, abstainReason: "conflict", text: "why" }))).includes(
+      "schema_mismatch",
+    ),
+    "free text on an abstention is rejected, not silently dropped",
+  )
 })
 
 /* ----------------------------------------------------------------- rules --- */

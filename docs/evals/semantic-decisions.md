@@ -74,7 +74,7 @@ and a partial-relevance case read as `unknown`), so 18 of 20 cases are correct.
 
 Accuracy counts a correct abstention as correct. On the 16 accepted decisions,
 14 are correct. Across all 80 cases the arm is correct on 73; the five
-development misses (`diag-03`, `diag-04`, `rele-03`, `ent-08`, `ambi-05`) were
+development misses (`diag-03`, `diag-04`, `rele-03`, `enta-08`, `ambi-05`) were
 seen while the cue list was written and are reported, not hidden.
 
 ### Per-label precision and recall (held-out)
