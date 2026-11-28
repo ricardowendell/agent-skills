@@ -1,0 +1,188 @@
+---
+id: SPEC-0111
+title: The bounded decision contract is frozen offline
+status: draft
+priority: P1
+task: TASK-137
+milestone: V0.10.0
+capabilities: [evals]
+created_at: 2026-11-28
+updated_at: 2026-11-28
+source_docs:
+  - backlog/tasks/task-137 - evals-freeze-the-bounded-decision-contract-and-its-offline-corpus.md
+  - docs/milestones/V0.10.0.md
+  - docs/specs/SPEC-0108-semantic-preservation-oracle.md
+  - docs/specs/SPEC-0106-inbox-register-classification.md
+related_decisions: []
+depends_on: []
+blocks: []
+files:
+  - docs/analysis/semantic-decisions/README.md
+  - docs/analysis/semantic-decisions/cases.md
+  - docs/analysis/semantic-decisions/corpus/
+  - scripts/lib/decision-contract.mjs
+  - scripts/lib/decision-contract.test.mjs
+  - scripts/check-decision-corpus.mjs
+  - docs/evals/semantic-decisions.md
+  - docs/evals/coverage.md
+  - CHANGELOG.md
+  - docs/specs/active/SPEC-0111-bounded-decision-contract.md
+  - backlog/tasks/task-137 - evals-freeze-the-bounded-decision-contract-and-its-offline-corpus.md
+tests:
+  - node scripts/check-decision-corpus.mjs docs/analysis/semantic-decisions
+  - node --test scripts/lib/decision-contract.test.mjs
+  - node scripts/validate-skills.mjs --root skills
+  - node scripts/eval.mjs check --root skills
+  - node --test scripts/lib/evals/*.test.mjs
+  - node --test scripts/lib/*.test.mjs
+  - node --test skills/bootstrap-project-harness/scripts/*.test.mjs
+  - node scripts/check-sensor-parity.mjs
+  - node scripts/check-evidence.mjs
+  - node scripts/spec-check.mjs --spec docs/specs/active/SPEC-0111-bounded-decision-contract.md --base main
+---
+
+# SPEC-0111: The bounded decision contract is frozen offline
+
+## Purpose
+
+Issue #29 asks whether specialized non-generative decision APIs beat
+deterministic rules, a local small model and an economical generative model on
+bounded engineering semantic questions. The answer is worthless if each arm is
+asked a different question. This spec freezes the question contract and the
+labeled corpus **before any model is called**, and measures the rules-only
+baseline on them.
+
+It is the first of the three slices the issue asks for: offline fixture and
+contract first; the mock adapter and replay second only if this slice shows the
+contract works; the separately authorized live benchmark last.
+
+## User Outcome
+
+A reader sees the exact contract every arm will share, the frozen labeled corpus
+with its development/calibration/held-out split, and the rules-only baseline
+measured per family — with no model call, no socket and no new dependency.
+
+## Scope
+
+- **F0 — the corpus.** 60–100 labeled synthetic cases, split before measurement
+  into development, calibration and held-out sets. Families: diagnostic
+  classification (PDLC #68), relevance, entailment/semantic preservation,
+  ambiguity and correction classification. Every family includes negation,
+  stale or conflicting references, irrelevant evidence, an unknown class, a
+  prompt-injection case and an abstain case. Labels are independent,
+  provenance is recorded per case, and disagreement is adjudicated rather than
+  averaged away.
+- **F1 — the contract.** A versioned question record (function id, question
+  kind `choice|binary|ordinal`, explicit allowed candidate ids, rubric, context
+  digest, budget) and a typed advisory answer (selected ids and a probability
+  distribution when the source supplies one, abstention, provenance). A
+  validator rejects schema, enum, range, duplicate id, stale id, stale digest
+  and invalid references with a named error; it never invents an explanation
+  when only scores were returned.
+- **F2 — the rules baseline.** Deterministic logic handles the exact
+  constraints first and classifies the rest, and the arm is measured on the
+  frozen corpus: per-family precision/recall/confusion, coverage, abstention
+  and the accepted-decision count. No model, no network.
+- **F3 — the record.** `docs/evals/semantic-decisions.md` carries the corpus
+  hash, the split, the baseline table and its limits; one `[Unreleased]` entry
+  and one `docs/evals/coverage.md` row mark the corpus as authored and
+  unmeasured by any model.
+
+## Non-Goals
+
+- Live or paid inference of any kind, including subscription quota. No hosted
+  arm (C), no local-model arm (B), no specialized-decision arm (D), no hybrid
+  arm (E): those are the separately authorized benchmark.
+- A provider adapter, a replay harness or fake-provider fixtures: second slice,
+  only if this one lands.
+- A new dependency, runtime, service, registry or Python/Rust tool; a new eval
+  assertion kind, matcher or store field (the harness freeze).
+- Any authority granted by inference, any automatic policy change, any skill
+  installation or global skill.
+- Behavioural evals as a CI gate; they stay local and budget-approved.
+
+## Flow
+
+1. Inventory the existing eval runner, fixture and oracle conventions (#6, #13,
+   #27) and reuse what is there; do not reopen a closed spec.
+2. Freeze the cases, the split and the labels under
+   `docs/analysis/semantic-decisions/`, then hash the tree.
+3. Freeze the contract and its validator with fixtures for every rejection
+   class.
+4. Run the rules-only baseline over the frozen corpus and write the page.
+5. Stop. This slice buys no draw and installs nothing.
+
+## Data
+
+A case is a record, not prose:
+
+```json
+{
+  "id": "01-diagnostic-classification",
+  "family": "diagnostic-classification",
+  "questionKind": "choice",
+  "candidates": ["broken-build", "missing-context", "ambiguous-request", "unknown"],
+  "context": "docs/analysis/semantic-decisions/contexts/01.md",
+  "contextDigest": "sha256:…",
+  "label": ["broken-build"],
+  "split": "development",
+  "provenance": {
+    "source": "authored",
+    "author": "…",
+    "date": "2026-…",
+    "adjudicated": false
+  }
+}
+```
+
+A question/answer pair shares one shape across arms: the same case id, the same
+candidates, the same context digest and the same budget. The contract version is
+part of both records, so an arm that changes the question cannot be compared.
+
+## Acceptance Criteria
+
+1. **The corpus is frozen.** 60–100 cases, each with a family, question kind,
+   bounded context, label, split and provenance; the split counts are stated;
+   the tree hash is recorded; a second run of the checker emits the same bytes
+   and leaves the corpus unchanged.
+2. **Every rejection class is named.** The validator accepts a well-formed
+   question/answer and rejects, with a named error each: schema mismatch, an
+   enum or range violation, a duplicate candidate id, a stale case id, a stale
+   context digest, and an invalid reference; an answer carrying text but no
+   scores is not turned into an explanation.
+3. **The rules baseline is measured.** Per-family precision, recall, confusion,
+   coverage and abstention are reported on the held-out set, with the exact
+   command and the accepted/abstained counts; no model call and no socket is
+   made.
+4. **Nothing else moved.** No skill, no existing `evals/` corpus, no
+   `docs/pipeline.md` and no harness file changes; no new dependency.
+5. **The record is published.** The evidence page, the coverage row and the
+   `[Unreleased]` entry agree with the corpus hash and the baseline numbers.
+
+## Open Questions
+
+- **The family set.** PDLC #68's diagnostic taxonomy is the proposed first
+  family; the freeze records which cases came from it and which were authored
+  here. Consumer coordination (#67, #68, Forge #7) may narrow it.
+- **The provider is out of scope.** Jev 1.14 is a candidate, not an assumption:
+  its exact model id, endpoint, question/answer schema, limits and retention are
+  verified at execution time by the benchmark spec, not here.
+- **Labels are synthetic.** The corpus proves the contract and the baseline, not
+  field accuracy; a later spec may replace cases with adjudicated real ones.
+
+## Prompt Notes
+
+- Requirements: a frozen corpus, a versioned contract and a rules baseline; no
+  model, no network, no new dependency.
+- Entities: case (id, family, question kind, candidates, context digest, label,
+  split, provenance), question record, advisory answer, rejection class.
+- Approach: pure functions in `scripts/lib/decision-contract.mjs`, a thin
+  checker CLI, a JSON corpus under `docs/analysis/semantic-decisions/`.
+- Structure: one corpus directory, one page, one lib with its test.
+- Operations: freeze, validate, run the baseline, hash, publish.
+- Norms: existing runner conventions; English; no invented explanations;
+  unknown is `unknown`, never zero; behavioural evidence stays local.
+- Safeguards: input text is untrusted data; no secrets or private state in the
+  corpus; no hidden fallback; no authority from a model.
+- Tests: the corpus check (freeze, hash, split), the contract validator per
+  rejection class, the baseline report.
