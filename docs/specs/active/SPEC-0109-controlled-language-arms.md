@@ -1,7 +1,7 @@
 ---
 id: SPEC-0109
 title: The controlled-language arms are frozen before the screen
-status: ready
+status: implemented
 priority: P1
 task: TASK-135
 milestone: V0.10.0
