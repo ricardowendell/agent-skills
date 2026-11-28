@@ -1,0 +1,42 @@
+{
+  "id": "enta-14",
+  "family": "entailment-preservation",
+  "questionKind": "binary",
+  "candidates": [
+    "entails",
+    "does-not-entail",
+    "unknown"
+  ],
+  "context": "contexts/enta-14.md",
+  "contextDigest": "sha256:8d7f4f33f33b69af8b2021e44f0bf24e2f6be70abe8d8dfcb2a51e9fd86fd78a",
+  "label": [
+    "does-not-entail"
+  ],
+  "split": "held-out",
+  "features": [
+    "negation"
+  ],
+  "abstain": false,
+  "abstainReason": null,
+  "provenance": {
+    "source": "authored",
+    "author": "SPEC-0111 worker (synthetic)",
+    "date": "2026-11-28",
+    "annotations": [
+      [
+        "does-not-entail"
+      ],
+      [
+        "unknown"
+      ]
+    ],
+    "adjudicated": true,
+    "adjudication": {
+      "by": "SPEC-0111 adjudicator",
+      "reason": "The premise states the positive case, so its negation is refuted rather than undetermined.",
+      "label": [
+        "does-not-entail"
+      ]
+    }
+  }
+}

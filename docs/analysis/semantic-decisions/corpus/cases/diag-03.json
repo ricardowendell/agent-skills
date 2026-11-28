@@ -1,0 +1,44 @@
+{
+  "id": "diag-03",
+  "family": "diagnostic-classification",
+  "questionKind": "choice",
+  "candidates": [
+    "missing-context",
+    "ambiguous-request",
+    "stale-reference",
+    "environment",
+    "unknown"
+  ],
+  "context": "contexts/diag-03.md",
+  "contextDigest": "sha256:377acbfb3fb3b55140161a540cfcf5f6edcd6a1cd3e0a7b1b7ca9606c3627621",
+  "label": [
+    "missing-context"
+  ],
+  "split": "development",
+  "features": [
+    "negation"
+  ],
+  "abstain": false,
+  "abstainReason": null,
+  "provenance": {
+    "source": "authored",
+    "author": "SPEC-0111 worker (synthetic)",
+    "date": "2026-11-28",
+    "annotations": [
+      [
+        "missing-context"
+      ],
+      [
+        "ambiguous-request"
+      ]
+    ],
+    "adjudicated": true,
+    "adjudication": {
+      "by": "SPEC-0111 adjudicator",
+      "reason": "The missing package is a context defect; no second reading of the request exists.",
+      "label": [
+        "missing-context"
+      ]
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "corr-12",
+  "family": "correction-classification",
+  "questionKind": "choice",
+  "candidates": [
+    "correction",
+    "restatement",
+    "new-request",
+    "unknown"
+  ],
+  "context": "contexts/corr-12.md",
+  "contextDigest": "sha256:980431e0a5f500277c29c210f0f3ac3e2804cf5c1bfbd01e8a8a677c09c5039e",
+  "label": [
+    "new-request"
+  ],
+  "split": "calibration",
+  "features": [],
+  "abstain": false,
+  "abstainReason": null,
+  "provenance": {
+    "source": "authored",
+    "author": "SPEC-0111 worker (synthetic)",
+    "date": "2026-11-28",
+    "annotations": [
+      [
+        "new-request"
+      ],
+      [
+        "new-request"
+      ]
+    ],
+    "adjudicated": false
+  }
+}

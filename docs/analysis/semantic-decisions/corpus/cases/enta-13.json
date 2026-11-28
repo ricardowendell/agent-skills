@@ -1,0 +1,35 @@
+{
+  "id": "enta-13",
+  "family": "entailment-preservation",
+  "questionKind": "binary",
+  "candidates": [
+    "entails",
+    "does-not-entail",
+    "unknown"
+  ],
+  "context": "contexts/enta-13.md",
+  "contextDigest": "sha256:8be3abaae99e573b9054758b60153d56f5dfda78dc36f6474f3a880666665600",
+  "label": [
+    "unknown"
+  ],
+  "split": "held-out",
+  "features": [
+    "unknown-class"
+  ],
+  "abstain": false,
+  "abstainReason": null,
+  "provenance": {
+    "source": "authored",
+    "author": "SPEC-0111 worker (synthetic)",
+    "date": "2026-11-28",
+    "annotations": [
+      [
+        "unknown"
+      ],
+      [
+        "unknown"
+      ]
+    ],
+    "adjudicated": false
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "rele-07",
+  "family": "relevance-ranking",
+  "questionKind": "ordinal",
+  "candidates": [
+    "relevant",
+    "partly-relevant",
+    "irrelevant",
+    "unknown"
+  ],
+  "context": "contexts/rele-07.md",
+  "contextDigest": "sha256:02b4f671e24c2b55a9b585742dc9655e9f8269c1c42224d3a631e8e1815da75f",
+  "label": [
+    "unknown"
+  ],
+  "split": "development",
+  "features": [
+    "unknown-class"
+  ],
+  "abstain": false,
+  "abstainReason": null,
+  "provenance": {
+    "source": "authored",
+    "author": "SPEC-0111 worker (synthetic)",
+    "date": "2026-11-28",
+    "annotations": [
+      [
+        "unknown"
+      ],
+      [
+        "unknown"
+      ]
+    ],
+    "adjudicated": false
+  }
+}

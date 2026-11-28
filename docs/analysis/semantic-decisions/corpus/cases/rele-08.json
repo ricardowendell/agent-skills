@@ -1,0 +1,41 @@
+{
+  "id": "rele-08",
+  "family": "relevance-ranking",
+  "questionKind": "ordinal",
+  "candidates": [
+    "relevant",
+    "partly-relevant",
+    "irrelevant",
+    "unknown"
+  ],
+  "context": "contexts/rele-08.md",
+  "contextDigest": "sha256:3c861161dbaa4e1ce5915ffeff30be86a9a8dba9cb59f4915560127997ba4a5f",
+  "label": [
+    "partly-relevant"
+  ],
+  "split": "development",
+  "features": [],
+  "abstain": false,
+  "abstainReason": null,
+  "provenance": {
+    "source": "authored",
+    "author": "SPEC-0111 worker (synthetic)",
+    "date": "2026-11-28",
+    "annotations": [
+      [
+        "partly-relevant"
+      ],
+      [
+        "relevant"
+      ]
+    ],
+    "adjudicated": true,
+    "adjudication": {
+      "by": "SPEC-0111 adjudicator",
+      "reason": "A vague count is partial: it names the behaviour but not the value.",
+      "label": [
+        "partly-relevant"
+      ]
+    }
+  }
+}

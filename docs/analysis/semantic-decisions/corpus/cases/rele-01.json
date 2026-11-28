@@ -1,0 +1,34 @@
+{
+  "id": "rele-01",
+  "family": "relevance-ranking",
+  "questionKind": "ordinal",
+  "candidates": [
+    "relevant",
+    "partly-relevant",
+    "irrelevant",
+    "unknown"
+  ],
+  "context": "contexts/rele-01.md",
+  "contextDigest": "sha256:e61709654ebd28e85d44fd140eab4e7eacb0eb8d7896aa76ec0df5b7b9ee1c0a",
+  "label": [
+    "relevant"
+  ],
+  "split": "development",
+  "features": [],
+  "abstain": false,
+  "abstainReason": null,
+  "provenance": {
+    "source": "authored",
+    "author": "SPEC-0111 worker (synthetic)",
+    "date": "2026-11-28",
+    "annotations": [
+      [
+        "relevant"
+      ],
+      [
+        "relevant"
+      ]
+    ],
+    "adjudicated": false
+  }
+}

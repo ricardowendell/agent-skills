@@ -11,6 +11,19 @@ skills, which cases, and which published measurements.
 
 ### Added
 
+- `check-decision-corpus`: the bounded decision contract, a frozen 80-case
+  labeled corpus and the rules-only baseline (SPEC-0111, issue #29, first
+  slice). One versioned question record (function, question kind, allowed
+  candidates, rubric, context digest, budget) and one typed advisory answer are
+  shared by every arm; the validator names every rejection class, including a
+  stale case id, a stale context or question digest, a duplicate candidate id
+  and an unscored text answer. The 80 cases cover five families and three
+  pre-fixed splits, every family carries negation, stale and conflicting
+  references, irrelevant evidence, an unknown class, prompt injection and
+  abstention, and five annotator disagreements are adjudicated. The rules arm
+  runs offline and the held-out baseline is published in
+  `docs/evals/semantic-decisions.md`. No model, no socket, no new dependency,
+  and zero paid draws.
 - `check-prose`: a deterministic, offline checker and a frozen synthetic corpus
   for the semantic preservation of agent-facing prose (SPEC-0108, issue #27).
   Obligation records (actor, modality, condition, action, exception, scope,

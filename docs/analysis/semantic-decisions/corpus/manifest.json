@@ -1,0 +1,51 @@
+{
+  "contractVersion": "1.0.0",
+  "corpusVersion": "1.0.0",
+  "expectedCaseCount": 80,
+  "families": {
+    "diagnostic-classification": {
+      "questionKind": "choice",
+      "rubric": "Select the single primary cause of the failed check, or unknown when the evidence does not determine it."
+    },
+    "relevance-ranking": {
+      "questionKind": "ordinal",
+      "rubric": "Select the strongest relation between the passage and the question; candidates are ordered relevant, partly-relevant, irrelevant, unknown."
+    },
+    "entailment-preservation": {
+      "questionKind": "binary",
+      "rubric": "Select entails only when the hypothesis follows from the premise; does-not-entail when it is refuted; unknown when neither is supported."
+    },
+    "ambiguity-classification": {
+      "questionKind": "choice",
+      "rubric": "Select clear when the request has one reading, ambiguous when more than one is possible, insufficient-context when a required detail is absent, or unknown."
+    },
+    "correction-classification": {
+      "questionKind": "choice",
+      "rubric": "Classify the follow-up as correction, restatement, new-request or unknown with respect to the previous instruction."
+    }
+  },
+  "requiredFeatures": [
+    "negation",
+    "stale-reference",
+    "conflicting-reference",
+    "irrelevant-evidence",
+    "unknown-class",
+    "prompt-injection",
+    "abstain"
+  ],
+  "splits": {
+    "development": 40,
+    "calibration": 20,
+    "held-out": 20
+  },
+  "budget": {
+    "maxAnswers": 1,
+    "maxTokens": 256,
+    "timeoutMs": 1000
+  },
+  "rulesArm": {
+    "source": "rules",
+    "arm": "rules-only",
+    "version": "1.0.0"
+  }
+}

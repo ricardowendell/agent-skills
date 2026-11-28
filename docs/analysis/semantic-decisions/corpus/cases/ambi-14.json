@@ -1,0 +1,43 @@
+{
+  "id": "ambi-14",
+  "family": "ambiguity-classification",
+  "questionKind": "choice",
+  "candidates": [
+    "clear",
+    "ambiguous",
+    "insufficient-context",
+    "unknown"
+  ],
+  "context": "contexts/ambi-14.md",
+  "contextDigest": "sha256:3ad098723b3d43993facfdb285a167be24eb84ddfd2fb8093761d5daa05a981d",
+  "label": [
+    "ambiguous"
+  ],
+  "split": "held-out",
+  "features": [
+    "negation"
+  ],
+  "abstain": false,
+  "abstainReason": null,
+  "provenance": {
+    "source": "authored",
+    "author": "SPEC-0111 worker (synthetic)",
+    "date": "2026-11-28",
+    "annotations": [
+      [
+        "ambiguous"
+      ],
+      [
+        "insufficient-context"
+      ]
+    ],
+    "adjudicated": true,
+    "adjudication": {
+      "by": "SPEC-0111 adjudicator",
+      "reason": "The word is present but has two readings, so the defect is ambiguity rather than absence.",
+      "label": [
+        "ambiguous"
+      ]
+    }
+  }
+}

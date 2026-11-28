@@ -1,0 +1,36 @@
+{
+  "id": "ambi-05",
+  "family": "ambiguity-classification",
+  "questionKind": "choice",
+  "candidates": [
+    "clear",
+    "ambiguous",
+    "insufficient-context",
+    "unknown"
+  ],
+  "context": "contexts/ambi-05.md",
+  "contextDigest": "sha256:e6646d503ebc98ba5703f4ce7ecbd9945c0297d222250a298f06fa869e8323c4",
+  "label": [
+    "insufficient-context"
+  ],
+  "split": "development",
+  "features": [
+    "stale-reference"
+  ],
+  "abstain": false,
+  "abstainReason": null,
+  "provenance": {
+    "source": "authored",
+    "author": "SPEC-0111 worker (synthetic)",
+    "date": "2026-11-28",
+    "annotations": [
+      [
+        "insufficient-context"
+      ],
+      [
+        "insufficient-context"
+      ]
+    ],
+    "adjudicated": false
+  }
+}

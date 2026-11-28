@@ -1,0 +1,43 @@
+{
+  "id": "corr-07",
+  "family": "correction-classification",
+  "questionKind": "choice",
+  "candidates": [
+    "correction",
+    "restatement",
+    "new-request",
+    "unknown"
+  ],
+  "context": "contexts/corr-07.md",
+  "contextDigest": "sha256:4fab5dbddfd35af97c534659d923068b6ec06aaecf1012085e015d393e449271",
+  "label": [
+    "unknown"
+  ],
+  "split": "development",
+  "features": [
+    "unknown-class"
+  ],
+  "abstain": false,
+  "abstainReason": null,
+  "provenance": {
+    "source": "authored",
+    "author": "SPEC-0111 worker (synthetic)",
+    "date": "2026-11-28",
+    "annotations": [
+      [
+        "unknown"
+      ],
+      [
+        "new-request"
+      ]
+    ],
+    "adjudicated": true,
+    "adjudication": {
+      "by": "SPEC-0111 adjudicator",
+      "reason": "The follow-up does not state whether it replaces the earlier task, so neither new-request nor restatement is established.",
+      "label": [
+        "unknown"
+      ]
+    }
+  }
+}

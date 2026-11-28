@@ -1,0 +1,35 @@
+{
+  "id": "diag-08",
+  "family": "diagnostic-classification",
+  "questionKind": "choice",
+  "candidates": [
+    "missing-context",
+    "ambiguous-request",
+    "stale-reference",
+    "environment",
+    "unknown"
+  ],
+  "context": "contexts/diag-08.md",
+  "contextDigest": "sha256:d235513352118787be1b4713f650b74395d99dc9c760e8fd0f1b5454f10b2960",
+  "label": [
+    "ambiguous-request"
+  ],
+  "split": "development",
+  "features": [],
+  "abstain": false,
+  "abstainReason": null,
+  "provenance": {
+    "source": "authored",
+    "author": "SPEC-0111 worker (synthetic)",
+    "date": "2026-11-28",
+    "annotations": [
+      [
+        "ambiguous-request"
+      ],
+      [
+        "ambiguous-request"
+      ]
+    ],
+    "adjudicated": false
+  }
+}

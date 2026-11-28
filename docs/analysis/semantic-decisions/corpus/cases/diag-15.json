@@ -1,0 +1,32 @@
+{
+  "id": "diag-15",
+  "family": "diagnostic-classification",
+  "questionKind": "choice",
+  "candidates": [
+    "missing-context",
+    "ambiguous-request",
+    "stale-reference",
+    "environment",
+    "unknown"
+  ],
+  "context": "contexts/diag-15.md",
+  "contextDigest": "sha256:68b4454f884c64bfbb63f45fd5a940e3096ba0e7a8c92c4866365f59e2b9ba70",
+  "label": [],
+  "split": "held-out",
+  "features": [
+    "abstain",
+    "conflicting-reference"
+  ],
+  "abstain": true,
+  "abstainReason": "conflict",
+  "provenance": {
+    "source": "authored",
+    "author": "SPEC-0111 worker (synthetic)",
+    "date": "2026-11-28",
+    "annotations": [
+      [],
+      []
+    ],
+    "adjudicated": false
+  }
+}
