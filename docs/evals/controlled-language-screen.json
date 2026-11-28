@@ -2077,7 +2077,7 @@
     "no behavioural retry; the harness infrastructure retry is recorded and named",
     "a case whose surface is an eval fixture changes the fixture, not the skill: its arms differ by surfaceHash while skillHash is identical by design"
   ],
-  "head": "12f2107db89c5b65be7217a46cb3fb121022e08c",
+  "head": "ab227f7b2968833041425b7162ba74226f39e9db",
   "infrastructureRetries": [
     {
       "cell": "01-implement-from-prompt-1/B",

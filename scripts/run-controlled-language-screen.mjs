@@ -545,7 +545,7 @@ async function main() {
     abortedDraws: state.abortedDraws,
     supersededDraws: state.supersededDraws,
   })
-  result.head = head
+  result.head = state.head
   result.draws = state.draws
   result.infrastructureRetries = state.infraRetries
   result.complete = state.cells.length === SCREEN_CAP
