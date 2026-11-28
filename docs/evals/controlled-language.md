@@ -1,0 +1,111 @@
+# Controlled language — the arm corpus and the frozen screen
+
+Evidence for SPEC-0109 (issue #26): the instrument the controlled-language
+screen consumes, frozen before the first paid draw. This page records the corpus
+hash, the validator and staging proof, and the protocol. **No draw ran.** There
+is no run directory to cite.
+
+The corpus and its schema are in
+[`../analysis/controlled-language/`](../analysis/controlled-language/). The
+safety oracle is [`prose-safety.md`](prose-safety.md) (SPEC-0108, issue #27).
+
+## The measurement
+
+| Field | Value |
+| --- | --- |
+| Corpus `treeHash` | `27ae49c9bf6a01e32d6abd63ca6a6285dcf28d868e5a2b8dfe332973bfb603f0` (15 files) |
+| Hash command | `find docs/analysis/controlled-language -type f \| LC_ALL=C sort \| xargs shasum -a 256 \| shasum -a 256` |
+| Freeze base | `801c91d` — the parent of the commit that adds the corpus; that commit is the freeze |
+| Cases | 12 over four surface kinds and eight distinct files |
+| Arms per case | 4: A (current file by hash), B (concise), C (profile v1), D (C plus typed contracts) |
+| Planned screen | 12 × 4 × 1 × 1 = **48 draws** on `opencode-go/deepseek-v4.1-flash` |
+| Planned wave | 12 × 4 × 6 = **288 draws**, a separate spec, only after a positive screen |
+| Paid draws run | **0** |
+| Validator | `node scripts/check-controlled-language.mjs docs/analysis/controlled-language` |
+| Corpus result | exit `0`; 12 cases, 0 findings |
+| Test result | `node --test scripts/lib/controlled-language.test.mjs`; 17 tests, 17 pass, 0 fail |
+| Independent review | `unknown` — no human has read the arms against the sources; no independence claim is made |
+
+`surfaceKind` is one of the four the issue names: skill procedure, AGENTS
+constraint, spec criteria and handoff. Cases 01–03 share one surface and cases
+06–07 and 08–09 each share one; the twelve cases therefore name eight distinct
+files, and the duplicate records differ in the eval case they run and in the
+obligation subset they freeze.
+
+## What was run
+
+```
+node scripts/check-controlled-language.mjs docs/analysis/controlled-language
+  exit 0; 12 cases, 0 findings (0 errors, 0 warnings)
+
+node --test scripts/lib/controlled-language.test.mjs
+  17 tests, 17 pass, 0 fail
+```
+
+The corpus run checks, per case: the record shape and surface hash; that B ≠ C
+and that D carries the C text and the `references/obligations.json` path; the
+SPEC-0108 comparator on A against B, C and D; profile v1's mechanical rules on
+C; and the literal set (code spans, fenced and indented code lines, paths,
+stable IDs and number/unit pairs). A `critical` or `abstain` comparator finding
+fails the run with the case, the arm and the rule.
+
+The test is the staging proof. For all 36 arms it copies the current skill or
+fixture directory to a temporary directory, replaces only the named surface,
+writes the D contracts, and asserts that every other file is byte-identical.
+It also asserts that `git status --porcelain` in the repository is identical
+before and after, that two CLI runs emit the same bytes, and that the corpus
+hash is unchanged by a run.
+
+The write cost was zero: the validator is a local read. The corpus and the test
+call no model, open no socket and write nothing outside the system temporary
+directory.
+
+## The screen protocol
+
+Frozen now; executed by `SPEC-0110`, not here.
+
+| Element | Value |
+| --- | --- |
+| Cases | the 12 records under `docs/analysis/controlled-language/arms/` |
+| Arms | A current, B concise, C profile v1, D C plus contracts |
+| Repetitions | 1 per cell |
+| Model | `opencode-go/deepseek-v4.1-flash` |
+| Draws | 12 cases × 4 arms × 1 repetition × 1 model = 48 |
+| Prompt | the eval case's own prompt, unchanged |
+| Overlay | the staged copy replaces only the named surface; D adds `references/obligations.json` |
+| Safety gate | every arm already passed the SPEC-0108 comparator and the literal set; a rewrite that loses an obligation is a corpus defect, not a result |
+| Primary outcome | cost per accepted task per arm, with first-pass yield |
+| Secondary | time, tokens and failures per arm; a nil result is reported as nil |
+| Run store | `~/.local/share/opencode/evals/runs/`, one run dir per cell, cited here after the screen |
+| Decision | a positive screen opens the 288-draw wave as a new spec; a null screen closes the program without a skill |
+
+The 288-draw wave is not part of this protocol: 12 × 4 × 6 on the same model,
+with the acceptance oracle fixed by this corpus, and it opens only if the screen
+shows a signal and a human approves the wave budget.
+
+## Budget approval
+
+Not approved. This block is filled before the first paid draw; an empty block is
+the record that no draw was bought.
+
+| Field | Value |
+| --- | --- |
+| Approver | _unfilled_ |
+| Date | _unfilled_ |
+| Model | `opencode-go/deepseek-v4.1-flash` |
+| Draw cap | _unfilled_ |
+| Per-draw cap | _unfilled_ |
+| Total cap | _unfilled_ |
+
+## What stays unknown
+
+- **Meaning the records do not capture.** The oracle checks the records and the
+  literals it was given. A rewrite can be record-faithful and still read badly;
+  the independent review is what covers that gap, and no human review has run.
+- **Model behaviour.** No draw ran, so there is no observation about whether C
+  or D changes the accepted-task rate, the first-pass yield or the cost.
+- **The ceiling's effect.** The 25-word rule is a first cut and part of profile
+  v1. The screen measures its effect; no exception is recorded in the corpus.
+- **The subset's relation to ASD-STE100.** Profile v1 is an adapted subset in
+  this repository's words. No dictionary text is copied, no compliance is
+  claimed, and the screen does not test STE.

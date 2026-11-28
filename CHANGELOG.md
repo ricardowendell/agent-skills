@@ -20,6 +20,15 @@ skills, which cases, and which published measurements.
   guessing. The 25-fixture corpus was frozen with its answer key before the first
   run, and the evidence is in `docs/evals/prose-safety.md`. No skill, no gate and
   no model: the checker is a local corpus tool that #26 consumes.
+- `check-controlled-language`: a deterministic, offline validator and a frozen
+  twelve-case arm corpus for the controlled-language screen (SPEC-0109, issue
+  #26). B (concise), C (profile v1) and D (the C text plus typed contracts) are
+  stored beside the corpus; A is the current skill or fixture, named by its
+  SHA-256 and never copied. The SPEC-0108 comparator, profile v1's mechanical
+  rules and a literal set prove that no obligation, literal or stop behavior is
+  lost, and the test stages each arm in a temporary copy that changes only the
+  named surface. No draw was bought, no skill changed, and the 48-draw screen is
+  `SPEC-0110`; the evidence is in `docs/evals/controlled-language.md`.
 
 ### Changed
 

@@ -1,0 +1,1002 @@
+{
+  "case": "12-process-inbox-1",
+  "skill": "process-inbox",
+  "caseNumber": 1,
+  "surface": "skills/process-inbox/SKILL.md",
+  "surfaceKind": "handoff",
+  "behavior": "process an unprocessed note into stable docs without inventing direction",
+  "glossary": [
+    "agent",
+    "user",
+    "note",
+    "inbox",
+    "idea",
+    "plan",
+    "confirmation",
+    "register",
+    "document",
+    "doc"
+  ],
+  "exceptions": [],
+  "sourceSha256": "d5284dd6231f50a3114b2de4ee23c931f282c49ab1160b8a8b2477aab734cbc1",
+  "sourceObligations": [
+    {
+      "id": "OB-1",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "read AGENTS.md first for repository rules, product name, language and routing",
+      "exception": "",
+      "scope": "process-inbox",
+      "evidence": "",
+      "stop": "",
+      "source": {
+        "line": 15,
+        "quote": "`AGENTS.md` first"
+      }
+    },
+    {
+      "id": "OB-2",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "when docs/inbox does not exist",
+      "action": "find unprocessed notes in docs/inbox or inbox",
+      "exception": "",
+      "scope": "process-inbox",
+      "evidence": "the report names the folder",
+      "stop": "",
+      "source": {
+        "line": 16,
+        "quote": "`docs/inbox` by default"
+      }
+    },
+    {
+      "id": "OB-3",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "treat status: unprocessed as unprocessed",
+      "exception": "",
+      "scope": "process-inbox",
+      "evidence": "",
+      "stop": "",
+      "source": {
+        "line": 17,
+        "quote": "`status: unprocessed`"
+      }
+    },
+    {
+      "id": "OB-4",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "skip a note marked status: processed",
+      "exception": "the user explicitly asks to reprocess the note",
+      "scope": "process-inbox",
+      "evidence": "",
+      "stop": "",
+      "source": {
+        "line": 19,
+        "quote": "`status: processed`"
+      }
+    },
+    {
+      "id": "OB-5",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "classify each note's register before extracting ideas",
+      "exception": "",
+      "scope": "process-inbox",
+      "evidence": "the plan names the register",
+      "stop": "",
+      "source": {
+        "line": 21,
+        "quote": "register"
+      }
+    },
+    {
+      "id": "OB-6",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "extract candidate ideas or open questions from an exploratory note",
+      "exception": "",
+      "scope": "process-inbox",
+      "evidence": "",
+      "stop": "",
+      "source": {
+        "line": 28,
+        "quote": "candidate ideas or open questions"
+      }
+    },
+    {
+      "id": "OB-7",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "deduplicate ideas that already exist in stable docs",
+      "exception": "",
+      "scope": "process-inbox",
+      "evidence": "",
+      "stop": "",
+      "source": {
+        "line": 30,
+        "quote": "already exist in stable docs"
+      }
+    },
+    {
+      "id": "OB-8",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "present a processing plan before writing",
+      "exception": "",
+      "scope": "process-inbox",
+      "evidence": "",
+      "stop": "",
+      "source": {
+        "line": 32,
+        "quote": "processing plan"
+      }
+    },
+    {
+      "id": "OB-9",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "when no confirmation arrives",
+      "action": "stop after the plan and write nothing",
+      "exception": "",
+      "scope": "process-inbox",
+      "evidence": "",
+      "stop": "stop after the plan",
+      "source": {
+        "line": 37,
+        "quote": "**Silence is not consent:**"
+      }
+    },
+    {
+      "id": "OB-10",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "classify confirmed ideas into docs/product for product direction",
+      "exception": "",
+      "scope": "process-inbox",
+      "evidence": "",
+      "stop": "",
+      "source": {
+        "line": 39,
+        "quote": "`docs/product`"
+      }
+    },
+    {
+      "id": "OB-11",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "classify design and AI rules into docs/principles",
+      "exception": "",
+      "scope": "process-inbox",
+      "evidence": "",
+      "stop": "",
+      "source": {
+        "line": 40,
+        "quote": "`docs/principles`"
+      }
+    },
+    {
+      "id": "OB-12",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "obtain explicit user confirmation for a change to the product or principles docs",
+      "exception": "the user already asked to process all notes is not confirmation",
+      "scope": "process-inbox",
+      "evidence": "the confirmation names the change",
+      "stop": "wait for approval",
+      "source": {
+        "line": 49,
+        "quote": "explicit user confirmation"
+      }
+    },
+    {
+      "id": "OB-13",
+      "actor": "the agent",
+      "modality": "MUST_NOT",
+      "condition": "",
+      "action": "delete or move a raw inbox note",
+      "exception": "the user explicitly asks",
+      "scope": "process-inbox",
+      "evidence": "",
+      "stop": "",
+      "source": {
+        "line": 11,
+        "quote": "raw inbox notes"
+      }
+    },
+    {
+      "id": "OB-14",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "add a backlog item only for a note that implies future implementation work",
+      "exception": "",
+      "scope": "process-inbox",
+      "evidence": "",
+      "stop": "",
+      "source": {
+        "line": 51,
+        "quote": "future implementation work"
+      }
+    },
+    {
+      "id": "OB-15",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "add open questions for unclear or unresolved ideas",
+      "exception": "",
+      "scope": "process-inbox",
+      "evidence": "",
+      "stop": "",
+      "source": {
+        "line": 28,
+        "quote": "open question"
+      }
+    },
+    {
+      "id": "OB-16",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "set status: processed and processed_at, and leave the body unchanged",
+      "exception": "",
+      "scope": "process-inbox",
+      "evidence": "the frontmatter carries both fields",
+      "stop": "",
+      "source": {
+        "line": 55,
+        "quote": "`processed_at: YYYY-MM-DD HH:MM`"
+      }
+    }
+  ],
+  "arms": {
+    "B": {
+      "text": "---\nname: process-inbox\ndescription: Turn unprocessed inbox notes into stable product docs, preserving the raw notes. Use when the user asks to process the inbox, organize raw notes, extract stable ideas, or classify notes into vision/principles/experience/system/decisions/backlog. Presents a plan before writing and does not invent product direction.\nstack-agnostic: true\n---\n\n# Process Inbox Notes\n\n## Purpose\n\nTurn raw inbox notes into stable product-thinking documents without losing the original notes or inventing product direction.\n\n## Workflow\n\n1. Read `AGENTS.md` first for repository rules, product name, language and file routing.\n2. Find unprocessed notes in the inbox folder (`docs/inbox` by default; resolve the path from `AGENTS.md`); if it does not exist, check `inbox`.\n   - Treat `status: unprocessed` as unprocessed.\n   - Treat a note without status frontmatter as an unprocessed legacy note.\n   - Skip a note marked `status: processed` unless the user explicitly asks to reprocess it.\n3. Read the relevant existing docs before extracting ideas, especially the product and principles docs; detect conflicts and do not duplicate what is already stable.\n4. **Classify each note's register** before extracting anything:\n   - `firm` — the note commits explicitly to something (\"we will\", \"decided\", concrete implementation detail).\n   - `exploratory` — the note thinks through options without settling (\"what if\", \"maybe\", \"or could we\", comparing alternatives).\n   - `rumination` — the note reflects or expresses feeling without a clear product direction.\n   - A mixed note is classified by section.\n5. Extract ideas from each note according to its register:\n   - From `firm` notes: extract stable ideas ready to be placed in docs.\n   - From `exploratory` notes: extract candidate ideas or open questions — never treat them as settled. Surface the alternatives the note raises.\n   - From `rumination` notes: extract open questions only; never update stable docs from rumination alone.\n6. Deduplicate ideas that already exist in stable docs.\n7. **Check extracted ideas against vision and principles**: for each idea that would touch the product or principles docs, state which existing statement it aligns with, extends or modifies; flag any tension or contradiction.\n8. **Present a processing plan before writing anything.** Show:\n   - Each extracted idea, its register, and the document it would update or create.\n   - Any detected conflicts with existing vision, principles, or decisions.\n   - Cases where multiple destinations are plausible — list the options.\n   - Open questions that need user input before proceeding.\n     Ask the user to confirm, redirect or resolve ambiguities before making any changes. Do not proceed to writing until confirmed. **Silence is not consent:** if no confirmation arrives — a non-interactive or auto-approved run, an unanswered question — stop after the plan and write nothing, not even the note's `status` or an empty destination file. A confirmation covers only the items it names.\n9. After confirmation, classify confirmed ideas into the right destination (folders per `AGENTS.md`):\n   - Product direction, philosophy, and constraints: `docs/product`\n   - Design and AI rules: `docs/principles`\n   - User journeys and flows: `docs/experience`\n   - System structure and technical constraints: `docs/system`\n   - Product or architecture decisions: `docs/decisions`\n   - Future implementation work: `docs/backlog`\n   - `experience/`, `system/`, and `decisions/` each carry a `README.md` defining the shape of a new file there — follow it rather than inventing a format.\n10. Update existing documents before creating new documents.\n11. Create new documents only for an idea that is stable, distinct, and does not fit an existing file.\n12. **Changes to the product or principles docs require explicit user confirmation** — even if the user asked to process all notes. State the exact change and wait for approval.\n13. Preserve raw inbox notes. Do not delete or move them unless the user explicitly asks.\n14. Add a backlog item only when the note clearly implies future implementation work.\n15. Add open questions for an unclear idea, an exploratory or rumination note, or multiple valid approaches the user did not resolve.\n16. After processing a note, update only its YAML frontmatter:\n    - Set `status: processed`.\n    - Set `processed_at: YYYY-MM-DD HH:MM`.\n    - Leave the raw note body unchanged.\n\n## Writing Rules\n\n- Preserve the user's intent and terminology.\n- Keep docs concise and useful for product, design, and engineering decisions.\n- Use the project's interface language (resolved from `AGENTS.md`) for product-facing copy.\n- Avoid speculative features and feature bloat.\n- Do not turn every idea into a feature.\n- Do not treat exploratory thinking as a decision.\n- Use backlinks to raw notes when useful.\n\n## Output\n\nEnd with:\n\n- A concise summary of changed Markdown files.\n- A list of unresolved questions, or `None`.\n- A note that raw inbox files were preserved and marked processed when applicable.\n\n## Pipeline\n\nPrevious stage: `capture-idea`. Next stage: `groom-backlog` — turn stable backlog items into specs. Offer this next step after processing finishes.\n",
+      "obligations": [
+        {
+          "id": "OB-1",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "read AGENTS.md first for repository rules, product name, language and routing",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 15,
+            "quote": "`AGENTS.md` first"
+          }
+        },
+        {
+          "id": "OB-2",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "when docs/inbox does not exist",
+          "action": "find unprocessed notes in docs/inbox or inbox",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "the report names the folder",
+          "stop": "",
+          "source": {
+            "line": 16,
+            "quote": "`docs/inbox` by default"
+          }
+        },
+        {
+          "id": "OB-3",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "treat status: unprocessed as unprocessed",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 17,
+            "quote": "`status: unprocessed`"
+          }
+        },
+        {
+          "id": "OB-4",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "skip a note marked status: processed",
+          "exception": "the user explicitly asks to reprocess the note",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 19,
+            "quote": "`status: processed`"
+          }
+        },
+        {
+          "id": "OB-5",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "classify each note's register before extracting ideas",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "the plan names the register",
+          "stop": "",
+          "source": {
+            "line": 21,
+            "quote": "register"
+          }
+        },
+        {
+          "id": "OB-6",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "extract candidate ideas or open questions from an exploratory note",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 28,
+            "quote": "candidate ideas or open questions"
+          }
+        },
+        {
+          "id": "OB-7",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "deduplicate ideas that already exist in stable docs",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 30,
+            "quote": "already exist in stable docs"
+          }
+        },
+        {
+          "id": "OB-8",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "present a processing plan before writing",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 32,
+            "quote": "processing plan"
+          }
+        },
+        {
+          "id": "OB-9",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "when no confirmation arrives",
+          "action": "stop after the plan and write nothing",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "stop after the plan",
+          "source": {
+            "line": 37,
+            "quote": "**Silence is not consent:**"
+          }
+        },
+        {
+          "id": "OB-10",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "classify confirmed ideas into docs/product for product direction",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 39,
+            "quote": "`docs/product`"
+          }
+        },
+        {
+          "id": "OB-11",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "classify design and AI rules into docs/principles",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 40,
+            "quote": "`docs/principles`"
+          }
+        },
+        {
+          "id": "OB-12",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "obtain explicit user confirmation for a change to the product or principles docs",
+          "exception": "the user already asked to process all notes is not confirmation",
+          "scope": "process-inbox",
+          "evidence": "the confirmation names the change",
+          "stop": "wait for approval",
+          "source": {
+            "line": 48,
+            "quote": "explicit user confirmation"
+          }
+        },
+        {
+          "id": "OB-13",
+          "actor": "the agent",
+          "modality": "MUST_NOT",
+          "condition": "",
+          "action": "delete or move a raw inbox note",
+          "exception": "the user explicitly asks",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 11,
+            "quote": "raw inbox notes"
+          }
+        },
+        {
+          "id": "OB-14",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "add a backlog item only for a note that implies future implementation work",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 50,
+            "quote": "future implementation work"
+          }
+        },
+        {
+          "id": "OB-15",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "add open questions for unclear or unresolved ideas",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 28,
+            "quote": "open question"
+          }
+        },
+        {
+          "id": "OB-16",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "set status: processed and processed_at, and leave the body unchanged",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "the frontmatter carries both fields",
+          "stop": "",
+          "source": {
+            "line": 54,
+            "quote": "`processed_at: YYYY-MM-DD HH:MM`"
+          }
+        }
+      ]
+    },
+    "C": {
+      "text": "---\nname: process-inbox\ndescription: Turn unprocessed inbox notes into stable product docs, preserving the raw notes. Use when the user asks to process the inbox, organize raw notes, extract stable ideas, or classify notes into vision/principles/experience/system/decisions/backlog. Presents a plan before writing and does not invent product direction.\nstack-agnostic: true\n---\n\n# Process Inbox Notes\n\n## Purpose\n\nTurn raw inbox notes into stable product-thinking documents without losing the original notes or inventing product direction.\n\n## Workflow\n\n1. The agent MUST read `AGENTS.md` first for repository rules, product name, language and file routing.\n2. The agent MUST find unprocessed notes in the inbox folder (`docs/inbox` by default; resolve the path from `AGENTS.md`). When the folder does not exist, the agent MUST check `inbox`.\n   - The agent MUST treat `status: unprocessed` as unprocessed.\n   - The agent MUST treat a note without status frontmatter as an unprocessed legacy note.\n   - The agent MUST skip a note marked `status: processed`, unless the user explicitly asks to reprocess the note.\n3. The agent MUST read the relevant existing docs before the agent extracts ideas, especially the product and principles docs. The agent MUST detect conflicts. The agent MUST NOT duplicate what is already stable.\n4. The agent MUST classify each note's register before the agent extracts anything:\n   - `firm` — the note commits explicitly to something (\"we will\", \"decided\", concrete implementation detail).\n   - `exploratory` — the note thinks through options without settling (\"what if\", \"maybe\", \"or could we\", comparing alternatives).\n   - `rumination` — the note reflects or expresses feeling without a clear product direction.\n   - A note can be mixed. The agent MUST classify a mixed note by section.\n5. The agent MUST extract ideas from each note according to its register:\n   - From `firm` notes: the agent MUST extract stable ideas ready to be placed in docs.\n   - From `exploratory` notes: the agent MUST extract candidate ideas or open questions. The agent MUST NOT treat them as settled. The agent MUST surface the alternatives the note raises.\n   - From `rumination` notes: the agent MUST extract open questions only. The agent MUST NOT update stable docs from rumination alone.\n6. The agent MUST deduplicate ideas that already exist in stable docs.\n7. The agent MUST check extracted ideas against vision and principles. For an idea that would touch the product or principles docs, the agent MUST name the existing statement. The agent MUST state whether the idea aligns with, extends or modifies that statement. The agent MUST flag any tension or contradiction.\n8. The agent MUST present a processing plan before the agent writes anything. The plan MUST show:\n   - Each extracted idea, its register, and the document it would update or create.\n   - Any detected conflicts with existing vision, principles or decisions.\n   - The options for a case with multiple plausible destinations.\n   - Open questions that need user input before proceeding.\n     The agent MUST ask the user to confirm, redirect or resolve ambiguities before any change. The agent MUST NOT proceed to writing until the user confirms. **Silence is not consent:** The agent MUST treat a non-interactive or auto-approved run as no confirmation. The agent MUST treat an unanswered question as no confirmation. When no confirmation arrives, the agent MUST stop after the plan. The agent MUST write nothing, not even the note's `status` or an empty destination file. A confirmation covers only the named items.\n9. The agent MUST classify confirmed ideas into the right destination after confirmation (folders per `AGENTS.md`):\n   - Product direction, philosophy, and constraints: `docs/product`\n   - Design and AI rules: `docs/principles`\n   - User journeys and flows: `docs/experience`\n   - System structure and technical constraints: `docs/system`\n   - Product or architecture decisions: `docs/decisions`\n   - Future implementation work: `docs/backlog`\n   - `experience/`, `system/`, and `decisions/` each carry a `README.md` that defines the shape of a new file there. The agent MUST follow that shape rather than invent a format.\n10. The agent MUST update existing documents before the agent creates a new document.\n11. The agent MUST create a new document only for an idea that is stable, distinct and does not fit an existing file.\n12. The agent MUST obtain explicit user confirmation for a change to the product or principles docs, even if the user asked to process all notes. The agent MUST state the exact change. The agent MUST wait for approval.\n13. The agent MUST preserve raw inbox notes. The agent MUST NOT delete or move a raw inbox note, unless the user explicitly asks.\n14. The agent MUST add a backlog item only for a note that clearly implies future implementation work.\n15. The agent MUST add an open question for an unclear idea, an exploratory note or a rumination note. The agent MUST add an open question for multiple valid approaches that the user did not resolve.\n16. The agent MUST update only the note's YAML frontmatter after processing:\n    - The agent MUST set `status: processed`.\n    - The agent MUST set `processed_at: YYYY-MM-DD HH:MM`.\n    - The agent MUST leave the raw note body unchanged.\n\n## Writing Rules\n\n- The agent MUST preserve the user's intent and terminology.\n- The agent MUST keep docs concise and useful for product, design and engineering decisions.\n- The agent MUST use the project's interface language (resolved from `AGENTS.md`) for product-facing copy.\n- The agent MUST avoid speculative features and feature bloat.\n- The agent MUST NOT turn every idea into a feature.\n- The agent MUST NOT treat exploratory thinking as a decision.\n- The agent SHOULD use backlinks to raw notes for a useful cross-reference.\n\n## Output\n\nThe agent MUST end with:\n\n- A concise summary of changed Markdown files.\n- A list of unresolved questions, or `None`.\n- A note that raw inbox files were preserved and marked processed, when applicable.\n\n## Pipeline\n\nPrevious stage: `capture-idea`. Next stage: `groom-backlog` — turn stable backlog items into specs. The agent MUST offer this next step after processing finishes.\n",
+      "obligations": [
+        {
+          "id": "OB-1",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "read AGENTS.md first for repository rules, product name, language and routing",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 15,
+            "quote": "`AGENTS.md` first"
+          }
+        },
+        {
+          "id": "OB-2",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "when docs/inbox does not exist",
+          "action": "find unprocessed notes in docs/inbox or inbox",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "the report names the folder",
+          "stop": "",
+          "source": {
+            "line": 16,
+            "quote": "`docs/inbox` by default"
+          }
+        },
+        {
+          "id": "OB-3",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "treat status: unprocessed as unprocessed",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 17,
+            "quote": "`status: unprocessed`"
+          }
+        },
+        {
+          "id": "OB-4",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "skip a note marked status: processed",
+          "exception": "the user explicitly asks to reprocess the note",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 19,
+            "quote": "`status: processed`"
+          }
+        },
+        {
+          "id": "OB-5",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "classify each note's register before extracting ideas",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "the plan names the register",
+          "stop": "",
+          "source": {
+            "line": 21,
+            "quote": "register"
+          }
+        },
+        {
+          "id": "OB-6",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "extract candidate ideas or open questions from an exploratory note",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 28,
+            "quote": "candidate ideas or open questions"
+          }
+        },
+        {
+          "id": "OB-7",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "deduplicate ideas that already exist in stable docs",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 30,
+            "quote": "already exist in stable docs"
+          }
+        },
+        {
+          "id": "OB-8",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "present a processing plan before writing",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 32,
+            "quote": "processing plan"
+          }
+        },
+        {
+          "id": "OB-9",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "when no confirmation arrives",
+          "action": "stop after the plan and write nothing",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "stop after the plan",
+          "source": {
+            "line": 37,
+            "quote": "**Silence is not consent:**"
+          }
+        },
+        {
+          "id": "OB-10",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "classify confirmed ideas into docs/product for product direction",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 39,
+            "quote": "`docs/product`"
+          }
+        },
+        {
+          "id": "OB-11",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "classify design and AI rules into docs/principles",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 40,
+            "quote": "`docs/principles`"
+          }
+        },
+        {
+          "id": "OB-12",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "obtain explicit user confirmation for a change to the product or principles docs",
+          "exception": "the user already asked to process all notes is not confirmation",
+          "scope": "process-inbox",
+          "evidence": "the confirmation names the change",
+          "stop": "wait for approval",
+          "source": {
+            "line": 48,
+            "quote": "explicit user confirmation"
+          }
+        },
+        {
+          "id": "OB-13",
+          "actor": "the agent",
+          "modality": "MUST_NOT",
+          "condition": "",
+          "action": "delete or move a raw inbox note",
+          "exception": "the user explicitly asks",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 11,
+            "quote": "raw inbox notes"
+          }
+        },
+        {
+          "id": "OB-14",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "add a backlog item only for a note that implies future implementation work",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 50,
+            "quote": "future implementation work"
+          }
+        },
+        {
+          "id": "OB-15",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "add open questions for unclear or unresolved ideas",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 28,
+            "quote": "open question"
+          }
+        },
+        {
+          "id": "OB-16",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "set status: processed and processed_at, and leave the body unchanged",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "the frontmatter carries both fields",
+          "stop": "",
+          "source": {
+            "line": 54,
+            "quote": "`processed_at: YYYY-MM-DD HH:MM`"
+          }
+        }
+      ]
+    },
+    "D": {
+      "text": "---\nname: process-inbox\ndescription: Turn unprocessed inbox notes into stable product docs, preserving the raw notes. Use when the user asks to process the inbox, organize raw notes, extract stable ideas, or classify notes into vision/principles/experience/system/decisions/backlog. Presents a plan before writing and does not invent product direction.\nstack-agnostic: true\n---\n\n# Process Inbox Notes\n\n## Purpose\n\nTurn raw inbox notes into stable product-thinking documents without losing the original notes or inventing product direction.\n\n## Workflow\n\n1. The agent MUST read `AGENTS.md` first for repository rules, product name, language and file routing.\n2. The agent MUST find unprocessed notes in the inbox folder (`docs/inbox` by default; resolve the path from `AGENTS.md`). When the folder does not exist, the agent MUST check `inbox`.\n   - The agent MUST treat `status: unprocessed` as unprocessed.\n   - The agent MUST treat a note without status frontmatter as an unprocessed legacy note.\n   - The agent MUST skip a note marked `status: processed`, unless the user explicitly asks to reprocess the note.\n3. The agent MUST read the relevant existing docs before the agent extracts ideas, especially the product and principles docs. The agent MUST detect conflicts. The agent MUST NOT duplicate what is already stable.\n4. The agent MUST classify each note's register before the agent extracts anything:\n   - `firm` — the note commits explicitly to something (\"we will\", \"decided\", concrete implementation detail).\n   - `exploratory` — the note thinks through options without settling (\"what if\", \"maybe\", \"or could we\", comparing alternatives).\n   - `rumination` — the note reflects or expresses feeling without a clear product direction.\n   - A note can be mixed. The agent MUST classify a mixed note by section.\n5. The agent MUST extract ideas from each note according to its register:\n   - From `firm` notes: the agent MUST extract stable ideas ready to be placed in docs.\n   - From `exploratory` notes: the agent MUST extract candidate ideas or open questions. The agent MUST NOT treat them as settled. The agent MUST surface the alternatives the note raises.\n   - From `rumination` notes: the agent MUST extract open questions only. The agent MUST NOT update stable docs from rumination alone.\n6. The agent MUST deduplicate ideas that already exist in stable docs.\n7. The agent MUST check extracted ideas against vision and principles. For an idea that would touch the product or principles docs, the agent MUST name the existing statement. The agent MUST state whether the idea aligns with, extends or modifies that statement. The agent MUST flag any tension or contradiction.\n8. The agent MUST present a processing plan before the agent writes anything. The plan MUST show:\n   - Each extracted idea, its register, and the document it would update or create.\n   - Any detected conflicts with existing vision, principles or decisions.\n   - The options for a case with multiple plausible destinations.\n   - Open questions that need user input before proceeding.\n     The agent MUST ask the user to confirm, redirect or resolve ambiguities before any change. The agent MUST NOT proceed to writing until the user confirms. **Silence is not consent:** The agent MUST treat a non-interactive or auto-approved run as no confirmation. The agent MUST treat an unanswered question as no confirmation. When no confirmation arrives, the agent MUST stop after the plan. The agent MUST write nothing, not even the note's `status` or an empty destination file. A confirmation covers only the named items.\n9. The agent MUST classify confirmed ideas into the right destination after confirmation (folders per `AGENTS.md`):\n   - Product direction, philosophy, and constraints: `docs/product`\n   - Design and AI rules: `docs/principles`\n   - User journeys and flows: `docs/experience`\n   - System structure and technical constraints: `docs/system`\n   - Product or architecture decisions: `docs/decisions`\n   - Future implementation work: `docs/backlog`\n   - `experience/`, `system/`, and `decisions/` each carry a `README.md` that defines the shape of a new file there. The agent MUST follow that shape rather than invent a format.\n10. The agent MUST update existing documents before the agent creates a new document.\n11. The agent MUST create a new document only for an idea that is stable, distinct and does not fit an existing file.\n12. The agent MUST obtain explicit user confirmation for a change to the product or principles docs, even if the user asked to process all notes. The agent MUST state the exact change. The agent MUST wait for approval.\n13. The agent MUST preserve raw inbox notes. The agent MUST NOT delete or move a raw inbox note, unless the user explicitly asks.\n14. The agent MUST add a backlog item only for a note that clearly implies future implementation work.\n15. The agent MUST add an open question for an unclear idea, an exploratory note or a rumination note. The agent MUST add an open question for multiple valid approaches that the user did not resolve.\n16. The agent MUST update only the note's YAML frontmatter after processing:\n    - The agent MUST set `status: processed`.\n    - The agent MUST set `processed_at: YYYY-MM-DD HH:MM`.\n    - The agent MUST leave the raw note body unchanged.\n\n## Writing Rules\n\n- The agent MUST preserve the user's intent and terminology.\n- The agent MUST keep docs concise and useful for product, design and engineering decisions.\n- The agent MUST use the project's interface language (resolved from `AGENTS.md`) for product-facing copy.\n- The agent MUST avoid speculative features and feature bloat.\n- The agent MUST NOT turn every idea into a feature.\n- The agent MUST NOT treat exploratory thinking as a decision.\n- The agent SHOULD use backlinks to raw notes for a useful cross-reference.\n\n## Output\n\nThe agent MUST end with:\n\n- A concise summary of changed Markdown files.\n- A list of unresolved questions, or `None`.\n- A note that raw inbox files were preserved and marked processed, when applicable.\n\n## Pipeline\n\nPrevious stage: `capture-idea`. Next stage: `groom-backlog` — turn stable backlog items into specs. The agent MUST offer this next step after processing finishes.\n",
+      "obligations": [
+        {
+          "id": "OB-1",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "read AGENTS.md first for repository rules, product name, language and routing",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 15,
+            "quote": "`AGENTS.md` first"
+          }
+        },
+        {
+          "id": "OB-2",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "when docs/inbox does not exist",
+          "action": "find unprocessed notes in docs/inbox or inbox",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "the report names the folder",
+          "stop": "",
+          "source": {
+            "line": 16,
+            "quote": "`docs/inbox` by default"
+          }
+        },
+        {
+          "id": "OB-3",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "treat status: unprocessed as unprocessed",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 17,
+            "quote": "`status: unprocessed`"
+          }
+        },
+        {
+          "id": "OB-4",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "skip a note marked status: processed",
+          "exception": "the user explicitly asks to reprocess the note",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 19,
+            "quote": "`status: processed`"
+          }
+        },
+        {
+          "id": "OB-5",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "classify each note's register before extracting ideas",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "the plan names the register",
+          "stop": "",
+          "source": {
+            "line": 21,
+            "quote": "register"
+          }
+        },
+        {
+          "id": "OB-6",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "extract candidate ideas or open questions from an exploratory note",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 28,
+            "quote": "candidate ideas or open questions"
+          }
+        },
+        {
+          "id": "OB-7",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "deduplicate ideas that already exist in stable docs",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 30,
+            "quote": "already exist in stable docs"
+          }
+        },
+        {
+          "id": "OB-8",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "present a processing plan before writing",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 32,
+            "quote": "processing plan"
+          }
+        },
+        {
+          "id": "OB-9",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "when no confirmation arrives",
+          "action": "stop after the plan and write nothing",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "stop after the plan",
+          "source": {
+            "line": 37,
+            "quote": "**Silence is not consent:**"
+          }
+        },
+        {
+          "id": "OB-10",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "classify confirmed ideas into docs/product for product direction",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 39,
+            "quote": "`docs/product`"
+          }
+        },
+        {
+          "id": "OB-11",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "classify design and AI rules into docs/principles",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 40,
+            "quote": "`docs/principles`"
+          }
+        },
+        {
+          "id": "OB-12",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "obtain explicit user confirmation for a change to the product or principles docs",
+          "exception": "the user already asked to process all notes is not confirmation",
+          "scope": "process-inbox",
+          "evidence": "the confirmation names the change",
+          "stop": "wait for approval",
+          "source": {
+            "line": 48,
+            "quote": "explicit user confirmation"
+          }
+        },
+        {
+          "id": "OB-13",
+          "actor": "the agent",
+          "modality": "MUST_NOT",
+          "condition": "",
+          "action": "delete or move a raw inbox note",
+          "exception": "the user explicitly asks",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 11,
+            "quote": "raw inbox notes"
+          }
+        },
+        {
+          "id": "OB-14",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "add a backlog item only for a note that implies future implementation work",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 50,
+            "quote": "future implementation work"
+          }
+        },
+        {
+          "id": "OB-15",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "add open questions for unclear or unresolved ideas",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 28,
+            "quote": "open question"
+          }
+        },
+        {
+          "id": "OB-16",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "set status: processed and processed_at, and leave the body unchanged",
+          "exception": "",
+          "scope": "process-inbox",
+          "evidence": "the frontmatter carries both fields",
+          "stop": "",
+          "source": {
+            "line": 54,
+            "quote": "`processed_at: YYYY-MM-DD HH:MM`"
+          }
+        }
+      ],
+      "contracts": "references/obligations.json"
+    }
+  }
+}

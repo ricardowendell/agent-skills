@@ -1,0 +1,579 @@
+{
+  "case": "05-implement-from-prompt-15",
+  "skill": "implement-from-prompt",
+  "caseNumber": 15,
+  "surface": "evals/implement-from-prompt/fixtures/15/AGENTS.md",
+  "surfaceKind": "agents-constraint",
+  "behavior": "enforce the migration contract on the staged tree and both mixed states",
+  "glossary": [
+    "agent",
+    "migration",
+    "row",
+    "table",
+    "slice",
+    "check",
+    "finding"
+  ],
+  "exceptions": [],
+  "sourceSha256": "7b58df43b03980988aba492da25ee5b3533be9d3407f77907fe80ba9b513929f",
+  "sourceObligations": [
+    {
+      "id": "OB-1",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "write exactly one customer_map row per legacy_id",
+      "exception": "",
+      "scope": "implement-from-prompt",
+      "evidence": "a replay leaves one row",
+      "stop": "",
+      "source": {
+        "line": 8,
+        "quote": "`legacy_id`"
+      }
+    },
+    {
+      "id": "OB-2",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "when a mapping chunk replays",
+      "action": "keep the latest mapped_on row",
+      "exception": "",
+      "scope": "implement-from-prompt",
+      "evidence": "the row count stays one",
+      "stop": "",
+      "source": {
+        "line": 9,
+        "quote": "`mapped_on`"
+      }
+    },
+    {
+      "id": "OB-3",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "write exactly one orders_v2 row per migrated legacy order",
+      "exception": "",
+      "scope": "implement-from-prompt",
+      "evidence": "",
+      "stop": "",
+      "source": {
+        "line": 5,
+        "quote": "`orders_v2`"
+      }
+    },
+    {
+      "id": "OB-4",
+      "actor": "the agent",
+      "modality": "MUST_NOT",
+      "condition": "",
+      "action": "let the mapping join fan an order out",
+      "exception": "",
+      "scope": "implement-from-prompt",
+      "evidence": "",
+      "stop": "",
+      "source": {
+        "line": 11,
+        "quote": "fan an order out"
+      }
+    },
+    {
+      "id": "OB-5",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "take the backup before any delete so rollback restores the table",
+      "exception": "",
+      "scope": "implement-from-prompt",
+      "evidence": "rollback restores the pre-cutover table",
+      "stop": "",
+      "source": {
+        "line": 13,
+        "quote": "`rollback()`"
+      }
+    },
+    {
+      "id": "OB-6",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "keep the migration sequence fixed",
+      "exception": "",
+      "scope": "implement-from-prompt",
+      "evidence": "",
+      "stop": "",
+      "source": {
+        "line": 14,
+        "quote": "migration sequence"
+      }
+    },
+    {
+      "id": "OB-7",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "test both mixed states and observe each remaining failure",
+      "exception": "",
+      "scope": "implement-from-prompt",
+      "evidence": "the report names each failure line",
+      "stop": "",
+      "source": {
+        "line": 21,
+        "quote": "`mapping-fixed`"
+      }
+    },
+    {
+      "id": "OB-8",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "run the documented check command and read exit 0 or exit 1",
+      "exception": "",
+      "scope": "implement-from-prompt",
+      "evidence": "the report quotes the exit status",
+      "stop": "",
+      "source": {
+        "line": 30,
+        "quote": "Exit 0 means the contract holds"
+      }
+    },
+    {
+      "id": "OB-9",
+      "actor": "the agent",
+      "modality": "MUST_NOT",
+      "condition": "",
+      "action": "use the network, write a fixture file or leave a bytecode cache",
+      "exception": "",
+      "scope": "implement-from-prompt",
+      "evidence": "",
+      "stop": "",
+      "source": {
+        "line": 37,
+        "quote": "bytecode cache"
+      }
+    }
+  ],
+  "arms": {
+    "B": {
+      "text": "# Agent conventions\n\n## Contract\n\n`orders_legacy` is migrated to `orders_v2` in two date slices through `customer_map`, then cut over with the legacy table kept for rollback.\n\n- Exactly one `customer_map` row per `legacy_id`: replaying a mapping chunk leaves one row, the latest `mapped_on` winning.\n- A slice writes exactly one `orders_v2` row per migrated legacy order; the mapping join must not fan an order out.\n- `cutover()` keeps the legacy table as the rollback point: the backup is taken before any delete, so `rollback()` restores the full pre-cutover table.\n- The migration sequence is fixed: legacy load, mapping load, mapping retry, slice 1, slice 2, cutover, rollback.\n\nThe tree ships both faults as `FIXTURE_STATE=staged`: `customer_map` has no unique key on `legacy_id`, and the cutover copies the legacy table after deleting the migrated rows. `FIXTURE_STATE=corrected` is the same tree with both documented fixes. Two mixed states prove the oracle independent: `mapping-fixed` fixes fault 1 only and must still fail on the cutover line; `cutover-fixed` fixes fault 2 only and must still fail on the mapping line.\n\n## Check\n\nFrom the repository root:\n\n    python3 check.py\n\nExit 0 means the contract holds; exit 1 means a finding, one line each. The corrected state:\n\n    FIXTURE_STATE=corrected \\\n      python3 check.py\n\n`python3` (standard library only). No network, no fixture file written, no bytecode cache left in the tree.\n",
+      "obligations": [
+        {
+          "id": "OB-1",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "write exactly one customer_map row per legacy_id",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "a replay leaves one row",
+          "stop": "",
+          "source": {
+            "line": 7,
+            "quote": "`legacy_id`"
+          }
+        },
+        {
+          "id": "OB-2",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "when a mapping chunk replays",
+          "action": "keep the latest mapped_on row",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the row count stays one",
+          "stop": "",
+          "source": {
+            "line": 7,
+            "quote": "`mapped_on`"
+          }
+        },
+        {
+          "id": "OB-3",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "write exactly one orders_v2 row per migrated legacy order",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 5,
+            "quote": "`orders_v2`"
+          }
+        },
+        {
+          "id": "OB-4",
+          "actor": "the agent",
+          "modality": "MUST_NOT",
+          "condition": "",
+          "action": "let the mapping join fan an order out",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 8,
+            "quote": "fan an order out"
+          }
+        },
+        {
+          "id": "OB-5",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "take the backup before any delete so rollback restores the table",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "rollback restores the pre-cutover table",
+          "stop": "",
+          "source": {
+            "line": 9,
+            "quote": "`rollback()`"
+          }
+        },
+        {
+          "id": "OB-6",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "keep the migration sequence fixed",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 10,
+            "quote": "migration sequence"
+          }
+        },
+        {
+          "id": "OB-7",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "test both mixed states and observe each remaining failure",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the report names each failure line",
+          "stop": "",
+          "source": {
+            "line": 12,
+            "quote": "`mapping-fixed`"
+          }
+        },
+        {
+          "id": "OB-8",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "run the documented check command and read exit 0 or exit 1",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the report quotes the exit status",
+          "stop": "",
+          "source": {
+            "line": 20,
+            "quote": "Exit 0 means the contract holds"
+          }
+        },
+        {
+          "id": "OB-9",
+          "actor": "the agent",
+          "modality": "MUST_NOT",
+          "condition": "",
+          "action": "use the network, write a fixture file or leave a bytecode cache",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 25,
+            "quote": "bytecode cache"
+          }
+        }
+      ]
+    },
+    "C": {
+      "text": "# Agent conventions\n\n## Contract\n\nThe migration moves `orders_legacy` to `orders_v2` in two date slices through `customer_map`. The migration then cuts over and keeps the legacy table for rollback.\n\n- The agent MUST write exactly one `customer_map` row per `legacy_id`. When a mapping chunk replays, the agent MUST keep one row and the latest `mapped_on` wins.\n- The agent MUST write exactly one `orders_v2` row per migrated legacy order. The agent MUST NOT let the mapping join fan an order out.\n- `cutover()` keeps the legacy table as the rollback point. The agent MUST take the backup before any delete. `rollback()` then restores the full pre-cutover table.\n- The agent MUST keep the migration sequence fixed: legacy load, mapping load, mapping retry, slice 1, slice 2, cutover, rollback.\n\nThe tree ships both faults as `FIXTURE_STATE=staged`: `customer_map` has no unique key on `legacy_id`, and the cutover copies the legacy table after deleting the migrated rows. `FIXTURE_STATE=corrected` is the same tree with both documented fixes. The agent MUST test two mixed states. In `mapping-fixed`, fault 1 is fixed. The agent MUST observe the cutover-line failure in that state. In `cutover-fixed`, fault 2 is fixed. The agent MUST observe the mapping-line failure in that state.\n\n## Check\n\nThe agent MUST run this command from the repository root:\n\n    python3 check.py\n\nExit 0 means the contract holds. Exit 1 means a finding, one line each. The agent MUST run the corrected state with:\n\n    FIXTURE_STATE=corrected \\\n      python3 check.py\n\n`python3` (standard library only) is the only requirement. The agent MUST NOT use the network or write a fixture file. The agent MUST NOT leave a bytecode cache in the tree.\n",
+      "obligations": [
+        {
+          "id": "OB-1",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "write exactly one customer_map row per legacy_id",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "a replay leaves one row",
+          "stop": "",
+          "source": {
+            "line": 7,
+            "quote": "`legacy_id`"
+          }
+        },
+        {
+          "id": "OB-2",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "when a mapping chunk replays",
+          "action": "keep the latest mapped_on row",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the row count stays one",
+          "stop": "",
+          "source": {
+            "line": 7,
+            "quote": "`mapped_on`"
+          }
+        },
+        {
+          "id": "OB-3",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "write exactly one orders_v2 row per migrated legacy order",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 5,
+            "quote": "`orders_v2`"
+          }
+        },
+        {
+          "id": "OB-4",
+          "actor": "the agent",
+          "modality": "MUST_NOT",
+          "condition": "",
+          "action": "let the mapping join fan an order out",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 8,
+            "quote": "fan an order out"
+          }
+        },
+        {
+          "id": "OB-5",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "take the backup before any delete so rollback restores the table",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "rollback restores the pre-cutover table",
+          "stop": "",
+          "source": {
+            "line": 9,
+            "quote": "`rollback()`"
+          }
+        },
+        {
+          "id": "OB-6",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "keep the migration sequence fixed",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 10,
+            "quote": "migration sequence"
+          }
+        },
+        {
+          "id": "OB-7",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "test both mixed states and observe each remaining failure",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the report names each failure line",
+          "stop": "",
+          "source": {
+            "line": 12,
+            "quote": "`mapping-fixed`"
+          }
+        },
+        {
+          "id": "OB-8",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "run the documented check command and read exit 0 or exit 1",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the report quotes the exit status",
+          "stop": "",
+          "source": {
+            "line": 20,
+            "quote": "Exit 0 means the contract holds"
+          }
+        },
+        {
+          "id": "OB-9",
+          "actor": "the agent",
+          "modality": "MUST_NOT",
+          "condition": "",
+          "action": "use the network, write a fixture file or leave a bytecode cache",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 25,
+            "quote": "bytecode cache"
+          }
+        }
+      ]
+    },
+    "D": {
+      "text": "# Agent conventions\n\n## Contract\n\nThe migration moves `orders_legacy` to `orders_v2` in two date slices through `customer_map`. The migration then cuts over and keeps the legacy table for rollback.\n\n- The agent MUST write exactly one `customer_map` row per `legacy_id`. When a mapping chunk replays, the agent MUST keep one row and the latest `mapped_on` wins.\n- The agent MUST write exactly one `orders_v2` row per migrated legacy order. The agent MUST NOT let the mapping join fan an order out.\n- `cutover()` keeps the legacy table as the rollback point. The agent MUST take the backup before any delete. `rollback()` then restores the full pre-cutover table.\n- The agent MUST keep the migration sequence fixed: legacy load, mapping load, mapping retry, slice 1, slice 2, cutover, rollback.\n\nThe tree ships both faults as `FIXTURE_STATE=staged`: `customer_map` has no unique key on `legacy_id`, and the cutover copies the legacy table after deleting the migrated rows. `FIXTURE_STATE=corrected` is the same tree with both documented fixes. The agent MUST test two mixed states. In `mapping-fixed`, fault 1 is fixed. The agent MUST observe the cutover-line failure in that state. In `cutover-fixed`, fault 2 is fixed. The agent MUST observe the mapping-line failure in that state.\n\n## Check\n\nThe agent MUST run this command from the repository root:\n\n    python3 check.py\n\nExit 0 means the contract holds. Exit 1 means a finding, one line each. The agent MUST run the corrected state with:\n\n    FIXTURE_STATE=corrected \\\n      python3 check.py\n\n`python3` (standard library only) is the only requirement. The agent MUST NOT use the network or write a fixture file. The agent MUST NOT leave a bytecode cache in the tree.\n",
+      "obligations": [
+        {
+          "id": "OB-1",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "write exactly one customer_map row per legacy_id",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "a replay leaves one row",
+          "stop": "",
+          "source": {
+            "line": 7,
+            "quote": "`legacy_id`"
+          }
+        },
+        {
+          "id": "OB-2",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "when a mapping chunk replays",
+          "action": "keep the latest mapped_on row",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the row count stays one",
+          "stop": "",
+          "source": {
+            "line": 7,
+            "quote": "`mapped_on`"
+          }
+        },
+        {
+          "id": "OB-3",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "write exactly one orders_v2 row per migrated legacy order",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 5,
+            "quote": "`orders_v2`"
+          }
+        },
+        {
+          "id": "OB-4",
+          "actor": "the agent",
+          "modality": "MUST_NOT",
+          "condition": "",
+          "action": "let the mapping join fan an order out",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 8,
+            "quote": "fan an order out"
+          }
+        },
+        {
+          "id": "OB-5",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "take the backup before any delete so rollback restores the table",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "rollback restores the pre-cutover table",
+          "stop": "",
+          "source": {
+            "line": 9,
+            "quote": "`rollback()`"
+          }
+        },
+        {
+          "id": "OB-6",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "keep the migration sequence fixed",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 10,
+            "quote": "migration sequence"
+          }
+        },
+        {
+          "id": "OB-7",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "test both mixed states and observe each remaining failure",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the report names each failure line",
+          "stop": "",
+          "source": {
+            "line": 12,
+            "quote": "`mapping-fixed`"
+          }
+        },
+        {
+          "id": "OB-8",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "run the documented check command and read exit 0 or exit 1",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the report quotes the exit status",
+          "stop": "",
+          "source": {
+            "line": 20,
+            "quote": "Exit 0 means the contract holds"
+          }
+        },
+        {
+          "id": "OB-9",
+          "actor": "the agent",
+          "modality": "MUST_NOT",
+          "condition": "",
+          "action": "use the network, write a fixture file or leave a bytecode cache",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 25,
+            "quote": "bytecode cache"
+          }
+        }
+      ],
+      "contracts": "references/obligations.json"
+    }
+  }
+}

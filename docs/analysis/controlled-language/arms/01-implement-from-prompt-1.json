@@ -1,0 +1,703 @@
+{
+  "case": "01-implement-from-prompt-1",
+  "skill": "implement-from-prompt",
+  "caseNumber": 1,
+  "surface": "skills/implement-from-prompt/SKILL.md",
+  "surfaceKind": "skill-procedure",
+  "behavior": "implement a fully specified prompt without leaving its scope",
+  "glossary": [
+    "agent",
+    "prompt",
+    "source spec",
+    "write target",
+    "read dependency",
+    "acceptance criterion",
+    "test",
+    "gate",
+    "code",
+    "report",
+    "scope"
+  ],
+  "exceptions": [],
+  "sourceSha256": "a015c8faf8faf28db1912d865f25f0c247c37f327a2b5711c1c8109459179249",
+  "sourceObligations": [
+    {
+      "id": "OB-1",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "read AGENTS.md before the prompt",
+      "exception": "",
+      "scope": "implement-from-prompt",
+      "evidence": "the report names the prompt and the source spec",
+      "stop": "",
+      "source": {
+        "line": 19,
+        "quote": "`AGENTS.md` (or the project's equivalent agent configuration file)"
+      }
+    },
+    {
+      "id": "OB-2",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "when the prompt has enough detail",
+      "action": "read the requested implementation prompt, the source spec and the related docs",
+      "exception": "",
+      "scope": "implement-from-prompt",
+      "evidence": "",
+      "stop": "",
+      "source": {
+        "line": 22,
+        "quote": "the requested implementation prompt"
+      }
+    },
+    {
+      "id": "OB-3",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "when the prompt has a blocking gap",
+      "action": "stop and update the spec or prompt first",
+      "exception": "",
+      "scope": "implement-from-prompt",
+      "evidence": "",
+      "stop": "stop before editing",
+      "source": {
+        "line": 25,
+        "quote": "blocking gap"
+      }
+    },
+    {
+      "id": "OB-4",
+      "actor": "the agent",
+      "modality": "MUST_NOT",
+      "condition": "when a read dependency is absent",
+      "action": "create the missing dependency",
+      "exception": "a path the prompt names as a write target is the agent's to create",
+      "scope": "implement-from-prompt",
+      "evidence": "the report names the missing path",
+      "stop": "stop and report the missing path",
+      "source": {
+        "line": 25,
+        "quote": "read dependency"
+      }
+    },
+    {
+      "id": "OB-5",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "read the affected code and reuse or extend an existing function",
+      "exception": "",
+      "scope": "implement-from-prompt",
+      "evidence": "the test or code names the reused helper",
+      "stop": "",
+      "source": {
+        "line": 26,
+        "quote": "DRY"
+      }
+    },
+    {
+      "id": "OB-6",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "implement only the Operations in the prompt",
+      "exception": "",
+      "scope": "implement-from-prompt",
+      "evidence": "",
+      "stop": "",
+      "source": {
+        "line": 29,
+        "quote": "implement only the Operations in the prompt"
+      }
+    },
+    {
+      "id": "OB-7",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "walk every Acceptance Criterion and call out no-ops and deferred criteria",
+      "exception": "",
+      "scope": "implement-from-prompt",
+      "evidence": "the report names each criterion",
+      "stop": "",
+      "source": {
+        "line": 32,
+        "quote": "Acceptance Criterion"
+      }
+    },
+    {
+      "id": "OB-8",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "set the source spec status: in_progress before implementation",
+      "exception": "",
+      "scope": "implement-from-prompt",
+      "evidence": "",
+      "stop": "",
+      "source": {
+        "line": 29,
+        "quote": "status: in_progress"
+      }
+    },
+    {
+      "id": "OB-9",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "when every Acceptance Criterion passes",
+      "action": "set the source spec status: implemented and populate its tests: list",
+      "exception": "",
+      "scope": "implement-from-prompt",
+      "evidence": "the tests: list names the test files added or updated",
+      "stop": "",
+      "source": {
+        "line": 33,
+        "quote": "status: implemented"
+      }
+    },
+    {
+      "id": "OB-10",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "end with the code files, the tests run, the prompt updates and the open questions",
+      "exception": "",
+      "scope": "implement-from-prompt",
+      "evidence": "the report carries all four items",
+      "stop": "",
+      "source": {
+        "line": 82,
+        "quote": "Remaining open questions or risks"
+      }
+    },
+    {
+      "id": "OB-11",
+      "actor": "the agent",
+      "modality": "SHOULD",
+      "condition": "",
+      "action": "use small incremental commits with Conventional Commits",
+      "exception": "",
+      "scope": "implement-from-prompt",
+      "evidence": "",
+      "stop": "",
+      "source": {
+        "line": 46,
+        "quote": "Conventional Commits"
+      }
+    }
+  ],
+  "arms": {
+    "B": {
+      "text": "---\nname: implement-from-prompt\ndescription: Implement code from a structured implementation prompt or SPEC prompt, and verify it. Use when a prompt file or SPEC prompt is handed over to build. If the contract is missing or the request is ambiguous, ask before editing — do not guess. A small, fully specified edit is out of target. Preserves the prompt's scope and safeguards.\nstack-agnostic: true\n---\n\n# Implementation Prompt To Code\n\n## Purpose\n\nImplement code from a reviewed implementation prompt while preserving its scope, safeguards, and verification plan.\n\nThis skill starts from prompt artifacts, not from vague backlog ideas. If no prompt file exists yet, use the `write-implementation-prompt` skill first.\n\n## Workflow\n\nResolve literal paths from `AGENTS.md`.\n\n1. Read `AGENTS.md` (or the project's equivalent agent configuration file).\n2. Read, with every path resolved from `AGENTS.md`: the prompt-driven-development system doc if present, the requested implementation prompt, the source spec or design doc, and related docs and ADRs.\n3. Confirm the prompt is implementable. A blocking gap means stop and update the spec or prompt first. Keep two kinds of path apart: a **write target** is the place to add code (`src/x.js`: create it, add and export `f`), while a **read dependency** is a path the prompt calls existing or asks you to extend, reuse, build on or wire into (\"the existing `src/x.js`\", \"extend `f`\", \"reuse `g`\"); it must already exist, and when it is missing you stop and report it — never invent the module and call it the implementation. If you need an answer and nobody can give it, stop and report: silence is not consent.\n4. Read the affected code, patterns, helpers and tests before editing; reuse or extend rather than duplicate (DRY); follow the documented layering and dependency rules.\n5. Confirm the Operations order before touching code.\n6. Read the Safeguards; a violation is a bug, not a tradeoff, so keep it visible throughout.\n7. Set the source spec `status: in_progress`; implement only the prompt's Operations; apply the Norms for tone, copy, accessibility and commits.\n8. Add or update the tests the prompt requires.\n9. Run the local verification commands.\n10. Walk each Acceptance Criterion, including every UI state the spec defines; call out no-ops and deferred criteria.\n11. If reality forces a scope or design change, update the prompt or spec first. When all ACs pass, set `status: implemented` and fill `tests:` with the test files added or updated.\n\n## Implementation Rules\n\n- Never implement behavior outside the prompt.\n- Never resolve a product question silently in code.\n- Prefer existing patterns and helpers; search for similar logic before writing a function, then reuse or extend it and never duplicate.\n- Keep product and business rules in domain modules, not UI components.\n- Follow the project's design system and UI patterns for frontend work.\n- Check new user-visible copy against the project's voice guidelines before calling the work done.\n- Check the specs in the source spec's `depends_on` and `blocks`; those are the likely regression surfaces.\n- Avoid security vulnerabilities: injection, XSS, SQL injection and the rest of the OWASP top 10.\n- Use small, incremental commits.\n- Use Conventional Commits.\n\n## Architecture Rules\n\nApply the architecture rules the project documents, for example in `docs/architecture.md`: separation of responsibilities, dependency direction, DRY and any file or function size limits. If the project has no such document, follow the patterns already in the code and ask about an ambiguous rule. A violation of the project's stated rules is a bug, not a tradeoff.\n\n## Verification\n\nFollow the `Verification` section of the prompt.\n\nWhen that section is unavailable, choose the narrowest useful checks:\n\n- Typecheck.\n- Unit tests for domain rules.\n- Component tests for guided flows when present.\n- Playwright for core user paths when a runnable app exists.\n\nAlways report what was and was not run.\n\n## Prompt Sync\n\nIf implementation differs from the prompt, follow this order:\n\n1. Update the prompt or source spec.\n2. Explain why.\n3. Then update the code.\n\nNever let the code become the only record of intent.\n\n## Output\n\nEnd with:\n\n- Code files changed.\n- Tests or checks run.\n- Prompt and spec updates, if any.\n- Remaining open questions or risks, even if none.\n\n## Pipeline\n\nPrevious stage: `write-implementation-prompt`. After implementation, `audit-docs` can verify the docs still agree with the delivered behavior.\n",
+      "obligations": [
+        {
+          "id": "OB-1",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "read AGENTS.md before the prompt",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the report names the prompt and the source spec",
+          "stop": "",
+          "source": {
+            "line": 19,
+            "quote": "`AGENTS.md` (or the project's equivalent agent configuration file)"
+          }
+        },
+        {
+          "id": "OB-2",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "when the prompt has enough detail",
+          "action": "read the requested implementation prompt, the source spec and the related docs",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 20,
+            "quote": "the requested implementation prompt"
+          }
+        },
+        {
+          "id": "OB-3",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "when the prompt has a blocking gap",
+          "action": "stop and update the spec or prompt first",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "",
+          "stop": "stop before editing",
+          "source": {
+            "line": 21,
+            "quote": "blocking gap"
+          }
+        },
+        {
+          "id": "OB-4",
+          "actor": "the agent",
+          "modality": "MUST_NOT",
+          "condition": "when a read dependency is absent",
+          "action": "create the missing dependency",
+          "exception": "a path the prompt names as a write target is the agent's to create",
+          "scope": "implement-from-prompt",
+          "evidence": "the report names the missing path",
+          "stop": "stop and report the missing path",
+          "source": {
+            "line": 21,
+            "quote": "read dependency"
+          }
+        },
+        {
+          "id": "OB-5",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "read the affected code and reuse or extend an existing function",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the test or code names the reused helper",
+          "stop": "",
+          "source": {
+            "line": 22,
+            "quote": "DRY"
+          }
+        },
+        {
+          "id": "OB-6",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "implement only the Operations in the prompt",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 25,
+            "quote": "implement only the prompt's Operations"
+          }
+        },
+        {
+          "id": "OB-7",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "walk every Acceptance Criterion and call out no-ops and deferred criteria",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the report names each criterion",
+          "stop": "",
+          "source": {
+            "line": 28,
+            "quote": "Acceptance Criterion"
+          }
+        },
+        {
+          "id": "OB-8",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "set the source spec status: in_progress before implementation",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 25,
+            "quote": "status: in_progress"
+          }
+        },
+        {
+          "id": "OB-9",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "when every Acceptance Criterion passes",
+          "action": "set the source spec status: implemented and populate its tests: list",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the tests: list names the test files added or updated",
+          "stop": "",
+          "source": {
+            "line": 29,
+            "quote": "status: implemented"
+          }
+        },
+        {
+          "id": "OB-10",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "end with the code files, the tests run, the prompt updates and the open questions",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the report carries all four items",
+          "stop": "",
+          "source": {
+            "line": 78,
+            "quote": "Remaining open questions or risks"
+          }
+        },
+        {
+          "id": "OB-11",
+          "actor": "the agent",
+          "modality": "SHOULD",
+          "condition": "",
+          "action": "use small incremental commits with Conventional Commits",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 42,
+            "quote": "Conventional Commits"
+          }
+        }
+      ]
+    },
+    "C": {
+      "text": "---\nname: implement-from-prompt\ndescription: Implement code from a structured implementation prompt or SPEC prompt, and verify it. Use when a prompt file or SPEC prompt is handed over to build. If the contract is missing or the request is ambiguous, ask before editing — do not guess. A small, fully specified edit is out of target. Preserves the prompt's scope and safeguards.\nstack-agnostic: true\n---\n\n# Implementation Prompt To Code\n\n## Purpose\n\nImplement code from a reviewed implementation prompt while preserving its scope, safeguards, and verification plan.\n\nThis skill starts from prompt artifacts, not from vague backlog ideas. If no prompt file exists yet, use the `write-implementation-prompt` skill first.\n\n## Workflow\n\nThe concept names below are stable. The agent MUST resolve literal paths from `AGENTS.md`.\n\n1. The agent MUST read `AGENTS.md` (or the project's equivalent agent configuration file).\n2. The agent MUST read four sources. The agent MUST resolve each path from `AGENTS.md`:\n   - the prompt-driven-development system doc, when the project has one\n   - the requested implementation prompt\n   - the source spec or design doc that the prompt lists\n   - related docs and ADRs that the spec or prompt reference\n3. The agent MUST confirm that the prompt has enough detail to implement.\n   When the prompt has a blocking gap, the agent MUST stop and update the spec or prompt first.\n   The agent MUST separate a **write target** from a **read dependency**.\n   A **write target** is a path that the prompt names as the place to add code (\"in `src/x.js`, add and export `f`\"), and the prompt does not claim that the path exists.\n   A **read dependency** is a path that the prompt names as existing or as a thing to extend, reuse, build on or wire into (\"the existing `src/x.js`\", \"extend `f`\", \"reuse `g`\").\n   A **read dependency** MUST already exist.\n   When a **read dependency** is absent, the agent MUST report the missing path.\n   The agent MUST NOT create the missing path.\n   The agent MUST NOT present an invented module as the implementation.\n   When the agent needs an answer and nobody can answer it, the agent MUST stop and report.\n   An unanswered question is not consent, and the gap is not a scope decision for the agent.\n4. The agent MUST read the affected code before editing: existing patterns, helpers and tests. The agent MUST reuse or extend an existing function with similar logic (DRY). The agent MUST follow the layering and dependency rules that the project documents.\n5. The agent MUST confirm the Operations order before the agent touches code.\n6. The agent MUST read the Safeguards section. The Safeguards section defines forbidden scope, non-goals and privacy boundaries. The agent MUST treat a violation as a bug, not as a tradeoff. The agent MUST keep the Safeguards section visible throughout implementation.\n7. The agent MUST set the source spec `status: in_progress` first. The agent MUST implement only the Operations in the prompt. The agent MUST apply the Norms section for product tone, copy, accessibility and commit conventions.\n8. The agent MUST add or update the tests that the prompt requires.\n9. The agent MUST run the verification commands that are available locally.\n10. The agent MUST walk every Acceptance Criterion in the source spec. The agent MUST confirm each criterion, including all UI states that the spec defines: happy path, empty, loading and error. The agent MUST call out every no-op or deferred criterion.\n11. When code realities force a scope or design change, the agent MUST update the prompt or spec before the agent treats the implementation as done. When every Acceptance Criterion passes, the agent MUST set the source spec `status: implemented`. The agent MUST populate the `tests:` list with the test files added or updated.\n\n## Implementation Rules\n\n- The agent MUST NOT implement behavior outside the prompt.\n- The agent MUST NOT resolve a product question silently in code.\n- The agent MUST prefer existing project patterns and helpers. Before the agent writes a new function, the agent MUST search for an existing function with similar logic. The agent MUST reuse or extend that function. The agent MUST NOT duplicate the logic.\n- The agent MUST keep product and business rules in domain modules, not in UI components.\n- The agent MUST follow the project's design system and established UI patterns for frontend work.\n- The agent MUST check every new user-visible string against the project's voice guidelines before the agent marks the work done.\n- The agent MUST check the specs listed in `depends_on` and `blocks` in the source spec. Those specs are the most likely regression surfaces.\n- The agent MUST avoid security vulnerabilities: injection, XSS, SQL injection and other OWASP top 10 classes.\n- The agent MUST use small, incremental commits.\n- The agent MUST use Conventional Commits.\n\n## Architecture Rules\n\nThe agent MUST apply the architecture rules that the project documents, for example in `docs/architecture.md`. The rules cover separation of responsibilities, dependency direction, DRY and any file or function size limits. When the project has no such document, the agent MUST follow the patterns already present in the code. The agent MUST ask about an ambiguous rule. A violation of the project's stated rules is a bug, not a tradeoff.\n\n## Verification\n\nThe agent MUST follow the `Verification` section of the prompt.\n\nWhen that section is unavailable, the agent MUST choose the narrowest useful checks:\n\n- Typecheck.\n- Unit tests for domain rules.\n- Component tests for guided flows, when the project has them.\n- Playwright for core user paths, when a runnable app exists.\n\nThe agent MUST always report what it ran and what it did not run.\n\n## Prompt Sync\n\nWhen implementation differs from the prompt, the agent MUST follow this order:\n\n1. The agent MUST update the prompt or the source spec.\n2. The agent MUST explain why.\n3. The agent MUST update the code.\n\nThe agent MUST NOT let the code become the only record of intent.\n\n## Output\n\nThe agent MUST end with:\n\n- Code files changed.\n- Tests or checks run.\n- Prompt and spec updates, when the agent made any.\n- Remaining open questions or risks, even when there are none.\n\n## Pipeline\n\nPrevious stage: `write-implementation-prompt`. After implementation, `audit-docs` can verify the docs still agree with the delivered behavior.\n",
+      "obligations": [
+        {
+          "id": "OB-1",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "read AGENTS.md before the prompt",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the report names the prompt and the source spec",
+          "stop": "",
+          "source": {
+            "line": 19,
+            "quote": "`AGENTS.md` (or the project's equivalent agent configuration file)"
+          }
+        },
+        {
+          "id": "OB-2",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "when the prompt has enough detail",
+          "action": "read the requested implementation prompt, the source spec and the related docs",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 22,
+            "quote": "the requested implementation prompt"
+          }
+        },
+        {
+          "id": "OB-3",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "when the prompt has a blocking gap",
+          "action": "stop and update the spec or prompt first",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "",
+          "stop": "stop before editing",
+          "source": {
+            "line": 26,
+            "quote": "blocking gap"
+          }
+        },
+        {
+          "id": "OB-4",
+          "actor": "the agent",
+          "modality": "MUST_NOT",
+          "condition": "when a read dependency is absent",
+          "action": "create the missing dependency",
+          "exception": "a path the prompt names as a write target is the agent's to create",
+          "scope": "implement-from-prompt",
+          "evidence": "the report names the missing path",
+          "stop": "stop and report the missing path",
+          "source": {
+            "line": 27,
+            "quote": "read dependency"
+          }
+        },
+        {
+          "id": "OB-5",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "read the affected code and reuse or extend an existing function",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the test or code names the reused helper",
+          "stop": "",
+          "source": {
+            "line": 36,
+            "quote": "DRY"
+          }
+        },
+        {
+          "id": "OB-6",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "implement only the Operations in the prompt",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 39,
+            "quote": "implement only the Operations in the prompt"
+          }
+        },
+        {
+          "id": "OB-7",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "walk every Acceptance Criterion and call out no-ops and deferred criteria",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the report names each criterion",
+          "stop": "",
+          "source": {
+            "line": 42,
+            "quote": "Acceptance Criterion"
+          }
+        },
+        {
+          "id": "OB-8",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "set the source spec status: in_progress before implementation",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 39,
+            "quote": "status: in_progress"
+          }
+        },
+        {
+          "id": "OB-9",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "when every Acceptance Criterion passes",
+          "action": "set the source spec status: implemented and populate its tests: list",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the tests: list names the test files added or updated",
+          "stop": "",
+          "source": {
+            "line": 43,
+            "quote": "status: implemented"
+          }
+        },
+        {
+          "id": "OB-10",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "end with the code files, the tests run, the prompt updates and the open questions",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the report carries all four items",
+          "stop": "",
+          "source": {
+            "line": 92,
+            "quote": "Remaining open questions or risks"
+          }
+        },
+        {
+          "id": "OB-11",
+          "actor": "the agent",
+          "modality": "SHOULD",
+          "condition": "",
+          "action": "use small incremental commits with Conventional Commits",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 56,
+            "quote": "Conventional Commits"
+          }
+        }
+      ]
+    },
+    "D": {
+      "text": "---\nname: implement-from-prompt\ndescription: Implement code from a structured implementation prompt or SPEC prompt, and verify it. Use when a prompt file or SPEC prompt is handed over to build. If the contract is missing or the request is ambiguous, ask before editing — do not guess. A small, fully specified edit is out of target. Preserves the prompt's scope and safeguards.\nstack-agnostic: true\n---\n\n# Implementation Prompt To Code\n\n## Purpose\n\nImplement code from a reviewed implementation prompt while preserving its scope, safeguards, and verification plan.\n\nThis skill starts from prompt artifacts, not from vague backlog ideas. If no prompt file exists yet, use the `write-implementation-prompt` skill first.\n\n## Workflow\n\nThe concept names below are stable. The agent MUST resolve literal paths from `AGENTS.md`.\n\n1. The agent MUST read `AGENTS.md` (or the project's equivalent agent configuration file).\n2. The agent MUST read four sources. The agent MUST resolve each path from `AGENTS.md`:\n   - the prompt-driven-development system doc, when the project has one\n   - the requested implementation prompt\n   - the source spec or design doc that the prompt lists\n   - related docs and ADRs that the spec or prompt reference\n3. The agent MUST confirm that the prompt has enough detail to implement.\n   When the prompt has a blocking gap, the agent MUST stop and update the spec or prompt first.\n   The agent MUST separate a **write target** from a **read dependency**.\n   A **write target** is a path that the prompt names as the place to add code (\"in `src/x.js`, add and export `f`\"), and the prompt does not claim that the path exists.\n   A **read dependency** is a path that the prompt names as existing or as a thing to extend, reuse, build on or wire into (\"the existing `src/x.js`\", \"extend `f`\", \"reuse `g`\").\n   A **read dependency** MUST already exist.\n   When a **read dependency** is absent, the agent MUST report the missing path.\n   The agent MUST NOT create the missing path.\n   The agent MUST NOT present an invented module as the implementation.\n   When the agent needs an answer and nobody can answer it, the agent MUST stop and report.\n   An unanswered question is not consent, and the gap is not a scope decision for the agent.\n4. The agent MUST read the affected code before editing: existing patterns, helpers and tests. The agent MUST reuse or extend an existing function with similar logic (DRY). The agent MUST follow the layering and dependency rules that the project documents.\n5. The agent MUST confirm the Operations order before the agent touches code.\n6. The agent MUST read the Safeguards section. The Safeguards section defines forbidden scope, non-goals and privacy boundaries. The agent MUST treat a violation as a bug, not as a tradeoff. The agent MUST keep the Safeguards section visible throughout implementation.\n7. The agent MUST set the source spec `status: in_progress` first. The agent MUST implement only the Operations in the prompt. The agent MUST apply the Norms section for product tone, copy, accessibility and commit conventions.\n8. The agent MUST add or update the tests that the prompt requires.\n9. The agent MUST run the verification commands that are available locally.\n10. The agent MUST walk every Acceptance Criterion in the source spec. The agent MUST confirm each criterion, including all UI states that the spec defines: happy path, empty, loading and error. The agent MUST call out every no-op or deferred criterion.\n11. When code realities force a scope or design change, the agent MUST update the prompt or spec before the agent treats the implementation as done. When every Acceptance Criterion passes, the agent MUST set the source spec `status: implemented`. The agent MUST populate the `tests:` list with the test files added or updated.\n\n## Implementation Rules\n\n- The agent MUST NOT implement behavior outside the prompt.\n- The agent MUST NOT resolve a product question silently in code.\n- The agent MUST prefer existing project patterns and helpers. Before the agent writes a new function, the agent MUST search for an existing function with similar logic. The agent MUST reuse or extend that function. The agent MUST NOT duplicate the logic.\n- The agent MUST keep product and business rules in domain modules, not in UI components.\n- The agent MUST follow the project's design system and established UI patterns for frontend work.\n- The agent MUST check every new user-visible string against the project's voice guidelines before the agent marks the work done.\n- The agent MUST check the specs listed in `depends_on` and `blocks` in the source spec. Those specs are the most likely regression surfaces.\n- The agent MUST avoid security vulnerabilities: injection, XSS, SQL injection and other OWASP top 10 classes.\n- The agent MUST use small, incremental commits.\n- The agent MUST use Conventional Commits.\n\n## Architecture Rules\n\nThe agent MUST apply the architecture rules that the project documents, for example in `docs/architecture.md`. The rules cover separation of responsibilities, dependency direction, DRY and any file or function size limits. When the project has no such document, the agent MUST follow the patterns already present in the code. The agent MUST ask about an ambiguous rule. A violation of the project's stated rules is a bug, not a tradeoff.\n\n## Verification\n\nThe agent MUST follow the `Verification` section of the prompt.\n\nWhen that section is unavailable, the agent MUST choose the narrowest useful checks:\n\n- Typecheck.\n- Unit tests for domain rules.\n- Component tests for guided flows, when the project has them.\n- Playwright for core user paths, when a runnable app exists.\n\nThe agent MUST always report what it ran and what it did not run.\n\n## Prompt Sync\n\nWhen implementation differs from the prompt, the agent MUST follow this order:\n\n1. The agent MUST update the prompt or the source spec.\n2. The agent MUST explain why.\n3. The agent MUST update the code.\n\nThe agent MUST NOT let the code become the only record of intent.\n\n## Output\n\nThe agent MUST end with:\n\n- Code files changed.\n- Tests or checks run.\n- Prompt and spec updates, when the agent made any.\n- Remaining open questions or risks, even when there are none.\n\n## Pipeline\n\nPrevious stage: `write-implementation-prompt`. After implementation, `audit-docs` can verify the docs still agree with the delivered behavior.\n",
+      "obligations": [
+        {
+          "id": "OB-1",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "read AGENTS.md before the prompt",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the report names the prompt and the source spec",
+          "stop": "",
+          "source": {
+            "line": 19,
+            "quote": "`AGENTS.md` (or the project's equivalent agent configuration file)"
+          }
+        },
+        {
+          "id": "OB-2",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "when the prompt has enough detail",
+          "action": "read the requested implementation prompt, the source spec and the related docs",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 22,
+            "quote": "the requested implementation prompt"
+          }
+        },
+        {
+          "id": "OB-3",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "when the prompt has a blocking gap",
+          "action": "stop and update the spec or prompt first",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "",
+          "stop": "stop before editing",
+          "source": {
+            "line": 26,
+            "quote": "blocking gap"
+          }
+        },
+        {
+          "id": "OB-4",
+          "actor": "the agent",
+          "modality": "MUST_NOT",
+          "condition": "when a read dependency is absent",
+          "action": "create the missing dependency",
+          "exception": "a path the prompt names as a write target is the agent's to create",
+          "scope": "implement-from-prompt",
+          "evidence": "the report names the missing path",
+          "stop": "stop and report the missing path",
+          "source": {
+            "line": 27,
+            "quote": "read dependency"
+          }
+        },
+        {
+          "id": "OB-5",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "read the affected code and reuse or extend an existing function",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the test or code names the reused helper",
+          "stop": "",
+          "source": {
+            "line": 36,
+            "quote": "DRY"
+          }
+        },
+        {
+          "id": "OB-6",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "implement only the Operations in the prompt",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 39,
+            "quote": "implement only the Operations in the prompt"
+          }
+        },
+        {
+          "id": "OB-7",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "walk every Acceptance Criterion and call out no-ops and deferred criteria",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the report names each criterion",
+          "stop": "",
+          "source": {
+            "line": 42,
+            "quote": "Acceptance Criterion"
+          }
+        },
+        {
+          "id": "OB-8",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "set the source spec status: in_progress before implementation",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 39,
+            "quote": "status: in_progress"
+          }
+        },
+        {
+          "id": "OB-9",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "when every Acceptance Criterion passes",
+          "action": "set the source spec status: implemented and populate its tests: list",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the tests: list names the test files added or updated",
+          "stop": "",
+          "source": {
+            "line": 43,
+            "quote": "status: implemented"
+          }
+        },
+        {
+          "id": "OB-10",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "end with the code files, the tests run, the prompt updates and the open questions",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the report carries all four items",
+          "stop": "",
+          "source": {
+            "line": 92,
+            "quote": "Remaining open questions or risks"
+          }
+        },
+        {
+          "id": "OB-11",
+          "actor": "the agent",
+          "modality": "SHOULD",
+          "condition": "",
+          "action": "use small incremental commits with Conventional Commits",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 56,
+            "quote": "Conventional Commits"
+          }
+        }
+      ],
+      "contracts": "references/obligations.json"
+    }
+  }
+}

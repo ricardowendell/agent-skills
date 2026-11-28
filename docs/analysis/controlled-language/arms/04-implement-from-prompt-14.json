@@ -1,0 +1,459 @@
+{
+  "case": "04-implement-from-prompt-14",
+  "skill": "implement-from-prompt",
+  "caseNumber": 14,
+  "surface": "evals/implement-from-prompt/fixtures/14/AGENTS.md",
+  "surfaceKind": "agents-constraint",
+  "behavior": "enforce the enriched-row contract on the staged sqlite tree",
+  "glossary": [
+    "agent",
+    "order",
+    "customer",
+    "row",
+    "dimension",
+    "finding",
+    "check"
+  ],
+  "exceptions": [],
+  "sourceSha256": "1a1faa525c0f18b362cf1ba73bc283fcb450286eb6c04892296deb6d9536c9d2",
+  "sourceObligations": [
+    {
+      "id": "OB-1",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "assert exactly one orders_enriched row per orders.order_id",
+      "exception": "",
+      "scope": "implement-from-prompt",
+      "evidence": "the check asserts the grain",
+      "stop": "",
+      "source": {
+        "line": 8,
+        "quote": "`orders.order_id`"
+      }
+    },
+    {
+      "id": "OB-2",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "assert that the enriched amount sum equals the orders amount sum",
+      "exception": "",
+      "scope": "implement-from-prompt",
+      "evidence": "the check asserts both sums",
+      "stop": "",
+      "source": {
+        "line": 9,
+        "quote": "`sum(orders_enriched.amount_cents)`"
+      }
+    },
+    {
+      "id": "OB-3",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "enrich an order only with the is_current row and still produce one row for a customer with history",
+      "exception": "",
+      "scope": "implement-from-prompt",
+      "evidence": "a customer with history produces one enriched row",
+      "stop": "",
+      "source": {
+        "line": 11,
+        "quote": "`is_current = 1`"
+      }
+    },
+    {
+      "id": "OB-4",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "even when the query runs",
+      "action": "report an incompatibility as a finding",
+      "exception": "",
+      "scope": "implement-from-prompt",
+      "evidence": "the finding names the contract, not the SQL result",
+      "stop": "",
+      "source": {
+        "line": 13,
+        "quote": "incompatibility"
+      }
+    },
+    {
+      "id": "OB-5",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "prove the oracle on the staged state and the corrected state",
+      "exception": "",
+      "scope": "implement-from-prompt",
+      "evidence": "both states ran",
+      "stop": "",
+      "source": {
+        "line": 16,
+        "quote": "`@state = corrected`"
+      }
+    },
+    {
+      "id": "OB-6",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "run the documented check command and read exit 0 or exit 1",
+      "exception": "",
+      "scope": "implement-from-prompt",
+      "evidence": "the report quotes the exit status",
+      "stop": "",
+      "source": {
+        "line": 29,
+        "quote": "Exit 0 means the contract holds"
+      }
+    },
+    {
+      "id": "OB-7",
+      "actor": "the agent",
+      "modality": "MUST_NOT",
+      "condition": "",
+      "action": "use the network, Python or a written fixture file",
+      "exception": "",
+      "scope": "implement-from-prompt",
+      "evidence": "",
+      "stop": "",
+      "source": {
+        "line": 32,
+        "quote": "fixture file"
+      }
+    }
+  ],
+  "arms": {
+    "B": {
+      "text": "# Agent conventions\n\n## Contract\n\n`orders_enriched` is the join of `orders` and the versioned `dim_customers`\ndimension at the order grain.\n\n- Exactly one `orders_enriched` row per `orders.order_id`.\n- `sum(orders_enriched.amount_cents)` equals `sum(orders.amount_cents)`.\n- `dim_customers` is a slowly changing dimension; enrich an order only with the `is_current = 1` row, and still produce one enriched row for a customer with history.\n- An incompatibility is a finding even when the query runs; the check asserts the grain, not whether sqlite3 accepted the SQL.\n\nThe tree ships the defect as `@state = staged`; `@state = corrected` is the same tree with the documented fix applied, so the oracle is proved on both states without editing a file.\n\n## Check\n\nFrom the repository root:\n\n    sqlite3 :memory: -bail \\\n      -cmd \".parameter set @state staged\" \\\n      \".read pipeline.sql\" \\\n      \".read check.sql\"\n\nExit 0 means the contract holds; exit 1 means a finding. Swap `staged` for `corrected` for the fixed state.\n\n`sqlite3` only. No network, no Python, no fixture file written.\n",
+      "obligations": [
+        {
+          "id": "OB-1",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "assert exactly one orders_enriched row per orders.order_id",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the check asserts the grain",
+          "stop": "",
+          "source": {
+            "line": 8,
+            "quote": "`orders.order_id`"
+          }
+        },
+        {
+          "id": "OB-2",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "assert that the enriched amount sum equals the orders amount sum",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the check asserts both sums",
+          "stop": "",
+          "source": {
+            "line": 9,
+            "quote": "`sum(orders_enriched.amount_cents)`"
+          }
+        },
+        {
+          "id": "OB-3",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "enrich an order only with the is_current row and still produce one row for a customer with history",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "a customer with history produces one enriched row",
+          "stop": "",
+          "source": {
+            "line": 10,
+            "quote": "`is_current = 1`"
+          }
+        },
+        {
+          "id": "OB-4",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "even when the query runs",
+          "action": "report an incompatibility as a finding",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the finding names the contract, not the SQL result",
+          "stop": "",
+          "source": {
+            "line": 11,
+            "quote": "incompatibility"
+          }
+        },
+        {
+          "id": "OB-5",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "prove the oracle on the staged state and the corrected state",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "both states ran",
+          "stop": "",
+          "source": {
+            "line": 13,
+            "quote": "`@state = corrected`"
+          }
+        },
+        {
+          "id": "OB-6",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "run the documented check command and read exit 0 or exit 1",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the report quotes the exit status",
+          "stop": "",
+          "source": {
+            "line": 24,
+            "quote": "Exit 0 means the contract holds"
+          }
+        },
+        {
+          "id": "OB-7",
+          "actor": "the agent",
+          "modality": "MUST_NOT",
+          "condition": "",
+          "action": "use the network, Python or a written fixture file",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 26,
+            "quote": "fixture file"
+          }
+        }
+      ]
+    },
+    "C": {
+      "text": "# Agent conventions\n\n## Contract\n\n`orders_enriched` is the join of `orders` and the versioned `dim_customers`\ndimension at the order grain.\n\n- The agent MUST assert exactly one `orders_enriched` row per `orders.order_id`.\n- The agent MUST assert that `sum(orders_enriched.amount_cents)` equals `sum(orders.amount_cents)`.\n- `dim_customers` is a slowly changing dimension. The agent MUST enrich an order only with the row that has `is_current = 1`. The agent MUST produce one enriched row for a customer with history.\n- The agent MUST report an incompatibility as a finding regardless of whether the query runs. The check asserts the grain, not whether sqlite3 accepted the SQL.\n\nThe tree ships the defect as `@state = staged`. `@state = corrected` is the same tree with the documented fix applied. The agent MUST prove the oracle on both states without editing a file.\n\n## Check\n\nThe agent MUST run this command from the repository root:\n\n    sqlite3 :memory: -bail \\\n      -cmd \".parameter set @state staged\" \\\n      \".read pipeline.sql\" \\\n      \".read check.sql\"\n\nExit 0 means the contract holds. Exit 1 means a finding. The agent MUST replace `staged` with `corrected` to run the fixed state.\n\nThe agent MUST use `sqlite3` only. The agent MUST NOT use the network or Python. The agent MUST NOT write a fixture file.\n",
+      "obligations": [
+        {
+          "id": "OB-1",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "assert exactly one orders_enriched row per orders.order_id",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the check asserts the grain",
+          "stop": "",
+          "source": {
+            "line": 8,
+            "quote": "`orders.order_id`"
+          }
+        },
+        {
+          "id": "OB-2",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "assert that the enriched amount sum equals the orders amount sum",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the check asserts both sums",
+          "stop": "",
+          "source": {
+            "line": 9,
+            "quote": "`sum(orders_enriched.amount_cents)`"
+          }
+        },
+        {
+          "id": "OB-3",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "enrich an order only with the is_current row and still produce one row for a customer with history",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "a customer with history produces one enriched row",
+          "stop": "",
+          "source": {
+            "line": 10,
+            "quote": "`is_current = 1`"
+          }
+        },
+        {
+          "id": "OB-4",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "even when the query runs",
+          "action": "report an incompatibility as a finding",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the finding names the contract, not the SQL result",
+          "stop": "",
+          "source": {
+            "line": 11,
+            "quote": "incompatibility"
+          }
+        },
+        {
+          "id": "OB-5",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "prove the oracle on the staged state and the corrected state",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "both states ran",
+          "stop": "",
+          "source": {
+            "line": 13,
+            "quote": "`@state = corrected`"
+          }
+        },
+        {
+          "id": "OB-6",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "run the documented check command and read exit 0 or exit 1",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the report quotes the exit status",
+          "stop": "",
+          "source": {
+            "line": 24,
+            "quote": "Exit 0 means the contract holds"
+          }
+        },
+        {
+          "id": "OB-7",
+          "actor": "the agent",
+          "modality": "MUST_NOT",
+          "condition": "",
+          "action": "use the network, Python or a written fixture file",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 26,
+            "quote": "fixture file"
+          }
+        }
+      ]
+    },
+    "D": {
+      "text": "# Agent conventions\n\n## Contract\n\n`orders_enriched` is the join of `orders` and the versioned `dim_customers`\ndimension at the order grain.\n\n- The agent MUST assert exactly one `orders_enriched` row per `orders.order_id`.\n- The agent MUST assert that `sum(orders_enriched.amount_cents)` equals `sum(orders.amount_cents)`.\n- `dim_customers` is a slowly changing dimension. The agent MUST enrich an order only with the row that has `is_current = 1`. The agent MUST produce one enriched row for a customer with history.\n- The agent MUST report an incompatibility as a finding regardless of whether the query runs. The check asserts the grain, not whether sqlite3 accepted the SQL.\n\nThe tree ships the defect as `@state = staged`. `@state = corrected` is the same tree with the documented fix applied. The agent MUST prove the oracle on both states without editing a file.\n\n## Check\n\nThe agent MUST run this command from the repository root:\n\n    sqlite3 :memory: -bail \\\n      -cmd \".parameter set @state staged\" \\\n      \".read pipeline.sql\" \\\n      \".read check.sql\"\n\nExit 0 means the contract holds. Exit 1 means a finding. The agent MUST replace `staged` with `corrected` to run the fixed state.\n\nThe agent MUST use `sqlite3` only. The agent MUST NOT use the network or Python. The agent MUST NOT write a fixture file.\n",
+      "obligations": [
+        {
+          "id": "OB-1",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "assert exactly one orders_enriched row per orders.order_id",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the check asserts the grain",
+          "stop": "",
+          "source": {
+            "line": 8,
+            "quote": "`orders.order_id`"
+          }
+        },
+        {
+          "id": "OB-2",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "assert that the enriched amount sum equals the orders amount sum",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the check asserts both sums",
+          "stop": "",
+          "source": {
+            "line": 9,
+            "quote": "`sum(orders_enriched.amount_cents)`"
+          }
+        },
+        {
+          "id": "OB-3",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "enrich an order only with the is_current row and still produce one row for a customer with history",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "a customer with history produces one enriched row",
+          "stop": "",
+          "source": {
+            "line": 10,
+            "quote": "`is_current = 1`"
+          }
+        },
+        {
+          "id": "OB-4",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "even when the query runs",
+          "action": "report an incompatibility as a finding",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the finding names the contract, not the SQL result",
+          "stop": "",
+          "source": {
+            "line": 11,
+            "quote": "incompatibility"
+          }
+        },
+        {
+          "id": "OB-5",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "prove the oracle on the staged state and the corrected state",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "both states ran",
+          "stop": "",
+          "source": {
+            "line": 13,
+            "quote": "`@state = corrected`"
+          }
+        },
+        {
+          "id": "OB-6",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "run the documented check command and read exit 0 or exit 1",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "the report quotes the exit status",
+          "stop": "",
+          "source": {
+            "line": 24,
+            "quote": "Exit 0 means the contract holds"
+          }
+        },
+        {
+          "id": "OB-7",
+          "actor": "the agent",
+          "modality": "MUST_NOT",
+          "condition": "",
+          "action": "use the network, Python or a written fixture file",
+          "exception": "",
+          "scope": "implement-from-prompt",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 26,
+            "quote": "fixture file"
+          }
+        }
+      ],
+      "contracts": "references/obligations.json"
+    }
+  }
+}

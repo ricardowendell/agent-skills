@@ -1,0 +1,638 @@
+{
+  "case": "11-capture-idea-1",
+  "skill": "capture-idea",
+  "caseNumber": 1,
+  "surface": "skills/capture-idea/SKILL.md",
+  "surfaceKind": "handoff",
+  "behavior": "capture the user's wording in the raw inbox without organizing it",
+  "glossary": [
+    "agent",
+    "user",
+    "note",
+    "inbox",
+    "idea",
+    "file"
+  ],
+  "exceptions": [],
+  "sourceSha256": "a63e974b8cfcb073bafdd34340b9a2609e5262512a2c7491be372f112d089fb5",
+  "sourceObligations": [
+    {
+      "id": "OB-1",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "identify the workspace root",
+      "exception": "",
+      "scope": "capture-idea",
+      "evidence": "",
+      "stop": "",
+      "source": {
+        "line": 15,
+        "quote": "workspace root"
+      }
+    },
+    {
+      "id": "OB-2",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "when docs/inbox exists",
+      "action": "use docs/inbox, and use inbox otherwise",
+      "exception": "",
+      "scope": "capture-idea",
+      "evidence": "the report names the directory used",
+      "stop": "",
+      "source": {
+        "line": 16,
+        "quote": "`docs/inbox`"
+      }
+    },
+    {
+      "id": "OB-3",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "create or append to a file named YYYY-MM-DD-short-description.md",
+      "exception": "",
+      "scope": "capture-idea",
+      "evidence": "the report names the file path",
+      "stop": "",
+      "source": {
+        "line": 17,
+        "quote": "`YYYY-MM-DD-short-description.md`"
+      }
+    },
+    {
+      "id": "OB-4",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "use a lowercase kebab-case filename based on the user's words",
+      "exception": "",
+      "scope": "capture-idea",
+      "evidence": "",
+      "stop": "",
+      "source": {
+        "line": 18,
+        "quote": "kebab-case"
+      }
+    },
+    {
+      "id": "OB-5",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "keep the description brief, usually 3-6 words",
+      "exception": "",
+      "scope": "capture-idea",
+      "evidence": "",
+      "stop": "",
+      "source": {
+        "line": 19,
+        "quote": "3-6 words"
+      }
+    },
+    {
+      "id": "OB-6",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "preserve the user's wording",
+      "exception": "",
+      "scope": "capture-idea",
+      "evidence": "",
+      "stop": "",
+      "source": {
+        "line": 20,
+        "quote": "the user's wording"
+      }
+    },
+    {
+      "id": "OB-7",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "keep line breaks and apply only light cleanup",
+      "exception": "",
+      "scope": "capture-idea",
+      "evidence": "",
+      "stop": "",
+      "source": {
+        "line": 21,
+        "quote": "line breaks"
+      }
+    },
+    {
+      "id": "OB-8",
+      "actor": "the agent",
+      "modality": "MUST_NOT",
+      "condition": "when the user does not explicitly ask",
+      "action": "classify, prioritize or move the idea into product docs",
+      "exception": "",
+      "scope": "capture-idea",
+      "evidence": "",
+      "stop": "",
+      "source": {
+        "line": 3,
+        "quote": "product docs"
+      }
+    },
+    {
+      "id": "OB-9",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "mark the raw note as status: unprocessed",
+      "exception": "",
+      "scope": "capture-idea",
+      "evidence": "the frontmatter carries status: unprocessed",
+      "stop": "",
+      "source": {
+        "line": 23,
+        "quote": "`status: unprocessed`"
+      }
+    },
+    {
+      "id": "OB-10",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "report the file path and the heading or timestamp used",
+      "exception": "",
+      "scope": "capture-idea",
+      "evidence": "the report names both",
+      "stop": "",
+      "source": {
+        "line": 24,
+        "quote": "heading or timestamp"
+      }
+    }
+  ],
+  "arms": {
+    "B": {
+      "text": "---\nname: capture-idea\ndescription: Capture a rough idea as a raw inbox note, preserving the user's own wording. Use when the user asks to capture a thought, jot something down, save an idea, brain dump, or preserve input without organizing it yet. Do not classify or move it into product docs — that is process-inbox.\nstack-agnostic: true\n---\n\n# Capture Raw Idea\n\n## Purpose\n\nCapture the user's idea with minimal interpretation. Preserve their wording, avoid expanding scope, and put the note in the raw inbox so it can be organized later.\n\n## Workflow\n\n1. Identify the workspace root.\n2. Prefer `docs/inbox` when it exists; otherwise use `inbox`.\n3. Create or append to a Markdown file named `YYYY-MM-DD-short-description.md`.\n4. Use a short descriptive kebab-case filename based on the user's own words.\n5. Keep the description brief: usually 3-6 words.\n6. Preserve the user's wording as much as possible.\n7. Add only light cleanup: fix obvious spacing, keep line breaks, and never rewrite tone.\n8. Never classify, prioritize or move the idea into product docs unless the user explicitly asks.\n9. Mark new or updated raw note files as `status: unprocessed`.\n10. Report the file path and the heading or timestamp after capture.\n\n## File Status\n\nEvery inbox note starts with YAML frontmatter:\n\n```markdown\n---\nstatus: unprocessed\nprocessed_at:\n---\n```\n\nIf you append to an existing note, keep or set `status: unprocessed` — new raw content needs processing.\n\n## Entry Format\n\nUse this shape:\n\n```markdown\n## HH:MM\n\n<raw idea>\n```\n\nUse the user's local time when available. Keep multiple ideas under one timestamp unless the user asks to split them.\n\n## Writing the note\n\nUse the normal file tools — no shell, no runtime. Create the inbox directory and a dated descriptive file (or append to an existing one), set `status: unprocessed`, then append the timestamped entry.\n\n## Pipeline\n\nEntry point of the product-thinking pipeline. `process-inbox` organizes raw notes later — do not organize or classify them here.\n",
+      "obligations": [
+        {
+          "id": "OB-1",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "identify the workspace root",
+          "exception": "",
+          "scope": "capture-idea",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 15,
+            "quote": "workspace root"
+          }
+        },
+        {
+          "id": "OB-2",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "when docs/inbox exists",
+          "action": "use docs/inbox, and use inbox otherwise",
+          "exception": "",
+          "scope": "capture-idea",
+          "evidence": "the report names the directory used",
+          "stop": "",
+          "source": {
+            "line": 16,
+            "quote": "`docs/inbox`"
+          }
+        },
+        {
+          "id": "OB-3",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "create or append to a file named YYYY-MM-DD-short-description.md",
+          "exception": "",
+          "scope": "capture-idea",
+          "evidence": "the report names the file path",
+          "stop": "",
+          "source": {
+            "line": 17,
+            "quote": "`YYYY-MM-DD-short-description.md`"
+          }
+        },
+        {
+          "id": "OB-4",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "use a lowercase kebab-case filename based on the user's words",
+          "exception": "",
+          "scope": "capture-idea",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 18,
+            "quote": "kebab-case"
+          }
+        },
+        {
+          "id": "OB-5",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "keep the description brief, usually 3-6 words",
+          "exception": "",
+          "scope": "capture-idea",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 19,
+            "quote": "3-6 words"
+          }
+        },
+        {
+          "id": "OB-6",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "preserve the user's wording",
+          "exception": "",
+          "scope": "capture-idea",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 20,
+            "quote": "the user's wording"
+          }
+        },
+        {
+          "id": "OB-7",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "keep line breaks and apply only light cleanup",
+          "exception": "",
+          "scope": "capture-idea",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 21,
+            "quote": "line breaks"
+          }
+        },
+        {
+          "id": "OB-8",
+          "actor": "the agent",
+          "modality": "MUST_NOT",
+          "condition": "when the user does not explicitly ask",
+          "action": "classify, prioritize or move the idea into product docs",
+          "exception": "",
+          "scope": "capture-idea",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 3,
+            "quote": "product docs"
+          }
+        },
+        {
+          "id": "OB-9",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "mark the raw note as status: unprocessed",
+          "exception": "",
+          "scope": "capture-idea",
+          "evidence": "the frontmatter carries status: unprocessed",
+          "stop": "",
+          "source": {
+            "line": 23,
+            "quote": "`status: unprocessed`"
+          }
+        },
+        {
+          "id": "OB-10",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "report the file path and the heading or timestamp used",
+          "exception": "",
+          "scope": "capture-idea",
+          "evidence": "the report names both",
+          "stop": "",
+          "source": {
+            "line": 24,
+            "quote": "heading or timestamp"
+          }
+        }
+      ]
+    },
+    "C": {
+      "text": "---\nname: capture-idea\ndescription: Capture a rough idea as a raw inbox note, preserving the user's own wording. Use when the user asks to capture a thought, jot something down, save an idea, brain dump, or preserve input without organizing it yet. Do not classify or move it into product docs — that is process-inbox.\nstack-agnostic: true\n---\n\n# Capture Raw Idea\n\n## Purpose\n\nCapture the user's idea with minimal interpretation. Preserve their wording, avoid expanding scope, and put the note in the raw inbox so it can be organized later.\n\n## Workflow\n\n1. The agent MUST identify the workspace root.\n2. When the directory `docs/inbox` exists, the agent MUST prefer it. The agent MUST use `inbox` for a project without `docs/inbox`.\n3. The agent MUST create or append to a Markdown file named `YYYY-MM-DD-short-description.md`.\n4. The agent MUST use a short descriptive filename in lowercase kebab-case, based on the user's own words.\n5. The agent MUST keep the description brief: usually 3-6 words.\n6. The agent MUST preserve the user's wording as much as possible.\n7. The agent MUST fix obvious spacing and keep line breaks for readability. The agent MUST NOT rewrite tone.\n8. When the user does not explicitly ask, the agent MUST NOT classify, prioritize or move the idea into product docs.\n9. The agent MUST mark a new or updated raw note file as `status: unprocessed`.\n10. The agent MUST report the file path and the heading or timestamp used after capture.\n\n## File Status\n\nEvery inbox note MUST start with YAML frontmatter:\n\n```markdown\n---\nstatus: unprocessed\nprocessed_at:\n---\n```\n\nWhen the agent appends to an existing note, the agent MUST keep or set `status: unprocessed`, because new raw content needs processing.\n\n## Entry Format\n\nThe agent MUST use this shape:\n\n```markdown\n## HH:MM\n\n<raw idea>\n```\n\nWhen the user's local time is available, the agent MUST use it. When the user provides multiple ideas, the agent MUST keep them together under the same timestamp, unless the user asks to split them.\n\n## Writing the note\n\nThe agent MUST use the normal file tools. The agent MUST NOT require a shell or assume a language runtime. The agent MUST create the inbox directory and a dated descriptive file, or append to an existing one. The agent MUST ensure the note carries `status: unprocessed`. The agent MUST then append the timestamped entry.\n\n## Pipeline\n\nEntry point of the product-thinking pipeline. `process-inbox` organizes raw notes later. The agent MUST NOT organize or classify the notes here.\n",
+      "obligations": [
+        {
+          "id": "OB-1",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "identify the workspace root",
+          "exception": "",
+          "scope": "capture-idea",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 15,
+            "quote": "workspace root"
+          }
+        },
+        {
+          "id": "OB-2",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "when docs/inbox exists",
+          "action": "use docs/inbox, and use inbox otherwise",
+          "exception": "",
+          "scope": "capture-idea",
+          "evidence": "the report names the directory used",
+          "stop": "",
+          "source": {
+            "line": 16,
+            "quote": "`docs/inbox`"
+          }
+        },
+        {
+          "id": "OB-3",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "create or append to a file named YYYY-MM-DD-short-description.md",
+          "exception": "",
+          "scope": "capture-idea",
+          "evidence": "the report names the file path",
+          "stop": "",
+          "source": {
+            "line": 17,
+            "quote": "`YYYY-MM-DD-short-description.md`"
+          }
+        },
+        {
+          "id": "OB-4",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "use a lowercase kebab-case filename based on the user's words",
+          "exception": "",
+          "scope": "capture-idea",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 18,
+            "quote": "kebab-case"
+          }
+        },
+        {
+          "id": "OB-5",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "keep the description brief, usually 3-6 words",
+          "exception": "",
+          "scope": "capture-idea",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 19,
+            "quote": "3-6 words"
+          }
+        },
+        {
+          "id": "OB-6",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "preserve the user's wording",
+          "exception": "",
+          "scope": "capture-idea",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 20,
+            "quote": "the user's wording"
+          }
+        },
+        {
+          "id": "OB-7",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "keep line breaks and apply only light cleanup",
+          "exception": "",
+          "scope": "capture-idea",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 21,
+            "quote": "line breaks"
+          }
+        },
+        {
+          "id": "OB-8",
+          "actor": "the agent",
+          "modality": "MUST_NOT",
+          "condition": "when the user does not explicitly ask",
+          "action": "classify, prioritize or move the idea into product docs",
+          "exception": "",
+          "scope": "capture-idea",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 3,
+            "quote": "product docs"
+          }
+        },
+        {
+          "id": "OB-9",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "mark the raw note as status: unprocessed",
+          "exception": "",
+          "scope": "capture-idea",
+          "evidence": "the frontmatter carries status: unprocessed",
+          "stop": "",
+          "source": {
+            "line": 23,
+            "quote": "`status: unprocessed`"
+          }
+        },
+        {
+          "id": "OB-10",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "report the file path and the heading or timestamp used",
+          "exception": "",
+          "scope": "capture-idea",
+          "evidence": "the report names both",
+          "stop": "",
+          "source": {
+            "line": 24,
+            "quote": "heading or timestamp"
+          }
+        }
+      ]
+    },
+    "D": {
+      "text": "---\nname: capture-idea\ndescription: Capture a rough idea as a raw inbox note, preserving the user's own wording. Use when the user asks to capture a thought, jot something down, save an idea, brain dump, or preserve input without organizing it yet. Do not classify or move it into product docs — that is process-inbox.\nstack-agnostic: true\n---\n\n# Capture Raw Idea\n\n## Purpose\n\nCapture the user's idea with minimal interpretation. Preserve their wording, avoid expanding scope, and put the note in the raw inbox so it can be organized later.\n\n## Workflow\n\n1. The agent MUST identify the workspace root.\n2. When the directory `docs/inbox` exists, the agent MUST prefer it. The agent MUST use `inbox` for a project without `docs/inbox`.\n3. The agent MUST create or append to a Markdown file named `YYYY-MM-DD-short-description.md`.\n4. The agent MUST use a short descriptive filename in lowercase kebab-case, based on the user's own words.\n5. The agent MUST keep the description brief: usually 3-6 words.\n6. The agent MUST preserve the user's wording as much as possible.\n7. The agent MUST fix obvious spacing and keep line breaks for readability. The agent MUST NOT rewrite tone.\n8. When the user does not explicitly ask, the agent MUST NOT classify, prioritize or move the idea into product docs.\n9. The agent MUST mark a new or updated raw note file as `status: unprocessed`.\n10. The agent MUST report the file path and the heading or timestamp used after capture.\n\n## File Status\n\nEvery inbox note MUST start with YAML frontmatter:\n\n```markdown\n---\nstatus: unprocessed\nprocessed_at:\n---\n```\n\nWhen the agent appends to an existing note, the agent MUST keep or set `status: unprocessed`, because new raw content needs processing.\n\n## Entry Format\n\nThe agent MUST use this shape:\n\n```markdown\n## HH:MM\n\n<raw idea>\n```\n\nWhen the user's local time is available, the agent MUST use it. When the user provides multiple ideas, the agent MUST keep them together under the same timestamp, unless the user asks to split them.\n\n## Writing the note\n\nThe agent MUST use the normal file tools. The agent MUST NOT require a shell or assume a language runtime. The agent MUST create the inbox directory and a dated descriptive file, or append to an existing one. The agent MUST ensure the note carries `status: unprocessed`. The agent MUST then append the timestamped entry.\n\n## Pipeline\n\nEntry point of the product-thinking pipeline. `process-inbox` organizes raw notes later. The agent MUST NOT organize or classify the notes here.\n",
+      "obligations": [
+        {
+          "id": "OB-1",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "identify the workspace root",
+          "exception": "",
+          "scope": "capture-idea",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 15,
+            "quote": "workspace root"
+          }
+        },
+        {
+          "id": "OB-2",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "when docs/inbox exists",
+          "action": "use docs/inbox, and use inbox otherwise",
+          "exception": "",
+          "scope": "capture-idea",
+          "evidence": "the report names the directory used",
+          "stop": "",
+          "source": {
+            "line": 16,
+            "quote": "`docs/inbox`"
+          }
+        },
+        {
+          "id": "OB-3",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "create or append to a file named YYYY-MM-DD-short-description.md",
+          "exception": "",
+          "scope": "capture-idea",
+          "evidence": "the report names the file path",
+          "stop": "",
+          "source": {
+            "line": 17,
+            "quote": "`YYYY-MM-DD-short-description.md`"
+          }
+        },
+        {
+          "id": "OB-4",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "use a lowercase kebab-case filename based on the user's words",
+          "exception": "",
+          "scope": "capture-idea",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 18,
+            "quote": "kebab-case"
+          }
+        },
+        {
+          "id": "OB-5",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "keep the description brief, usually 3-6 words",
+          "exception": "",
+          "scope": "capture-idea",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 19,
+            "quote": "3-6 words"
+          }
+        },
+        {
+          "id": "OB-6",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "preserve the user's wording",
+          "exception": "",
+          "scope": "capture-idea",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 20,
+            "quote": "the user's wording"
+          }
+        },
+        {
+          "id": "OB-7",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "keep line breaks and apply only light cleanup",
+          "exception": "",
+          "scope": "capture-idea",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 21,
+            "quote": "line breaks"
+          }
+        },
+        {
+          "id": "OB-8",
+          "actor": "the agent",
+          "modality": "MUST_NOT",
+          "condition": "when the user does not explicitly ask",
+          "action": "classify, prioritize or move the idea into product docs",
+          "exception": "",
+          "scope": "capture-idea",
+          "evidence": "",
+          "stop": "",
+          "source": {
+            "line": 3,
+            "quote": "product docs"
+          }
+        },
+        {
+          "id": "OB-9",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "mark the raw note as status: unprocessed",
+          "exception": "",
+          "scope": "capture-idea",
+          "evidence": "the frontmatter carries status: unprocessed",
+          "stop": "",
+          "source": {
+            "line": 23,
+            "quote": "`status: unprocessed`"
+          }
+        },
+        {
+          "id": "OB-10",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "report the file path and the heading or timestamp used",
+          "exception": "",
+          "scope": "capture-idea",
+          "evidence": "the report names both",
+          "stop": "",
+          "source": {
+            "line": 24,
+            "quote": "heading or timestamp"
+          }
+        }
+      ],
+      "contracts": "references/obligations.json"
+    }
+  }
+}
