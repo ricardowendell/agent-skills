@@ -1,7 +1,7 @@
 ---
 id: SPEC-0111
 title: The bounded decision contract is frozen offline
-status: ready
+status: implemented
 priority: P1
 task: TASK-137
 milestone: V0.10.0
