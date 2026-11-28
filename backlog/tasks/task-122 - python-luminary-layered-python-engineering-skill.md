@@ -10,7 +10,7 @@ labels:
   - python
 dependencies: []
 documentation:
-  - docs/specs/active/SPEC-0098-python-luminary.md
+  - docs/specs/SPEC-0098-python-luminary.md
 priority: medium
 type: task
 ordinal: 122000

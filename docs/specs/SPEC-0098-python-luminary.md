@@ -1,7 +1,7 @@
 ---
 id: SPEC-0098
 title: Draft a layered Python Luminary engineering skill
-status: draft
+status: implemented
 priority: P1
 task: TASK-122
 created_at: 2026-11-16

@@ -7,7 +7,7 @@
 //   1  usage, unreadable corpus, or stale under --strict
 //   2  the embedding endpoint or the index is unusable
 //
-// See docs/specs/active/SPEC-0104-related-work-index.md.
+// See docs/specs/SPEC-0104-related-work-index.md.
 
 import { existsSync, mkdirSync, rmSync } from "node:fs"
 import { join, resolve } from "node:path"
