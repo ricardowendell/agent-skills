@@ -334,6 +334,19 @@ part of both records, so an arm that changes the question cannot be compared.
 5. **The record is published.** The evidence page, the coverage row and the
    `[Unreleased]` entry agree with the corpus hash and the baseline numbers.
 
+## Results
+
+Implemented in `95a2699` and merged as `1bba766`. The corpus freezes **80 cases**
+(five families, 8/4/4 per family → 40 development / 20 calibration / 20 held-out)
+in **161 files**, tree hash
+`1aa45718e9e72863f8e922cc3ebe1357d053547ed7fc9498c810b198d1d143e5`. Every case
+carries two annotation sets; five disagreements were adjudicated. The contract
+validator names nine rejection classes, and an abstention carrying free text is
+rejected rather than silently dropped. The rules-only baseline on the held-out
+split accepts **16/20** and abstains 4 — coverage 0.8, accuracy 0.9 — with the two
+accepted misses (`diag-14`, `rele-15`) published. No model call, no socket, no
+dependency. Evidence: `docs/evals/semantic-decisions.md`.
+
 ## Open Questions
 
 - **The family set.** PDLC #68's diagnostic taxonomy is the proposed first

@@ -1,9 +1,10 @@
 ---
 id: TASK-137
 title: 'evals: freeze the bounded decision contract and its offline corpus'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-28T13:14:00Z'
+updated_date: '2026-11-28T14:35:00Z'
 labels:
   - evals
   - semantic
