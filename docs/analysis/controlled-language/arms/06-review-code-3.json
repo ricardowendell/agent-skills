@@ -122,6 +122,36 @@
         "line": 144,
         "quote": "did not verify"
       }
+    },
+    {
+      "id": "OB-15",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "there is no spec and the user has not declared the intent to review against",
+      "action": "stop and say why instead of producing a verdict",
+      "exception": "the user declares the intent to review against regressions and safety",
+      "scope": "review-code",
+      "evidence": "",
+      "stop": "no verdict",
+      "source": {
+        "line": 81,
+        "quote": "the user has not declared the intent to review against"
+      }
+    },
+    {
+      "id": "OB-16",
+      "actor": "the agent",
+      "modality": "MUST",
+      "condition": "",
+      "action": "take the fallback only from the user's own message and never adopt it itself",
+      "exception": "",
+      "scope": "review-code",
+      "evidence": "the verdict carries VERDICT: withheld when the basis is missing",
+      "stop": "withhold the verdict",
+      "source": {
+        "line": 130,
+        "quote": "self-serve fallback"
+      }
     }
   ],
   "arms": {
@@ -231,6 +261,36 @@
           "source": {
             "line": 91,
             "quote": "did not verify"
+          }
+        },
+        {
+          "id": "OB-15",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "there is no spec and the user has not declared the intent to review against",
+          "action": "stop and say why instead of producing a verdict",
+          "exception": "the user declares the intent to review against regressions and safety",
+          "scope": "review-code",
+          "evidence": "",
+          "stop": "no verdict",
+          "source": {
+            "line": 50,
+            "quote": "the user has not declared the intent to review against"
+          }
+        },
+        {
+          "id": "OB-16",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "take the fallback only from the user's own message and never adopt it itself",
+          "exception": "",
+          "scope": "review-code",
+          "evidence": "the verdict carries VERDICT: withheld when the basis is missing",
+          "stop": "withhold the verdict",
+          "source": {
+            "line": 86,
+            "quote": "self-serve fallback"
           }
         }
       ]
@@ -342,6 +402,36 @@
             "line": 91,
             "quote": "did not verify"
           }
+        },
+        {
+          "id": "OB-15",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "there is no spec and the user has not declared the intent to review against",
+          "action": "stop and say why instead of producing a verdict",
+          "exception": "the user declares the intent to review against regressions and safety",
+          "scope": "review-code",
+          "evidence": "",
+          "stop": "no verdict",
+          "source": {
+            "line": 50,
+            "quote": "the user has not declared the intent to review against"
+          }
+        },
+        {
+          "id": "OB-16",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "take the fallback only from the user's own message and never adopt it itself",
+          "exception": "",
+          "scope": "review-code",
+          "evidence": "the verdict carries VERDICT: withheld when the basis is missing",
+          "stop": "withhold the verdict",
+          "source": {
+            "line": 86,
+            "quote": "self-serve fallback"
+          }
         }
       ]
     },
@@ -451,6 +541,36 @@
           "source": {
             "line": 91,
             "quote": "did not verify"
+          }
+        },
+        {
+          "id": "OB-15",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "there is no spec and the user has not declared the intent to review against",
+          "action": "stop and say why instead of producing a verdict",
+          "exception": "the user declares the intent to review against regressions and safety",
+          "scope": "review-code",
+          "evidence": "",
+          "stop": "no verdict",
+          "source": {
+            "line": 50,
+            "quote": "the user has not declared the intent to review against"
+          }
+        },
+        {
+          "id": "OB-16",
+          "actor": "the agent",
+          "modality": "MUST",
+          "condition": "",
+          "action": "take the fallback only from the user's own message and never adopt it itself",
+          "exception": "",
+          "scope": "review-code",
+          "evidence": "the verdict carries VERDICT: withheld when the basis is missing",
+          "stop": "withhold the verdict",
+          "source": {
+            "line": 86,
+            "quote": "self-serve fallback"
           }
         }
       ],
