@@ -184,8 +184,13 @@ function stageCell({ repo, tmp, head, record, arm }) {
       .filter((line) => line.trim())
       .map((line) => line.slice(3).trim().replace(/\/$/, ""))
     const allowed = allowedChanges(record, arm)
-    const unexpected = changed.filter((path) => !allowed.some((want) => path === want))
-    if (unexpected.length || changed.length !== allowed.length) {
+    // A new directory shows up as `references/` in porcelain, an existing one as
+    // its file (`references/obligations.json`); a declared directory covers its
+    // subtree either way.
+    const covers = (want) => (path) => path === want || path.startsWith(`${want}/`)
+    const unexpected = changed.filter((path) => !allowed.some((want) => covers(want)(path)))
+    const untouched = allowed.filter((want) => !changed.some(covers(want)))
+    if (unexpected.length || untouched.length) {
       throw new Error(
         `${record.case}/${arm}: staged worktree changed ${JSON.stringify(changed)}, expected ${JSON.stringify(allowed)}`,
       )
