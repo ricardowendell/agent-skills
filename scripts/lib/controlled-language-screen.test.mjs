@@ -19,6 +19,7 @@ import {
   SCREEN_CAP,
   SCREEN_REPEAT,
   WAVE_THRESHOLD,
+  adoptOpenDraws,
   aggregate,
   cellFromRun,
   contractsPathFor,
@@ -28,6 +29,7 @@ import {
   parseBudgetApproval,
   planScreen,
   stageFor,
+  stateDocument,
   summarizeArm,
   withDirective,
 } from "./controlled-language-screen.mjs"
@@ -332,6 +334,61 @@ test("the aggregate carries the 48 cells, the four arms and the decision", () =>
   assert.ok(result.decision.verdict === "keep", "equal arms are not a wave")
   assert.match(result.limits.join("\n"), /not a rate/)
   assert.match(result.limits.join("\n"), /USD is unknown/)
+})
+
+test("the state document keeps the draws that have no cell yet", () => {
+  const state = {
+    corpusHash: "c".repeat(64),
+    head: "abc1234",
+    draws: 5,
+    infraRetries: [{ cell: "a/B", reason: "infrastructure: stalled" }],
+    abortedDraws: [{ case: "a", arm: "B", runDir: "r1", reason: "killed" }],
+    supersededDraws: [{ case: "a", arm: "C", runDir: "r2", reason: "retried" }],
+    openDraw: { "a/D": { case: "a", arm: "D", at: "2026-11-28T00:00:00.000Z" } },
+    cells: [],
+  }
+  const document = stateDocument(state)
+  assert.equal(document.draws, 5)
+  assert.deepEqual(document.abortedDraws, state.abortedDraws)
+  assert.deepEqual(document.supersededDraws, state.supersededDraws)
+  assert.deepEqual(document.openDraw, state.openDraw, "the in-flight draw survives the write")
+})
+
+test("an in-flight draw becomes a named abort on the next load", () => {
+  const state = {
+    abortedDraws: [],
+    openDraw: {
+      "x/B": { case: "x", arm: "B", at: "2026-11-28T00:00:00.000Z" },
+      "y/C": { case: "y", arm: "C", at: "2026-11-28T00:00:00.000Z" },
+    },
+  }
+  assert.equal(adoptOpenDraws(state), 2, "every lane in flight is named, not just the last")
+  assert.equal(state.abortedDraws.length, 2)
+  assert.deepEqual(state.openDraw, {})
+  assert.match(state.abortedDraws[0].reason, /stopped before the draw returned/)
+  assert.equal(adoptOpenDraws(state), 0, "adopting twice is a no-op")
+  assert.equal(state.abortedDraws.length, 2)
+})
+
+test("the aggregate counts every started draw, not only the ones with a result", () => {
+  const result = aggregate({
+    cells: [draw({ case: records[0].case, arm: "A" })],
+    draws: 3,
+    abortedDraws: [{ case: records[0].case, arm: "B", runDir: "aborted-dir" }],
+    supersededDraws: [{ case: records[0].case, arm: "C", runDir: "superseded-dir" }],
+  })
+  assert.equal(result.draws, 3)
+  assert.equal(result.drawsWithResult, 2)
+  assert.equal(result.abortedDraws.length, 1)
+  assert.equal(result.supersededDraws.length, 1)
+})
+
+test("a keep sentence names a loss as a loss, not as a cut", () => {
+  const arm = (tokensPerAccepted) => ({ tokensPerAccepted, accepted: 1, criticalViolations: [] })
+  const decision = decide({ A: arm(100), B: arm(300), C: arm(110), D: arm(120) })
+  assert.equal(decision.verdict, "keep")
+  assert.match(decision.reason, /above A/)
+  assert.doesNotMatch(decision.reason, /cut is/)
 })
 
 test("a cell object carries the run dir, the surface hash and the model", () => {

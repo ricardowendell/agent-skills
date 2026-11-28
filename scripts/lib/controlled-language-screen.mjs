@@ -430,6 +430,49 @@ export function decide(arms) {
   }
 }
 
+/**
+ * What the run persists between attempts. A draw counts when it starts, so the
+ * open draws and the aborted/superseded ones travel with the cells; without
+ * them a resume cannot name what the previous process started.
+ */
+export function stateDocument(state) {
+  return {
+    screen: "controlled-language",
+    spec: "SPEC-0110",
+    model: PRIMARY_MODEL,
+    repeat: SCREEN_REPEAT,
+    cap: SCREEN_CAP,
+    corpusHash: state.corpusHash ?? null,
+    head: state.head ?? null,
+    measuredAt: state.measuredAt ?? null,
+    updatedAt: new Date().toISOString(),
+    draws: state.draws ?? 0,
+    infraRetries: state.infraRetries ?? [],
+    abortedDraws: state.abortedDraws ?? [],
+    supersededDraws: state.supersededDraws ?? [],
+    // Keyed by `case/arm`: up to `--concurrency` draws are in flight at once,
+    // so one slot would lose all but the last one.
+    openDraw: state.openDraw ?? {},
+    cells: [...(state.cells ?? [])].sort(
+      (a, b) => String(a.case).localeCompare(String(b.case)) || ARMS.indexOf(a.arm) - ARMS.indexOf(b.arm),
+    ),
+  }
+}
+
+/**
+ * A draw that was in flight when the process died never returned: move it from
+ * `openDraw` to `abortedDraws` so the next attempt names it. Returns how many
+ * it converted (0 means the state is unchanged).
+ */
+export function adoptOpenDraws(state, reason = "the run stopped before the draw returned") {
+  const open = state.openDraw ?? {}
+  const entries = Array.isArray(open) ? open : Object.values(open)
+  state.abortedDraws ??= []
+  for (const entry of entries) state.abortedDraws.push({ ...entry, reason })
+  state.openDraw = {}
+  return entries.length
+}
+
 /** The whole result document: the 48 cells, the four arms and the decision. */
 export function aggregate({
   cells,
@@ -468,6 +511,7 @@ export function aggregate({
       "cost is measured in tokens; the provider records cost: 0, so USD is unknown, never zero",
       "an infrastructure draw (stall, timeout, provider abort) is excluded from the denominator and named",
       "no behavioural retry; the harness infrastructure retry is recorded and named",
+      "a case whose surface is an eval fixture changes the fixture, not the skill: its arms differ by surfaceHash while skillHash is identical by design",
     ],
   }
 }

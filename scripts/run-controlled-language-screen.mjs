@@ -40,6 +40,7 @@ import {
   SCREEN_CAP,
   SCREEN_REPEAT,
   WAVE_THRESHOLD,
+  adoptOpenDraws,
   aggregate,
   cellFromRun,
   contractsPathFor,
@@ -48,6 +49,7 @@ import {
   parseBudgetApproval,
   planScreen,
   stageFor,
+  stateDocument,
   surfaceDir,
 } from "./lib/controlled-language-screen.mjs"
 import { slug } from "./lib/evals/runs.mjs"
@@ -289,20 +291,7 @@ function writeAtomic(file, text) {
 }
 
 function saveState(state) {
-  const document = {
-    screen: "controlled-language",
-    spec: "SPEC-0110",
-    model: PRIMARY_MODEL,
-    repeat: SCREEN_REPEAT,
-    cap: SCREEN_CAP,
-    corpusHash: state.corpusHash,
-    head: state.head,
-    updatedAt: new Date().toISOString(),
-    draws: state.draws,
-    infraRetries: state.infraRetries,
-    cells: state.cells.sort((a, b) => String(a.case).localeCompare(String(b.case)) || ARMS.indexOf(a.arm) - ARMS.indexOf(b.arm)),
-  }
-  writeAtomic(STATE_PATH, `${JSON.stringify(document, null, 2)}\n`)
+  writeAtomic(STATE_PATH, `${JSON.stringify(stateDocument(state), null, 2)}\n`)
 }
 
 function key(cell) {
@@ -445,15 +434,12 @@ async function main() {
     infraRetries: stored?.infraRetries ?? [],
     abortedDraws: stored?.abortedDraws ?? [],
     supersededDraws: stored?.supersededDraws ?? [],
-    openDraw: stored?.openDraw ?? null,
+    openDraw: stored?.openDraw ?? {},
+    measuredAt: stored?.measuredAt ?? null,
   }
-  // A draw that was in flight when the process died never returned: keep it in
-  // the record as an abort instead of letting it vanish on resume.
-  if (state.openDraw) {
-    state.abortedDraws.push({ ...state.openDraw, reason: "the run stopped before the draw returned" })
-    state.openDraw = null
-    saveState(state)
-  }
+  // A draw that was in flight when the process died never returned: name it as
+  // an abort before planning, or it would vanish on resume.
+  if (adoptOpenDraws(state) > 0) saveState(state)
 
   const recorded = new Map(state.cells.map((cell) => [key(cell), cell]))
   const retriesFor = (cell) => state.infraRetries.filter((entry) => entry.cell === key(cell)).length
@@ -476,7 +462,7 @@ async function main() {
     pending.push(planned)
   }
   const plannedRetries = pending.filter((cell) => recorded.get(key(cell))?.infrastructure).length
-  if (state.draws + pending.length > SCREEN_CAP + state.infraRetries.length + plannedRetries) {
+  if (state.draws + pending.length > SCREEN_CAP + state.infraRetries.length + plannedRetries + state.abortedDraws.length) {
     fail(`the plan would draw ${state.draws + pending.length} times, over the cap of ${SCREEN_CAP}`)
   }
   console.log(
@@ -493,12 +479,12 @@ async function main() {
       // The draw counts when it starts: a killed or aborted attempt is still a
       // draw, and the open record lets the next resume name it.
       state.draws++
-      state.openDraw = { case: cell.case, arm: cell.arm, at: new Date().toISOString() }
+      state.openDraw[key(cell)] = { case: cell.case, arm: cell.arm, at: new Date().toISOString() }
       saveState(state)
       try {
         const priorInfra = recorded.get(key(cell))?.infrastructure ? recorded.get(key(cell)) : null
         const drawn = await runCell(state, cell)
-        state.openDraw = null
+        delete state.openDraw[key(cell)]
         if (priorInfra && retriesFor(cell) === 0) {
           state.infraRetries.push({
             cell: key(cell),
@@ -536,7 +522,10 @@ async function main() {
     return 1
   }
 
-  const measuredAt = new Date().toISOString()
+  // The measured time belongs to the screen, not to the reprint: a resume that
+  // changes nothing must not rewrite it.
+  state.measuredAt ??= new Date().toISOString()
+  saveState(state)
   const result = aggregate({
     cells: state.cells,
     budget: budget && {
@@ -548,7 +537,7 @@ async function main() {
       repeat: budget.repeat,
     },
     corpusHash: hash,
-    measuredAt,
+    measuredAt: state.measuredAt,
     draws: state.draws,
     abortedDraws: state.abortedDraws,
     supersededDraws: state.supersededDraws,
