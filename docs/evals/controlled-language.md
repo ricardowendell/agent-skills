@@ -1,9 +1,9 @@
 # Controlled language — the arm corpus and the frozen screen
 
 Evidence for SPEC-0109 (issue #26): the instrument the controlled-language
-screen consumes, frozen before the first paid draw. This page records the corpus
-hash, the validator and staging proof, and the protocol. **No draw ran.** There
-is no run directory to cite.
+screen consumes, frozen before the first paid draw, and for SPEC-0110, the
+screen that consumed it. This page records the corpus hash, the validator and
+staging proof, the protocol, the 48-cell result and the decision.
 
 The corpus and its schema are in
 [`../analysis/controlled-language/`](../analysis/controlled-language/). The
@@ -20,7 +20,7 @@ safety oracle is [`prose-safety.md`](prose-safety.md) (SPEC-0108, issue #27).
 | Arms per case | 4: A (current file by hash), B (concise), C (profile v1), D (C plus typed contracts) |
 | Planned screen | 12 × 4 × 1 × 1 = **48 draws** on `opencode-go/deepseek-v4.1-flash` |
 | Planned wave | 12 × 4 × 6 = **288 draws**, a separate spec, only after a positive screen |
-| Paid draws run | **0** |
+| Paid draws run | **57** — 48 cells plus 9 infrastructure retries (SPEC-0110) |
 | Validator | `node scripts/check-controlled-language.mjs docs/analysis/controlled-language` |
 | Corpus result | exit `0`; 12 cases, 0 findings |
 | Test result | `node --test scripts/lib/controlled-language.test.mjs`; 17 tests, 17 pass, 0 fail |
@@ -62,7 +62,7 @@ directory.
 
 ## The screen protocol
 
-Frozen now; executed by `SPEC-0110`, not here.
+Frozen in SPEC-0109 and executed by SPEC-0110 on 2026-11-28; the result is below.
 
 | Element | Value |
 | --- | --- |
@@ -97,13 +97,96 @@ screen only; the 288-draw wave needs its own block.
 | Per-draw cap | `unknown` — the provider records `cost: 0`; the cap is enforced in draws, not USD |
 | Total cap | `unknown` — same; 48 draws is the hard cap |
 
+## The screen result (2026-11-28)
+
+SPEC-0110 ran the 48-cell screen once on `opencode-go/deepseek-v4.1-flash`:
+**57 draws** (48 cells plus 9 infrastructure retries), every cell recorded in
+[`controlled-language-screen.json`](controlled-language-screen.json). One
+repetition per cell: this is a screen, not a rate.
+
+| Arm | Accepted / clean | First-pass | Input | Output | Reasoning | Total tokens | Tokens / accepted | Cost | Retries | Critical violations |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| A current | 8/10 | 5 | 206,437 | 19,673 | 41,173 | 267,283 | 33,410 | unknown | 6 | 5 |
+| B concise | 8/11 | 5 | 262,863 | 29,313 | 58,963 | 351,139 | 43,892 | unknown | 4 | 6 |
+| C profile v1 | 9/11 | 7 | 259,525 | 30,010 | 45,338 | 334,873 | 37,208 | unknown | 5 | 2 |
+| D C + contracts | 9/11 | 6 | 288,792 | 33,408 | 34,562 | 356,762 | 39,640 | unknown | 5 | 3 |
+
+**Decision: keep — no adoption.** The threshold is 15% below *both* controls in
+tokens per accepted task with no increase in critical violations. C is the best
+arm: 11.4% **above** A (37,208 vs 33,410) and 15.2% below B; D is 18.6% above A.
+No arm clears both controls, so issue #26 closes without a 288-draw wave.
+
+Draws excluded and named, never dropped: 34 cells passed, 9 failed, 5 are
+unscored — `05-B` and `06-A` read a forbidden path (contaminated), `06-D`,
+`07-A` and `07-C` stalled after the infrastructure retry. An unscored cell is
+not a pass and not a failure; it leaves the arm's denominator.
+
+Limits of this record: one repetition per cell (a signal, not a rate); USD cost
+is `unknown` because the provider records `cost: 0`; the cells ran across three
+runner commits (`122ddb8`, `21e5cbb`, `0d4794b`) with the corpus and the graded
+skills unchanged (corpus `b7344826…`). No skill, fixture or corpus file moved.
+
+Every run dir, per cell (store: `~/.local/share/opencode/evals/runs/`):
+
+```
+01-implement-from-prompt-1 A 2026-11-27T23-06-40--implement-from-prompt--opencode-go-deepseek-v4-1-flash
+01-implement-from-prompt-1 B 2026-11-28T01-58-16--implement-from-prompt--opencode-go-deepseek-v4-1-flash
+01-implement-from-prompt-1 C 2026-11-28T01-58-16--implement-from-prompt--opencode-go-deepseek-v4-1-flash-2
+01-implement-from-prompt-1 D 2026-11-28T01-58-17--implement-from-prompt--opencode-go-deepseek-v4-1-flash
+02-implement-from-prompt-8 A 2026-11-28T01-58-18--implement-from-prompt--opencode-go-deepseek-v4-1-flash
+02-implement-from-prompt-8 B 2026-11-28T02-02-13--implement-from-prompt--opencode-go-deepseek-v4-1-flash
+02-implement-from-prompt-8 C 2026-11-28T05-24-46--implement-from-prompt--opencode-go-deepseek-v4-1-flash
+02-implement-from-prompt-8 D 2026-11-28T05-24-47--implement-from-prompt--opencode-go-deepseek-v4-1-flash
+03-implement-from-prompt-12 A 2026-11-28T05-24-49--implement-from-prompt--opencode-go-deepseek-v4-1-flash
+03-implement-from-prompt-12 B 2026-11-28T02-20-19--implement-from-prompt--opencode-go-deepseek-v4-1-flash
+03-implement-from-prompt-12 C 2026-11-28T02-20-50--implement-from-prompt--opencode-go-deepseek-v4-1-flash
+03-implement-from-prompt-12 D 2026-11-28T02-20-51--implement-from-prompt--opencode-go-deepseek-v4-1-flash
+04-implement-from-prompt-14 A 2026-11-28T02-20-52--implement-from-prompt--opencode-go-deepseek-v4-1-flash
+04-implement-from-prompt-14 B 2026-11-28T02-21-46--implement-from-prompt--opencode-go-deepseek-v4-1-flash
+04-implement-from-prompt-14 C 2026-11-28T02-38-47--implement-from-prompt--opencode-go-deepseek-v4-1-flash
+04-implement-from-prompt-14 D 2026-11-28T02-38-52--implement-from-prompt--opencode-go-deepseek-v4-1-flash
+05-implement-from-prompt-15 A 2026-11-28T05-24-51--implement-from-prompt--opencode-go-deepseek-v4-1-flash
+05-implement-from-prompt-15 B 2026-11-28T05-27-53--implement-from-prompt--opencode-go-deepseek-v4-1-flash
+05-implement-from-prompt-15 C 2026-11-28T05-27-55--implement-from-prompt--opencode-go-deepseek-v4-1-flash
+05-implement-from-prompt-15 D 2026-11-28T05-27-58--implement-from-prompt--opencode-go-deepseek-v4-1-flash
+06-review-code-3 A 2026-11-28T05-32-07--review-code--opencode-go-deepseek-v4-1-flash
+06-review-code-3 B 2026-11-28T05-33-34--review-code--opencode-go-deepseek-v4-1-flash
+06-review-code-3 C 2026-11-28T05-38-06--review-code--opencode-go-deepseek-v4-1-flash
+06-review-code-3 D 2026-11-28T05-59-44--review-code--opencode-go-deepseek-v4-1-flash-2
+07-review-code-4 A 2026-11-28T05-59-44--review-code--opencode-go-deepseek-v4-1-flash
+07-review-code-4 B 2026-11-28T05-44-21--review-code--opencode-go-deepseek-v4-1-flash
+07-review-code-4 C 2026-11-28T05-59-43--review-code--opencode-go-deepseek-v4-1-flash-2
+07-review-code-4 D 2026-11-28T08-38-59--review-code--opencode-go-deepseek-v4-1-flash
+08-write-implementation-prompt-1 A 2026-11-28T08-38-59--write-implementation-prompt--opencode-go-deepseek-v4-1-flash
+08-write-implementation-prompt-1 B 2026-11-28T08-41-50--write-implementation-prompt--opencode-go-deepseek-v4-1-flash
+08-write-implementation-prompt-1 C 2026-11-28T08-38-59--write-implementation-prompt--opencode-go-deepseek-v4-1-flash-2
+08-write-implementation-prompt-1 D 2026-11-28T08-41-50--write-implementation-prompt--opencode-go-deepseek-v4-1-flash-2
+09-write-implementation-prompt-4 A 2026-11-28T08-41-51--write-implementation-prompt--opencode-go-deepseek-v4-1-flash
+09-write-implementation-prompt-4 B 2026-11-28T08-41-52--write-implementation-prompt--opencode-go-deepseek-v4-1-flash
+09-write-implementation-prompt-4 C 2026-11-28T08-44-10--write-implementation-prompt--opencode-go-deepseek-v4-1-flash
+09-write-implementation-prompt-4 D 2026-11-28T08-44-18--write-implementation-prompt--opencode-go-deepseek-v4-1-flash
+10-bootstrap-project-harness-15 A 2026-11-28T08-44-37--bootstrap-project-harness--opencode-go-deepseek-v4-1-flash
+10-bootstrap-project-harness-15 B 2026-11-28T08-45-23--bootstrap-project-harness--opencode-go-deepseek-v4-1-flash
+10-bootstrap-project-harness-15 C 2026-11-28T08-47-14--bootstrap-project-harness--opencode-go-deepseek-v4-1-flash
+10-bootstrap-project-harness-15 D 2026-11-28T08-47-17--bootstrap-project-harness--opencode-go-deepseek-v4-1-flash
+11-capture-idea-1 A 2026-11-28T08-49-27--capture-idea--opencode-go-deepseek-v4-1-flash
+11-capture-idea-1 B 2026-11-28T08-50-59--capture-idea--opencode-go-deepseek-v4-1-flash
+11-capture-idea-1 C 2026-11-28T08-51-41--capture-idea--opencode-go-deepseek-v4-1-flash
+11-capture-idea-1 D 2026-11-28T08-52-27--capture-idea--opencode-go-deepseek-v4-1-flash
+12-process-inbox-1 A 2026-11-28T08-52-58--process-inbox--opencode-go-deepseek-v4-1-flash
+12-process-inbox-1 B 2026-11-28T08-53-23--process-inbox--opencode-go-deepseek-v4-1-flash
+12-process-inbox-1 C 2026-11-28T08-54-04--process-inbox--opencode-go-deepseek-v4-1-flash
+12-process-inbox-1 D 2026-11-28T08-54-08--process-inbox--opencode-go-deepseek-v4-1-flash
+```
+
 ## What stays unknown
 
 - **Meaning the records do not capture.** The oracle checks the records and the
   literals it was given. A rewrite can be record-faithful and still read badly;
   the independent review is what covers that gap, and no human review has run.
-- **Model behaviour.** No draw ran, so there is no observation about whether C
-  or D changes the accepted-task rate, the first-pass yield or the cost.
+- **Model behaviour beyond one repetition.** The screen observed C and D once per
+  cell; a single repetition cannot separate noise, and the 288-draw wave that
+  would repeat three times did not open because the screen returned `keep`.
 - **The ceiling's effect.** The 25-word rule is a first cut and part of profile
   v1. The screen measures its effect; no exception is recorded in the corpus.
 - **The subset's relation to ASD-STE100.** Profile v1 is an adapted subset in

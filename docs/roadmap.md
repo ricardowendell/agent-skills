@@ -56,11 +56,13 @@ makes one horizon active, and a ready spec for a later horizon is visible in
 | **V0.13.0** | #9, #25 | framing and executable divergence are adopted only if they beat the existing composition |
 
 **V0.10.0 progress:** #27 shipped — `SPEC-0108` implemented and verified (the
-oracle, the 25-fixture corpus and the measurement). #26's instrument is frozen —
-`SPEC-0109` built the 12-case, four-arm corpus and profile v1 under
-[`analysis/controlled-language/`](analysis/controlled-language/README.md), with
-no paid draw. Next is the 48-draw screen, after the budget-approval block; the
-288-draw wave opens only on a positive screen.
+oracle, the 25-fixture corpus and the measurement). #26 is measured and closed:
+`SPEC-0109` froze the 12-case, four-arm corpus and profile v1, and `SPEC-0110`
+ran the 48-cell screen (57 draws) — decision **keep**, no adoption. C used 11.4%
+more tokens per accepted task than A and 15.2% fewer than B, so no arm cleared
+the 15%-below-both threshold and the 288-draw wave does not open. The evidence is
+in [`evals/controlled-language.md`](evals/controlled-language.md). #28 (the
+vocabulary sensor) does not open on a `keep` result.
 
 The order inside V0.10.0 is a dependency, not a preference: #27 is the
 deterministic oracle #26 needs, and #28 is a vocabulary sensor that opens only if

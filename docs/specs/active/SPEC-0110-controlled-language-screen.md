@@ -1,7 +1,7 @@
 ---
 id: SPEC-0110
 title: The controlled-language screen is measured before the wave
-status: ready
+status: implemented
 priority: P1
 task: TASK-136
 milestone: V0.10.0
@@ -195,4 +195,15 @@ Budget block (the only part of the page that gates the run):
 
 ## Results
 
-Not measured yet. The run is gated on the `approved` budget block.
+Measured 2026-11-28 on `opencode-go/deepseek-v4.1-flash`: 48/48 cells, 57 draws
+(9 infrastructure retries), recorded in
+[`controlled-language-screen.json`](../../evals/controlled-language-screen.json)
+with the per-cell run dirs cited in
+[`controlled-language.md`](../../evals/controlled-language.md).
+
+**Decision: `keep` — no adoption.** C is the best arm at 37,208 tokens per
+accepted task: 11.4% above A (33,410) and 15.2% below B (43,892); D is 18.6%
+above A. The threshold is 15% below both controls, so no arm qualifies and the
+288-draw wave does not open. 34 cells passed, 9 failed, 5 were unscored
+(2 contaminated reads, 3 stalls) and are named in the page; one repetition per
+cell is a screen, not a rate.

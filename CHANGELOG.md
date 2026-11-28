@@ -29,6 +29,13 @@ skills, which cases, and which published measurements.
   lost, and the test stages each arm in a temporary copy that changes only the
   named surface. No draw was bought, no skill changed, and the 48-draw screen is
   `SPEC-0110`; the evidence is in `docs/evals/controlled-language.md`.
+- `run-controlled-language-screen`: the SPEC-0110 executor ran the frozen 48-cell
+  screen once on `opencode-go/deepseek-v4.1-flash` — 48/48 cells, 57 draws, 9
+  infrastructure retries — and wrote `docs/evals/controlled-language-screen.json`.
+  Decision: **keep, no adoption**. C used 11.4% more tokens per accepted task than
+  A and 15.2% fewer than B, so no arm cleared the 15%-below-both threshold and the
+  288-draw wave does not open (issue #26). The per-arm table and every run dir
+  are in `docs/evals/controlled-language.md`.
 
 ### Changed
 
