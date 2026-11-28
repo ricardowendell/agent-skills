@@ -1,7 +1,7 @@
 ---
 id: SPEC-0111
 title: The bounded decision contract is frozen offline
-status: draft
+status: ready
 priority: P1
 task: TASK-137
 milestone: V0.10.0
@@ -87,6 +87,21 @@ measured per family — with no model call, no socket and no new dependency.
   hash, the split, the baseline table and its limits; one `[Unreleased]` entry
   and one `docs/evals/coverage.md` row mark the corpus as authored and
   unmeasured by any model.
+
+## Blast radius
+
+One feature area: an eval corpus, a contract library and a checker, all new
+paths under `docs/analysis/semantic-decisions/` and `scripts/{lib,}/decision*`.
+No shared harness path changes: no skill, no existing `evals/` corpus, no store
+schema, no assertion kind, no CI workflow, no `docs/pipeline.md`.
+
+Overlap check at grooming: `SPEC-0106` classified inbox notes with a small local
+model (implemented); `SPEC-0108` is the semantic-preservation oracle whose
+fixtures this spec may reuse but never reopens; `SPEC-0109`/`SPEC-0110` froze and
+measured controlled-language prose. None freezes a bounded decision contract or
+measures a rules-only baseline over one, so nothing here re-measures an existing
+cell. The two later #29 slices (adapter/replay, paid benchmark) are approved as a
+split and deliberately absent from this spec.
 
 ## Non-Goals
 
@@ -182,7 +197,8 @@ part of both records, so an arm that changes the question cannot be compared.
 - Operations: freeze, validate, run the baseline, hash, publish.
 - Norms: existing runner conventions; English; no invented explanations;
   unknown is `unknown`, never zero; behavioural evidence stays local.
-- Safeguards: input text is untrusted data; no secrets or private state in the
-  corpus; no hidden fallback; no authority from a model.
+- Safeguards: input text is untrusted data; the corpus is synthetic or public,
+  with no secrets, private state or credentials; there is no socket and no
+  provider call in this slice; no hidden fallback; no authority from a model.
 - Tests: the corpus check (freeze, hash, split), the contract validator per
   rejection class, the baseline report.
