@@ -6,10 +6,11 @@ frozen before any model is called. The contract and the case schema are in
 [`../analysis/correction-learning/README.md`](../analysis/correction-learning/README.md);
 the case index is [`../analysis/correction-learning/cases.md`](../analysis/correction-learning/cases.md).
 
-This is a corpus instrument, not a skill, not a gate and not a model judge.
-Nothing here is in `selftest` or CI: the rules arm is offline and deterministic,
-and the model arms and the pinned `learn-taste` comparison are separately
-authorized work that this slice does not open.
+This is a corpus instrument, not a skill, not a gate and not a model judge. The
+corpus and the rules arm are offline and deterministic; the contract test runs
+inside `selftest` (`scripts/lib/*.test.mjs`), so a corpus or validator change
+turns that gate red. The model arms and the pinned `learn-taste` comparison are
+separately authorized work that this slice does not open.
 
 ## The measurement
 
@@ -145,8 +146,8 @@ procedure is a real floor. It is not a reason to build one:
   `one-10`, a one-off promoted to a durable rule by an ordering rule a person
   would question. Deterministic cues cannot read intent; the repair is a reader,
   not another cue.
-- **Inferred rationales are hypotheses.** Three held-out and three calibration
-  cases only produce an `inferred` rationale, and the contract forces
+- **Inferred rationales are hypotheses.** Fifteen development, seven calibration
+  and eight held-out cases carry an `inferred` rationale, and the contract forces
   `requiresConfirmation: true`. A procedure that stops to ask is exactly what
   `capture-idea` and `record-decision` already do.
 - **The existing composition already covers the confirmed cases.** A confirmed
