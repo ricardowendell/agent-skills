@@ -177,11 +177,12 @@ function stageCell({ repo, tmp, head, record, arm }) {
       mkdirSync(dirname(contractsFile), { recursive: true })
       writeFileSync(contractsFile, staged.contracts)
     }
+    // Porcelain is `XY <path>`; the leading status column is a space for a
+    // modified file, so trimming the line first eats the path's first character.
     const changed = git(["status", "--porcelain"], tree)
       .split("\n")
-      .map((line) => line.trim())
-      .filter(Boolean)
-      .map((line) => line.slice(3).replace(/\/$/, ""))
+      .filter((line) => line.trim())
+      .map((line) => line.slice(3).trim().replace(/\/$/, ""))
     const allowed = allowedChanges(record, arm)
     const unexpected = changed.filter((path) => !allowed.some((want) => path === want))
     if (unexpected.length || changed.length !== allowed.length) {
@@ -446,6 +447,12 @@ async function main() {
   for (const planned of plan.cells) {
     const prior = recorded.get(key(planned))
     if (prior && !prior.infrastructure) {
+      // A cell drawn before the cell carried its commit: read it back rather
+      // than claim a head the draw did not run on.
+      if (!prior.repoSha && prior.runPath) {
+        const manifest = join(prior.runPath, "manifest.json")
+        if (existsSync(manifest)) prior.repoSha = JSON.parse(readFileSync(manifest, "utf8")).repoSha ?? null
+      }
       reused++
       continue
     }

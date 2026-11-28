@@ -287,6 +287,9 @@ export function cellFromRun({ record, arm, runDir, manifest = {}, result = {}, s
     surfaceHash,
     durationMs: Number(execution.durationMs ?? 0),
     model: manifest?.params?.effectiveModel ?? manifest?.model ?? null,
+    // The commit the draw actually ran on: a runner-only fix does not rewrite
+    // history under a paid cell.
+    repoSha: result.meta?.repoSha ?? manifest?.repoSha ?? null,
   }
 }
 

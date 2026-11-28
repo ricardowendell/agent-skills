@@ -342,6 +342,7 @@ test("a cell object carries the run dir, the surface hash and the model", () => 
   assert.equal(cell.surfaceHash, "0".repeat(64))
   assert.equal(cell.surface, "skills/implement-from-prompt/SKILL.md")
   assert.equal(cell.caseNumber, 1)
+  assert.equal(cell.repoSha, null, "the fabricated cell records no commit")
 })
 
 test("the CLI's dry run prints the 48-cell plan and starts no draw", () => {
