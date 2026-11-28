@@ -193,6 +193,20 @@ cannot be compared:
 5. **The record is published.** The evidence page, the coverage row and the
    `[Unreleased]` entry agree with the corpus hash and the baseline numbers.
 
+## Results
+
+Implemented in `b5c9f91`, corrected in `69b57a6`, merged as `a99eebb`. The
+corpus freezes **60 synthetic cases** in six classes of ten, splits
+**30/15/15**, in seven files with tree hash
+`67d261be62084660446ea85ff1e64ea787db6429fcf6022ba49c60b3e3f79038`. The
+proposal contract names sixteen rejection classes and forces
+`requiresConfirmation: true` on every inferred rationale. The rules-only baseline
+on the held-out split accepts **12/15**, abstains 3 — accuracy 0.7333, coverage
+0.8 — with **one false generalization** (`one-10`) and recurrence recall 3/3
+with one false positive; all designed misses are published. Decision:
+**compose** — no store, no new skill, no promotion path. No model, no socket, no
+dependency. Evidence: `docs/evals/correction-learning.md`.
+
 ## Open Questions
 
 - **The upstream comparison is deferred.** `learn-taste` is pinned at `64eb3de`

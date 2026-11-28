@@ -1,9 +1,10 @@
 ---
 id: TASK-138
 title: 'learning: freeze the correction proposal contract and its offline corpus'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-28T14:37:00Z'
+updated_date: '2026-11-28T15:09:00Z'
 labels:
   - learning
   - semantic
