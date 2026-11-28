@@ -50,7 +50,7 @@ makes one horizon active, and a ready spec for a later horizon is visible in
 
 | Horizon | Issues | Claim |
 | --- | --- | --- |
-| **V0.10.0** (active) | #27, #26, #28 conditional | an obligation oracle checks a prose rewrite; controlled language is adopted only on measured cost |
+| **V0.10.0** (active) | #27, #26, #28 conditional, #29 | an obligation oracle checks a prose rewrite; controlled language is adopted only on measured cost; a bounded decision contract is frozen before any model |
 | **V0.11.0** | #24 | a correction becomes one cited proposal for an existing target, with no second store |
 | **V0.12.0** | #10, #8 | a visual change is planned and an experience reviewed from reproducible evidence, under declared human review |
 | **V0.13.0** | #9, #25 | framing and executable divergence are adopted only if they beat the existing composition |
