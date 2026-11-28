@@ -85,17 +85,17 @@ shows a signal and a human approves the wave budget.
 
 ## Budget approval
 
-Not approved. This block is filled before the first paid draw; an empty block is
-the record that no draw was bought.
+Status: **approved** for the 48-draw screen on one model. The approval covers the
+screen only; the 288-draw wave needs its own block.
 
 | Field | Value |
 | --- | --- |
-| Approver | _unfilled_ |
-| Date | _unfilled_ |
+| Approver | Ricardo Wendell (operator) |
+| Date | 2026-11-27 |
 | Model | `opencode-go/deepseek-v4.1-flash` |
-| Draw cap | _unfilled_ |
-| Per-draw cap | _unfilled_ |
-| Total cap | _unfilled_ |
+| Draw cap | 48 |
+| Per-draw cap | `unknown` — the provider records `cost: 0`; the cap is enforced in draws, not USD |
+| Total cap | `unknown` — same; 48 draws is the hard cap |
 
 ## What stays unknown
 
