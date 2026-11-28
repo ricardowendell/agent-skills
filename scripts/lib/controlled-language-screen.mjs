@@ -408,10 +408,19 @@ export function decide(arms) {
         "or no accepted task where A accepts one",
     }
   }
+  // A positive ratio is a cut (cheaper than A); a negative one is a loss.
+  // The sentence must read the sign, or the record says the opposite of the
+  // numbers it prints next to it.
   const worst = ["C", "D"]
     .map((arm) => (ratios[arm] === null ? null : ratios[arm]))
     .filter((value) => typeof value === "number")
-  const detail = worst.length ? `the best cut is ${percent(Math.max(...worst))} against A` : "no arm produced a comparable cost"
+  const best = worst.length ? Math.max(...worst) : null
+  const detail =
+    best === null
+      ? "no arm produced a comparable cost"
+      : best >= 0
+        ? `the best cut is ${percent(best)} against A`
+        : `the best arm is ${percent(best)} above A`
   return {
     verdict: "keep",
     arm: null,
@@ -422,7 +431,17 @@ export function decide(arms) {
 }
 
 /** The whole result document: the 48 cells, the four arms and the decision. */
-export function aggregate({ cells, budget = null, model = PRIMARY_MODEL, repeat = SCREEN_REPEAT, corpusHash = null, measuredAt = null }) {
+export function aggregate({
+  cells,
+  budget = null,
+  model = PRIMARY_MODEL,
+  repeat = SCREEN_REPEAT,
+  corpusHash = null,
+  measuredAt = null,
+  draws = null,
+  abortedDraws = [],
+  supersededDraws = [],
+}) {
   const arms = Object.fromEntries(ARMS.map((arm) => [arm, summarizeArm(arm, cells)]))
   return {
     screen: "controlled-language",
@@ -434,6 +453,12 @@ export function aggregate({ cells, budget = null, model = PRIMARY_MODEL, repeat 
     corpusHash,
     measuredAt,
     budget,
+    // A draw counts when it starts, not when it returns: an aborted or
+    // superseded attempt stays in the record instead of vanishing.
+    draws: draws ?? cells.length + abortedDraws.length + supersededDraws.length,
+    drawsWithResult: cells.length + supersededDraws.length,
+    abortedDraws,
+    supersededDraws,
     cells: [...cells].sort((a, b) => String(a.case).localeCompare(String(b.case)) || ARMS.indexOf(a.arm) - ARMS.indexOf(b.arm)),
     arms,
     decision: decide(arms),

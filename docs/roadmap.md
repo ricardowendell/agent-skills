@@ -58,7 +58,8 @@ makes one horizon active, and a ready spec for a later horizon is visible in
 **V0.10.0 progress:** #27 shipped — `SPEC-0108` implemented and verified (the
 oracle, the 25-fixture corpus and the measurement). #26 is measured and closed:
 `SPEC-0109` froze the 12-case, four-arm corpus and profile v1, and `SPEC-0110`
-ran the 48-cell screen (57 draws) — decision **keep**, no adoption. C used 11.4%
+ran the 48-cell screen (75 draws staged, 57 with a result) — decision **keep**,
+no adoption. C used 11.4%
 more tokens per accepted task than A and 15.2% fewer than B, so no arm cleared
 the 15%-below-both threshold and the 288-draw wave does not open. The evidence is
 in [`evals/controlled-language.md`](evals/controlled-language.md). #28 (the

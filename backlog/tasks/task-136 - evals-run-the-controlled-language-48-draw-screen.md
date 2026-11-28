@@ -39,4 +39,12 @@ created: 2026-11-28T12:01:23.391Z
 Measured 2026-11-28: 48/48 cells, 57 draws (9 infrastructure retries) on opencode-go/deepseek-v4.1-flash. Decision keep — no adoption: C is 11.4% above A and 15.2% below B in tokens per accepted task, D is 18.6% above A; none clears the 15%-below-both threshold, so the 288-draw wave does not open. 34 passed, 9 failed, 5 unscored (2 contaminated, 3 stalls), all named. Evidence: docs/evals/controlled-language-screen.json and docs/evals/controlled-language.md.
 
 ---
+
+created: 2026-11-28T12:11:10.970Z
+
+---
+
+Correction 2026-11-28 (review finding): the screen staged 75 draws, not 57 — 48 recorded cells, 9 superseded retries and 18 aborted draws killed mid-flight by shell-daemon shutdowns; 57 produced a result. Every attempt is now named in docs/evals/controlled-language-screen.json (abortedDraws, supersededDraws, runDir on each infrastructure retry) and cited in docs/evals/controlled-language.md. The decision is unchanged: keep, no adoption.
+
+---
 <!-- COMMENTS:END -->

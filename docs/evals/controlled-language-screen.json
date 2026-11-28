@@ -15,6 +15,174 @@
     "draws": 48,
     "repeat": 1
   },
+  "draws": 75,
+  "drawsWithResult": 57,
+  "abortedDraws": [
+    {
+      "case": "01-implement-from-prompt-1",
+      "arm": "B",
+      "runDir": "2026-11-27T23-25-23--implement-from-prompt--opencode-go-deepseek-v4-1-flash",
+      "reason": "aborted mid-draw (manifest status running)"
+    },
+    {
+      "case": "01-implement-from-prompt-1",
+      "arm": "B",
+      "runDir": "2026-11-28T00-37-37--implement-from-prompt--opencode-go-deepseek-v4-1-flash",
+      "reason": "aborted mid-draw (manifest status running)"
+    },
+    {
+      "case": "01-implement-from-prompt-1",
+      "arm": "C",
+      "runDir": "2026-11-27T23-25-18--implement-from-prompt--opencode-go-deepseek-v4-1-flash",
+      "reason": "aborted mid-draw (manifest status running)"
+    },
+    {
+      "case": "01-implement-from-prompt-1",
+      "arm": "C",
+      "runDir": "2026-11-28T00-37-54--implement-from-prompt--opencode-go-deepseek-v4-1-flash",
+      "reason": "aborted mid-draw (manifest status running)"
+    },
+    {
+      "case": "01-implement-from-prompt-1",
+      "arm": "D",
+      "runDir": "2026-11-27T23-25-24--implement-from-prompt--opencode-go-deepseek-v4-1-flash",
+      "reason": "aborted mid-draw (manifest status running)"
+    },
+    {
+      "case": "01-implement-from-prompt-1",
+      "arm": "D",
+      "runDir": "2026-11-28T01-38-52--implement-from-prompt--opencode-go-deepseek-v4-1-flash",
+      "reason": "aborted mid-draw (manifest status running)"
+    },
+    {
+      "case": "02-implement-from-prompt-8",
+      "arm": "A",
+      "runDir": "2026-11-27T23-25-22--implement-from-prompt--opencode-go-deepseek-v4-1-flash",
+      "reason": "aborted mid-draw (manifest status running)"
+    },
+    {
+      "case": "05-implement-from-prompt-15",
+      "arm": "A",
+      "runDir": "2026-11-28T02-38-59--implement-from-prompt--opencode-go-deepseek-v4-1-flash",
+      "reason": "aborted mid-draw (manifest status running)"
+    },
+    {
+      "case": "05-implement-from-prompt-15",
+      "arm": "B",
+      "runDir": "2026-11-28T02-40-08--implement-from-prompt--opencode-go-deepseek-v4-1-flash",
+      "reason": "aborted mid-draw (manifest status running)"
+    },
+    {
+      "case": "05-implement-from-prompt-15",
+      "arm": "C",
+      "runDir": "2026-11-28T02-57-28--implement-from-prompt--opencode-go-deepseek-v4-1-flash",
+      "reason": "aborted mid-draw (manifest status running)"
+    },
+    {
+      "case": "07-review-code-4",
+      "arm": "D",
+      "runDir": "2026-11-28T05-49-26--review-code--opencode-go-deepseek-v4-1-flash",
+      "reason": "aborted mid-draw (manifest status running)"
+    },
+    {
+      "case": "08-write-implementation-prompt-1",
+      "arm": "A",
+      "runDir": "2026-11-28T05-49-37--write-implementation-prompt--opencode-go-deepseek-v4-1-flash",
+      "reason": "aborted mid-draw (manifest status running)"
+    },
+    {
+      "case": "08-write-implementation-prompt-1",
+      "arm": "A",
+      "runDir": "2026-11-28T06-04-32--write-implementation-prompt--opencode-go-deepseek-v4-1-flash",
+      "reason": "aborted mid-draw (manifest status running)"
+    },
+    {
+      "case": "08-write-implementation-prompt-1",
+      "arm": "B",
+      "runDir": "2026-11-28T05-49-38--write-implementation-prompt--opencode-go-deepseek-v4-1-flash",
+      "reason": "aborted mid-draw (manifest status running)"
+    },
+    {
+      "case": "08-write-implementation-prompt-1",
+      "arm": "B",
+      "runDir": "2026-11-28T06-04-32--write-implementation-prompt--opencode-go-deepseek-v4-1-flash-2",
+      "reason": "aborted mid-draw (manifest status running)"
+    },
+    {
+      "case": "08-write-implementation-prompt-1",
+      "arm": "C",
+      "runDir": "2026-11-28T05-49-55--write-implementation-prompt--opencode-go-deepseek-v4-1-flash",
+      "reason": "aborted mid-draw (manifest status running)"
+    },
+    {
+      "case": "08-write-implementation-prompt-1",
+      "arm": "C",
+      "runDir": "2026-11-28T06-04-39--write-implementation-prompt--opencode-go-deepseek-v4-1-flash",
+      "reason": "aborted mid-draw (manifest status running)"
+    },
+    {
+      "case": "08-write-implementation-prompt-1",
+      "arm": "D",
+      "runDir": "2026-11-28T06-04-45--write-implementation-prompt--opencode-go-deepseek-v4-1-flash",
+      "reason": "aborted mid-draw (manifest status running)"
+    }
+  ],
+  "supersededDraws": [
+    {
+      "case": "01-implement-from-prompt-1",
+      "arm": "B",
+      "runDir": "2026-11-28T01-03-37--implement-from-prompt--opencode-go-deepseek-v4-1-flash",
+      "reason": "superseded by the named infrastructure retry"
+    },
+    {
+      "case": "01-implement-from-prompt-1",
+      "arm": "C",
+      "runDir": "2026-11-28T01-18-20--implement-from-prompt--opencode-go-deepseek-v4-1-flash",
+      "reason": "superseded by the named infrastructure retry"
+    },
+    {
+      "case": "02-implement-from-prompt-8",
+      "arm": "C",
+      "runDir": "2026-11-28T02-02-27--implement-from-prompt--opencode-go-deepseek-v4-1-flash",
+      "reason": "superseded by the named infrastructure retry"
+    },
+    {
+      "case": "02-implement-from-prompt-8",
+      "arm": "D",
+      "runDir": "2026-11-28T02-02-32--implement-from-prompt--opencode-go-deepseek-v4-1-flash",
+      "reason": "superseded by the named infrastructure retry"
+    },
+    {
+      "case": "03-implement-from-prompt-12",
+      "arm": "A",
+      "runDir": "2026-11-28T02-02-36--implement-from-prompt--opencode-go-deepseek-v4-1-flash",
+      "reason": "superseded by the named infrastructure retry"
+    },
+    {
+      "case": "06-review-code-3",
+      "arm": "D",
+      "runDir": "2026-11-28T05-44-20--review-code--opencode-go-deepseek-v4-1-flash",
+      "reason": "superseded by the named infrastructure retry"
+    },
+    {
+      "case": "07-review-code-4",
+      "arm": "A",
+      "runDir": "2026-11-28T05-44-20--review-code--opencode-go-deepseek-v4-1-flash-2",
+      "reason": "superseded by the named infrastructure retry"
+    },
+    {
+      "case": "07-review-code-4",
+      "arm": "C",
+      "runDir": "2026-11-28T05-44-21--review-code--opencode-go-deepseek-v4-1-flash-2",
+      "reason": "superseded by the named infrastructure retry"
+    },
+    {
+      "case": "07-review-code-4",
+      "arm": "D",
+      "runDir": "2026-11-28T05-59-43--review-code--opencode-go-deepseek-v4-1-flash",
+      "reason": "superseded by the named infrastructure retry"
+    }
+  ],
   "cells": [
     {
       "case": "01-implement-from-prompt-1",
@@ -1899,7 +2067,7 @@
       "C": -0.11367853935947321,
       "D": -0.18647111643220593
     },
-    "reason": "no arm reaches 15% below both controls (the best cut is 11% against A); no adoption"
+    "reason": "no arm reaches 15% below both controls (the best arm is 11% above A); no adoption"
   },
   "limits": [
     "one repetition per cell: a screen, not a rate",
@@ -1909,53 +2077,65 @@
     "no behavioural retry; the harness infrastructure retry is recorded and named"
   ],
   "head": "0d4794b8e607b2d3ba7dfe0ea59e955f4fea7603",
-  "draws": 57,
   "infrastructureRetries": [
     {
       "cell": "01-implement-from-prompt-1/B",
       "reason": "infrastructure: stalled",
-      "at": "2026-11-28T05:02:01.812Z"
+      "at": "2026-11-28T05:02:01.812Z",
+      "runDir": "2026-11-28T01-03-37--implement-from-prompt--opencode-go-deepseek-v4-1-flash"
     },
     {
       "cell": "01-implement-from-prompt-1/C",
       "reason": "infrastructure: stalled",
-      "at": "2026-11-28T05:02:15.178Z"
+      "at": "2026-11-28T05:02:15.178Z",
+      "runDir": "2026-11-28T01-18-20--implement-from-prompt--opencode-go-deepseek-v4-1-flash"
     },
     {
       "cell": "02-implement-from-prompt-8/C",
       "reason": "infrastructure: stalled",
-      "at": "2026-11-28T08:27:49.694Z"
+      "at": "2026-11-28T08:27:49.694Z",
+      "runDir": "2026-11-28T02-02-27--implement-from-prompt--opencode-go-deepseek-v4-1-flash"
     },
     {
       "cell": "02-implement-from-prompt-8/D",
       "reason": "infrastructure: stalled",
-      "at": "2026-11-28T08:27:52.413Z"
+      "at": "2026-11-28T08:27:52.413Z",
+      "runDir": "2026-11-28T02-02-32--implement-from-prompt--opencode-go-deepseek-v4-1-flash"
     },
     {
       "cell": "03-implement-from-prompt-12/A",
       "reason": "infrastructure: stalled",
-      "at": "2026-11-28T08:27:55.115Z"
+      "at": "2026-11-28T08:27:55.115Z",
+      "runDir": "2026-11-28T02-02-36--implement-from-prompt--opencode-go-deepseek-v4-1-flash"
     },
     {
       "cell": "07-review-code-4/C",
       "reason": "infrastructure: stalled",
-      "at": "2026-11-28T09:04:28.402Z"
+      "at": "2026-11-28T09:04:28.402Z",
+      "runDir": "2026-11-28T05-44-21--review-code--opencode-go-deepseek-v4-1-flash-2"
     },
     {
       "cell": "07-review-code-4/A",
       "reason": "infrastructure: stalled",
-      "at": "2026-11-28T09:04:30.659Z"
+      "at": "2026-11-28T09:04:30.659Z",
+      "runDir": "2026-11-28T05-44-20--review-code--opencode-go-deepseek-v4-1-flash-2"
     },
     {
       "cell": "06-review-code-3/D",
       "reason": "infrastructure: stalled",
-      "at": "2026-11-28T09:04:34.198Z"
+      "at": "2026-11-28T09:04:34.198Z",
+      "runDir": "2026-11-28T05-44-20--review-code--opencode-go-deepseek-v4-1-flash"
     },
     {
       "cell": "07-review-code-4/D",
       "reason": "infrastructure: stalled",
-      "at": "2026-11-28T11:41:27.608Z"
+      "at": "2026-11-28T11:41:27.608Z",
+      "runDir": "2026-11-28T05-59-43--review-code--opencode-go-deepseek-v4-1-flash"
     }
   ],
-  "complete": true
+  "complete": true,
+  "notes": [
+    "case 04 and 05 change an eval fixture surface, not the skill: the four arms differ by surfaceHash while skillHash is identical by design",
+    "the 18 aborted draws were killed mid-flight by shell-daemon/window shutdowns; they started and left a manifest with status running and no result, so they are named here and excluded from every arm"
+  ]
 }

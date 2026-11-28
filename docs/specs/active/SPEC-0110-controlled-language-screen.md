@@ -195,8 +195,9 @@ Budget block (the only part of the page that gates the run):
 
 ## Results
 
-Measured 2026-11-28 on `opencode-go/deepseek-v4.1-flash`: 48/48 cells, 57 draws
-(9 infrastructure retries), recorded in
+Measured 2026-11-28 on `opencode-go/deepseek-v4.1-flash`: 48/48 cells, 75 draws
+staged (57 with a result: 9 superseded retries and 18 aborted by daemon
+shutdowns, all named), recorded in
 [`controlled-language-screen.json`](../../evals/controlled-language-screen.json)
 with the per-cell run dirs cited in
 [`controlled-language.md`](../../evals/controlled-language.md).

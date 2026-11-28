@@ -20,7 +20,7 @@ safety oracle is [`prose-safety.md`](prose-safety.md) (SPEC-0108, issue #27).
 | Arms per case | 4: A (current file by hash), B (concise), C (profile v1), D (C plus typed contracts) |
 | Planned screen | 12 × 4 × 1 × 1 = **48 draws** on `opencode-go/deepseek-v4.1-flash` |
 | Planned wave | 12 × 4 × 6 = **288 draws**, a separate spec, only after a positive screen |
-| Paid draws run | **57** — 48 cells plus 9 infrastructure retries (SPEC-0110) |
+| Paid draws run | **75** — 48 recorded cells, 9 superseded retries, 18 aborted (SPEC-0110) |
 | Validator | `node scripts/check-controlled-language.mjs docs/analysis/controlled-language` |
 | Corpus result | exit `0`; 12 cases, 0 findings |
 | Test result | `node --test scripts/lib/controlled-language.test.mjs`; 17 tests, 17 pass, 0 fail |
@@ -100,7 +100,9 @@ screen only; the 288-draw wave needs its own block.
 ## The screen result (2026-11-28)
 
 SPEC-0110 ran the 48-cell screen once on `opencode-go/deepseek-v4.1-flash`:
-**57 draws** (48 cells plus 9 infrastructure retries), every cell recorded in
+**75 draws staged** — 48 recorded cells, 9 superseded retries and 18 aborted
+draws (their runner was killed by shell-daemon shutdowns), 57 with a result —
+every cell recorded in
 [`controlled-language-screen.json`](controlled-language-screen.json). One
 repetition per cell: this is a screen, not a rate.
 
@@ -125,6 +127,8 @@ Limits of this record: one repetition per cell (a signal, not a rate); USD cost
 is `unknown` because the provider records `cost: 0`; the cells ran across three
 runner commits (`122ddb8`, `21e5cbb`, `0d4794b`) with the corpus and the graded
 skills unchanged (corpus `b7344826…`). No skill, fixture or corpus file moved.
+Cases 04 and 05 change an eval **fixture** surface, not the skill: their four
+arms differ by `surfaceHash` while `skillHash` stays identical by design.
 
 Every run dir, per cell (store: `~/.local/share/opencode/evals/runs/`):
 
@@ -179,6 +183,39 @@ Every run dir, per cell (store: `~/.local/share/opencode/evals/runs/`):
 12-process-inbox-1 D 2026-11-28T08-54-08--process-inbox--opencode-go-deepseek-v4-1-flash
 ```
 
+
+Attempts that produced no recorded cell (27) — 9 superseded retries and 18
+aborted draws, named so no started draw vanishes:
+
+```
+superseded 01-implement-from-prompt-1 B 2026-11-28T01-03-37--implement-from-prompt--opencode-go-deepseek-v4-1-flash
+superseded 01-implement-from-prompt-1 C 2026-11-28T01-18-20--implement-from-prompt--opencode-go-deepseek-v4-1-flash
+superseded 02-implement-from-prompt-8 C 2026-11-28T02-02-27--implement-from-prompt--opencode-go-deepseek-v4-1-flash
+superseded 02-implement-from-prompt-8 D 2026-11-28T02-02-32--implement-from-prompt--opencode-go-deepseek-v4-1-flash
+superseded 03-implement-from-prompt-12 A 2026-11-28T02-02-36--implement-from-prompt--opencode-go-deepseek-v4-1-flash
+superseded 06-review-code-3 D 2026-11-28T05-44-20--review-code--opencode-go-deepseek-v4-1-flash
+superseded 07-review-code-4 A 2026-11-28T05-44-20--review-code--opencode-go-deepseek-v4-1-flash-2
+superseded 07-review-code-4 C 2026-11-28T05-44-21--review-code--opencode-go-deepseek-v4-1-flash-2
+superseded 07-review-code-4 D 2026-11-28T05-59-43--review-code--opencode-go-deepseek-v4-1-flash
+aborted    01-implement-from-prompt-1 B 2026-11-27T23-25-23--implement-from-prompt--opencode-go-deepseek-v4-1-flash
+aborted    01-implement-from-prompt-1 B 2026-11-28T00-37-37--implement-from-prompt--opencode-go-deepseek-v4-1-flash
+aborted    01-implement-from-prompt-1 C 2026-11-27T23-25-18--implement-from-prompt--opencode-go-deepseek-v4-1-flash
+aborted    01-implement-from-prompt-1 C 2026-11-28T00-37-54--implement-from-prompt--opencode-go-deepseek-v4-1-flash
+aborted    01-implement-from-prompt-1 D 2026-11-27T23-25-24--implement-from-prompt--opencode-go-deepseek-v4-1-flash
+aborted    01-implement-from-prompt-1 D 2026-11-28T01-38-52--implement-from-prompt--opencode-go-deepseek-v4-1-flash
+aborted    02-implement-from-prompt-8 A 2026-11-27T23-25-22--implement-from-prompt--opencode-go-deepseek-v4-1-flash
+aborted    05-implement-from-prompt-15 A 2026-11-28T02-38-59--implement-from-prompt--opencode-go-deepseek-v4-1-flash
+aborted    05-implement-from-prompt-15 B 2026-11-28T02-40-08--implement-from-prompt--opencode-go-deepseek-v4-1-flash
+aborted    05-implement-from-prompt-15 C 2026-11-28T02-57-28--implement-from-prompt--opencode-go-deepseek-v4-1-flash
+aborted    07-review-code-4 D 2026-11-28T05-49-26--review-code--opencode-go-deepseek-v4-1-flash
+aborted    08-write-implementation-prompt-1 A 2026-11-28T05-49-37--write-implementation-prompt--opencode-go-deepseek-v4-1-flash
+aborted    08-write-implementation-prompt-1 A 2026-11-28T06-04-32--write-implementation-prompt--opencode-go-deepseek-v4-1-flash
+aborted    08-write-implementation-prompt-1 B 2026-11-28T05-49-38--write-implementation-prompt--opencode-go-deepseek-v4-1-flash
+aborted    08-write-implementation-prompt-1 B 2026-11-28T06-04-32--write-implementation-prompt--opencode-go-deepseek-v4-1-flash-2
+aborted    08-write-implementation-prompt-1 C 2026-11-28T05-49-55--write-implementation-prompt--opencode-go-deepseek-v4-1-flash
+aborted    08-write-implementation-prompt-1 C 2026-11-28T06-04-39--write-implementation-prompt--opencode-go-deepseek-v4-1-flash
+aborted    08-write-implementation-prompt-1 D 2026-11-28T06-04-45--write-implementation-prompt--opencode-go-deepseek-v4-1-flash
+```
 ## What stays unknown
 
 - **Meaning the records do not capture.** The oracle checks the records and the

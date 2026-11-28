@@ -443,6 +443,16 @@ async function main() {
     cells: stored?.cells ?? [],
     draws: stored?.draws ?? 0,
     infraRetries: stored?.infraRetries ?? [],
+    abortedDraws: stored?.abortedDraws ?? [],
+    supersededDraws: stored?.supersededDraws ?? [],
+    openDraw: stored?.openDraw ?? null,
+  }
+  // A draw that was in flight when the process died never returned: keep it in
+  // the record as an abort instead of letting it vanish on resume.
+  if (state.openDraw) {
+    state.abortedDraws.push({ ...state.openDraw, reason: "the run stopped before the draw returned" })
+    state.openDraw = null
+    saveState(state)
   }
 
   const recorded = new Map(state.cells.map((cell) => [key(cell), cell]))
@@ -480,12 +490,25 @@ async function main() {
   const lanes = Array.from({ length: Math.min(opt.concurrency, pending.length) }, async () => {
     while (!aborted && cursor < pending.length) {
       const cell = pending[cursor++]
+      // The draw counts when it starts: a killed or aborted attempt is still a
+      // draw, and the open record lets the next resume name it.
+      state.draws++
+      state.openDraw = { case: cell.case, arm: cell.arm, at: new Date().toISOString() }
+      saveState(state)
       try {
         const priorInfra = recorded.get(key(cell))?.infrastructure ? recorded.get(key(cell)) : null
         const drawn = await runCell(state, cell)
-        state.draws++
+        state.openDraw = null
         if (priorInfra && retriesFor(cell) === 0) {
-          state.infraRetries.push({ cell: key(cell), reason: priorInfra.reason, at: new Date().toISOString() })
+          state.infraRetries.push({
+            cell: key(cell),
+            reason: priorInfra.reason,
+            at: new Date().toISOString(),
+            runDir: priorInfra.runDir ?? null,
+          })
+          if (priorInfra.runDir) {
+            state.supersededDraws.push({ case: cell.case, arm: cell.arm, runDir: priorInfra.runDir, reason: priorInfra.reason })
+          }
         }
         const index = state.cells.findIndex((existing) => key(existing) === key(cell))
         if (index >= 0) state.cells[index] = drawn
@@ -526,6 +549,9 @@ async function main() {
     },
     corpusHash: hash,
     measuredAt,
+    draws: state.draws,
+    abortedDraws: state.abortedDraws,
+    supersededDraws: state.supersededDraws,
   })
   result.head = head
   result.draws = state.draws
