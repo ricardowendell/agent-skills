@@ -1,7 +1,7 @@
 ---
 id: SPEC-0112
 title: The correction proposal contract is frozen offline
-status: ready
+status: implemented
 priority: P1
 task: TASK-138
 milestone: V0.11.0
