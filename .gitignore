@@ -43,6 +43,10 @@ skills/one-pager/
 # Symlink into Homebrew: /opt/homebrew/opt/hunk/libexec/skills/hunk-review
 skills/hunk-review
 
+# Local related-work grooming log (SPEC-0104); the keep decision is recorded in
+# the spec's Value evidence, not in this append-only cross-repo log
+docs/evals/related-outcomes.jsonl
+
 # Secrets
 .env*
 .lane/

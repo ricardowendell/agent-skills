@@ -5,7 +5,7 @@ status: implemented
 priority: medium
 task:
 created_at: 2026-11-21
-updated_at: 2026-11-21
+updated_at: 2026-11-28
 source_docs: []
 related_decisions: []
 depends_on: []
@@ -21,6 +21,7 @@ files:
   - scripts/related-log.mjs
   - commands/groom.md
   - skills/groom-backlog/SKILL.md
+  - .gitignore
 tests:
   - node --test scripts/lib/related.test.mjs
   - node --test scripts/lib/related-log.test.mjs
@@ -194,6 +195,14 @@ a hit, or if at least 30% of sessions opened one; otherwise drop or narrow it.
   groomer's call, not this change's.
 - The relation cell is the one to revisit if a stronger encoder appears: 45% is
   the measured ceiling here, not a property of the design.
+
+**Prospective verdict, 2026-11-28.** `related-log --report` over the seven
+recorded grooming sessions: 6 opened a hit (86%) and **4 changed because of a
+hit** (57%). The rule fixed above keeps the tool when at least one session
+changed or 30% opened one, so the index is **kept**. The log stays a local,
+append-only record (`docs/evals/related-outcomes.jsonl`, gitignored): it collects
+sessions from every repo groomed from this workspace, and this paragraph is the
+durable evidence of the decision.
 
 ## Prompt Notes
 
