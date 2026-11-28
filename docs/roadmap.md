@@ -65,6 +65,12 @@ the 15%-below-both threshold and the 288-draw wave does not open. The evidence i
 in [`evals/controlled-language.md`](evals/controlled-language.md). #28 (the
 vocabulary sensor) does not open on a `keep` result.
 
+**V0.11.0 progress:** #24's first slice shipped — `SPEC-0112` froze the
+cited-proposal contract and a 60-case synthetic corpus, measured the rules-only
+baseline and decided **compose** (no store, no skill, no promotion). The model
+arms and the pinned `learn-taste` comparison stay unexecuted pending their own
+approved spec. Evidence: [`evals/correction-learning.md`](evals/correction-learning.md).
+
 The order inside V0.10.0 is a dependency, not a preference: #27 is the
 deterministic oracle #26 needs, and #28 is a vocabulary sensor that opens only if
 #26's result justifies it. V0.10.0 is now parked with #29's adapter/replay and
