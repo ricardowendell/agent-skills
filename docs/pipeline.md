@@ -13,7 +13,7 @@ pdlc_version: ">=1.9.0"
 milestones:
   version: 1
   directory: docs/milestones
-  active: V0.10.0
+  active: V0.11.0
   require_explicit_ready: true
 ---
 
