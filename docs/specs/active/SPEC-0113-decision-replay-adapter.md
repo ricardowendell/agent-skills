@@ -1,7 +1,7 @@
 ---
 id: SPEC-0113
 title: Recorded decision answers replay through the contract offline
-status: ready
+status: implemented
 priority: P1
 task: TASK-139
 milestone: V0.11.0
