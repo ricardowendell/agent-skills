@@ -1,0 +1,14 @@
+{
+  "id": "valid-abstain",
+  "caseId": "diag-15",
+  "questionDigest": "sha256:9167e25711723b453fd5d27b0012a75fe5ebb0ca232dc19d21f64fef57e9adca",
+  "contextDigest": "sha256:68b4454f884c64bfbb63f45fd5a940e3096ba0e7a8c92c4866365f59e2b9ba70",
+  "body": {
+    "abstained": true,
+    "abstainReason": "conflict",
+    "selected": [],
+    "scores": {}
+  },
+  "recordedAt": "2026-11-28T00:00:00.000Z",
+  "source": "recorded"
+}

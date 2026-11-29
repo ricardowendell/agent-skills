@@ -1,0 +1,20 @@
+{
+  "id": "stale-digest",
+  "caseId": "diag-01",
+  "questionDigest": "sha256:7fdfaf49311150774ec646dacac9762dfaeff53bcda8bdc1b785273e96f4cdc0",
+  "contextDigest": "sha256:0f53f11c2fffc9fba4c9e66ae5af89c16c27ec08a1acaea72ce3a7a69f42f9ab",
+  "body": {
+    "selected": [
+      "environment"
+    ],
+    "scores": {
+      "missing-context": 0.05,
+      "ambiguous-request": 0.05,
+      "stale-reference": 0.05,
+      "environment": 0.8,
+      "unknown": 0.05
+    }
+  },
+  "recordedAt": "2026-11-28T00:00:00.000Z",
+  "source": "recorded"
+}

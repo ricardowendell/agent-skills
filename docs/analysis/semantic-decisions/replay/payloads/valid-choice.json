@@ -1,0 +1,21 @@
+{
+  "id": "valid-choice",
+  "caseId": "diag-01",
+  "questionDigest": "sha256:7fdfaf49311150774ec646dacac9762dfaeff53bcda8bdc1b785273e96f4cdc0",
+  "contextDigest": "sha256:aeb155f121afdcf2d380684a72c0558d1a9970b88ba0e9d57a61340b6dfb8f70",
+  "body": {
+    "selected": [
+      "environment"
+    ],
+    "scores": {
+      "missing-context": 0.05,
+      "ambiguous-request": 0.05,
+      "stale-reference": 0.05,
+      "environment": 0.8,
+      "unknown": 0.05
+    },
+    "rationale": null
+  },
+  "recordedAt": "2026-11-28T00:00:00.000Z",
+  "source": "recorded"
+}

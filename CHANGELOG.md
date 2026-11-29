@@ -7,6 +7,25 @@ project uses [Semantic Versioning](https://semver.org/). The artifact is the set
 of skills plus the evidence that backs them, so a version is a claim: which
 skills, which cases, and which published measurements.
 
+## [Unreleased]
+
+### Added
+
+- `check-decision-replay`: a fake, offline replay adapter that carries recorded
+  decision answers through the frozen `SPEC-0111` contract (SPEC-0113, issue
+  #29, second slice). Eight recorded payloads are frozen with a tree hash and
+  replayed against the frozen corpus: a valid choice, a valid binary answer, a
+  valid abstention, malformed JSON, an oversized payload, a stale context digest,
+  injected text and a `429`/quota envelope. Every input yields one named outcome —
+  `validated`, `abstained (reason)` or `error (code)` from the frozen
+  vocabulary — with the attempt count and fallback flag; a transient provider
+  failure spends at most one retry, a contract error is never retried, and
+  injected text is returned as data rather than a selection. The adapter is
+  disabled by default, imports no network or provider module, reads no clock, and
+  the checker is read-only and idempotent. Timeout, unavailable, cancellation and
+  a recovering retry are exercised in memory. No model, no socket, no new
+  dependency and zero paid draws; the paid benchmark remains unauthorized.
+
 ## [0.10.0] — 2026-11-28
 
 ### Added
