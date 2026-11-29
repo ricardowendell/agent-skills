@@ -156,6 +156,20 @@ The outcome is the contract's own result:
 5. **The record is published.** The evidence page, the coverage row and the
    `[Unreleased]` entry agree with the payload hash and the outcome table.
 
+## Results
+
+Implemented in `aac9bdf` and merged as `b45e06c`. The replay folder freezes
+**eight payload entries** (seven files plus the 429/quota body inline in the
+manifest) with tree hash
+`63c1ae38d1…32be7ef`; the checker is read-only, idempotent and byte-identical
+across runs. Every shape has a named outcome — `validated`, `abstained
+(conflict)` or a contract error (`schema_mismatch`, `range_violation`,
+`stale_context_digest`, `answer_unscored`) — with timeout, unavailable and
+cancellation covered by the library test. The adapter is disabled by default,
+imports only the frozen contract, records at most one fallback, and returns
+injected text as data. Nineteen tests; no model, no socket, no credential, no
+dependency. Evidence: `docs/evals/semantic-decisions-replay.md`.
+
 ## Open Questions
 
 - **Slice 3 is out of scope.** A real provider's schema, limits, retention and

@@ -1,9 +1,10 @@
 ---
 id: TASK-139
 title: 'evals: replay recorded decision answers through the contract offline'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-29T01:00:00Z'
+updated_date: '2026-11-29T01:12:00Z'
 labels:
   - evals
   - semantic
