@@ -17,11 +17,16 @@ from the totals. It was authored offline and has been measured by no model:
 | --- | --- | --- | --- | --- |
 | `decision-contract` | 80 authored cases, 5 families | development 40 / calibration 20 / held-out 20 | none (rules-only baseline) | [`semantic-decisions.md`](semantic-decisions.md) |
 | `correction-proposal` | 60 authored cases, 6 classes | development 30 / calibration 15 / held-out 15 | none (rules-only baseline) | [`correction-learning.md`](correction-learning.md) |
+| `decision-replay` | 8 recorded payloads, 8 shapes | none (recorded) | none (offline replay) | [`semantic-decisions-replay.md`](semantic-decisions-replay.md) |
 
 The correction proposal contract (SPEC-0112) is the second such instrument and
 is likewise absent from the totals. It is synthetic and answers no model: the
 page records the rules-only floor, and the model arms and the pinned
 `learn-taste` comparison are not authorized.
+
+The recorded replay (SPEC-0113) is the adapter for the decision contract: eight
+recorded payloads fed through the frozen validator offline, with no model and no
+paid draw.
 
 | Skill | Cases | Trigger | Manual | Fixture | Evidence recorded |
 | --- | --- | --- | --- | --- | --- |

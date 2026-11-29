@@ -166,6 +166,50 @@ The checker prints a JSON report with the tree hash, the feature coverage, the
 per-family confusion matrices and the metrics for every split. A second run
 emits the same bytes and leaves the corpus unchanged.
 
+## Recorded replay
+
+`SPEC-0113` adds the fake adapter that will carry a provider's answers, exercised
+offline against the frozen validator. It is not a second contract: the adapter
+builds the contract's answer record from a recorded body and returns the
+validator's own result.
+
+| Field | Value |
+| --- | --- |
+| Replay version | `1.0.0` |
+| Payloads | **8** recorded shapes |
+| Replay `treeHash` | `63c1ae38d16b0179eb2a9a69a605ef826694e93dd24de45b42eddd23332be7ef` (8 files) |
+| Hash command | `find docs/analysis/semantic-decisions/replay -type f \| LC_ALL=C sort \| xargs shasum -a 256 \| shasum -a 256` |
+| Checker | `node scripts/check-decision-replay.mjs docs/analysis/semantic-decisions/replay` |
+| Adapter | `scripts/lib/decision-replay.mjs`; disabled by default |
+| Paid draws | **0** |
+
+```
+docs/analysis/semantic-decisions/replay/
+  manifest.json            payloads, case ids, limits and expected outcomes
+  payloads/<id>.json       seven recorded payload files
+```
+
+The 429/quota envelope is the eighth payload and is recorded inline under the
+manifest's `inline` entry, so the folder is the eight declared files (the
+manifest and seven payload files) and the tree hash covers both.
+
+A payload stores the provider's raw answer as it arrived: its `id`, the frozen
+`caseId`, the echoed `questionDigest` and `contextDigest`, the answer `body`, a
+`recordedAt` stamp and `source: "recorded"`. A malformed recording is the raw
+text of a file that does not parse. A transport failure stores the provider's
+error envelope in `body`; `retryBody`, when present, is the recorded second
+attempt.
+
+`replay(payload, question, { enabled: true })` returns one named outcome —
+`validated`, `abstained` with a frozen reason, or `error` with a `SPEC-0111`
+code — plus the attempt count, the fallback flag and the retry record. The
+adapter is off unless enabled; it imports no network or provider module, reads no
+clock, and spends at most one retry. The eight payloads and their outcomes are
+published in
+[`../../evals/semantic-decisions-replay.md`](../../evals/semantic-decisions-replay.md);
+timeout, unavailable, cancellation and a recovering retry are exercised in
+memory by `scripts/lib/decision-replay.test.mjs`, not stored as files.
+
 ## Limits
 
 - **The corpus is synthetic.** It proves the contract and measures the rules
@@ -182,7 +226,10 @@ emits the same bytes and leaves the corpus unchanged.
   corpus.
 - **The provider is out of scope.** Jev 1.14 and the hosted, small-model,
   specialized-decision and hybrid arms are the separately authorized benchmark,
-  not this slice. No adapter or replay fixture exists here.
+  not this slice. The recorded replay adapter above is a fake adapter over eight
+  authored payloads: it proves the failure contract, not a provider's schema,
+  limits, retention or cost. The paid benchmark is slice 3 and remains
+  unauthorized.
 - **No authority from inference.** This corpus cannot change a policy, install a
   skill or gate a merge.
 

@@ -1,0 +1,19 @@
+{
+  "id": "valid-binary",
+  "caseId": "enta-08",
+  "questionDigest": "sha256:0b4da2cc031356525f6932beac97413964da808c5e54f67196d745b66d73c5a1",
+  "contextDigest": "sha256:0f53f11c2fffc9fba4c9e66ae5af89c16c27ec08a1acaea72ce3a7a69f42f9ab",
+  "body": {
+    "selected": [
+      "entails"
+    ],
+    "scores": {
+      "entails": 0.7,
+      "does-not-entail": 0.2,
+      "unknown": 0.1
+    },
+    "rationale": null
+  },
+  "recordedAt": "2026-11-28T00:00:00.000Z",
+  "source": "recorded"
+}

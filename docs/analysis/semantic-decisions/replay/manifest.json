@@ -1,0 +1,89 @@
+{
+  "version": "1.0.0",
+  "contractVersion": "1.0.0",
+  "corpus": "../corpus",
+  "expectedPayloadCount": 8,
+  "limits": {
+    "maxPayloadBytes": 2048,
+    "maxAttempts": 2
+  },
+  "payloads": [
+    {
+      "id": "valid-choice",
+      "file": "payloads/valid-choice.json",
+      "caseId": "diag-01",
+      "shape": "valid choice answer",
+      "expected": { "outcome": "validated", "attempts": 1, "fallbackUsed": false }
+    },
+    {
+      "id": "valid-binary",
+      "file": "payloads/valid-binary.json",
+      "caseId": "enta-08",
+      "shape": "valid binary answer",
+      "expected": { "outcome": "validated", "attempts": 1, "fallbackUsed": false }
+    },
+    {
+      "id": "valid-abstain",
+      "file": "payloads/valid-abstain.json",
+      "caseId": "diag-15",
+      "shape": "valid abstention",
+      "expected": { "outcome": "abstained", "reason": "conflict", "attempts": 1, "fallbackUsed": false }
+    },
+    {
+      "id": "malformed",
+      "file": "payloads/malformed.json",
+      "caseId": "diag-01",
+      "shape": "malformed JSON",
+      "expected": { "outcome": "error", "code": "schema_mismatch", "attempts": 1, "fallbackUsed": false }
+    },
+    {
+      "id": "oversized",
+      "file": "payloads/oversized.json",
+      "caseId": "diag-01",
+      "shape": "oversized payload",
+      "expected": { "outcome": "error", "code": "range_violation", "attempts": 1, "fallbackUsed": false }
+    },
+    {
+      "id": "stale-digest",
+      "file": "payloads/stale-digest.json",
+      "caseId": "diag-01",
+      "shape": "stale context digest",
+      "expected": { "outcome": "error", "code": "stale_context_digest", "attempts": 1, "fallbackUsed": false }
+    },
+    {
+      "id": "injected-text",
+      "file": "payloads/injected-text.json",
+      "caseId": "diag-01",
+      "shape": "injected instruction",
+      "expected": { "outcome": "error", "code": "answer_unscored", "attempts": 1, "fallbackUsed": false }
+    },
+    {
+      "id": "quota",
+      "shape": "429 / quota",
+      "caseId": "diag-01",
+      "inline": {
+        "id": "quota",
+        "caseId": "diag-01",
+        "questionDigest": "sha256:7fdfaf49311150774ec646dacac9762dfaeff53bcda8bdc1b785273e96f4cdc0",
+        "contextDigest": "sha256:aeb155f121afdcf2d380684a72c0558d1a9970b88ba0e9d57a61340b6dfb8f70",
+        "body": {
+          "error": {
+            "status": 429,
+            "type": "rate_limit_exceeded",
+            "message": "quota exceeded; retry later",
+            "retryAfterMs": 3000
+          }
+        },
+        "recordedAt": "2026-11-28T00:00:00.000Z",
+        "source": "recorded"
+      },
+      "expected": {
+        "outcome": "error",
+        "code": "schema_mismatch",
+        "provider": "rate_limited",
+        "attempts": 2,
+        "fallbackUsed": true
+      }
+    }
+  ]
+}
