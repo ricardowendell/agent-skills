@@ -24,7 +24,7 @@ commit**; a tag alone advances nothing.
 
 | Manifest | GitHub milestone | Issues | Capabilities | Outcome |
 | --- | --- | --- | --- | --- |
-| [`V0.10.0.md`](V0.10.0.md) | `0.10.0` | #27, #26, #28 (conditional) | `prose`, `evals`, `release` | A rewrite is checked by an obligation oracle; controlled language is adopted only on measured cost |
+| [`V0.10.0.md`](V0.10.0.md) | `0.10.0` | #27, #26, #28 (conditional), #29 | `prose`, `evals`, `release` | A rewrite is checked by an obligation oracle; controlled language is adopted only on measured cost |
 | [`V0.11.0.md`](V0.11.0.md) | `0.11.0` | #24 | `learning`, `evals`, `release` | A correction becomes one cited proposal for an existing target |
 | [`V0.12.0.md`](V0.12.0.md) | `0.12.0` | #10, #8 | `design`, `evals`, `release` | A visual change is planned and an experience reviewed from reproducible evidence, with declared human review |
 | [`V0.13.0.md`](V0.13.0.md) | `0.13.0` | #9, #25 | `design`, `evals`, `release` | Framing and executable divergence are adopted only if they beat the existing composition |
