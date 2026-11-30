@@ -1,7 +1,7 @@
 ---
 id: SPEC-0116
 title: A Rust Luminary judges Rust code from evidence
-status: ready
+status: implemented
 priority: P2
 task: TASK-141
 milestone: V0.13.0
