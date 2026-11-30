@@ -9,6 +9,23 @@ skills, which cases, and which published measurements.
 
 ## [Unreleased]
 
+### Added
+
+- `experience-review`: a read-only review of the experience that was actually
+  built, beside `review-code` (SPEC-0038, issue #10). Every finding carries one
+  of four certainty labels — `verified violation`, `observed UX issue`,
+  `subjective recommendation`, `unverifiable` — and five facts: requirement,
+  reproduction, observed result, label and state or dimension. Objective
+  failures cite a DOM query, an axe rule or browser output; a contrast claim
+  needs a measurement, never a screenshot. Without a reachable, authorised
+  preview the review declares **partial coverage**, names what it could not
+  inspect and is **not an approval**; the skill never approves a merge and never
+  claims a measured visual pass rate. The shared fixture catalogue — seeded
+  defect, clean control, ambiguous element and schema-bound variants — and the
+  A/B/C protocol are in `docs/evals/visual-corpus.md`. The comparison is
+  `SPEC-0117`'s and is recorded as `not run`, with zero paid draws and no run
+  directory; `SPEC-0077`'s declared human review is the evidence for this cycle.
+
 ### Removed
 
 - `agentworks-harness` leaves the catalog (SPEC-0115, issue #30). The skill, its

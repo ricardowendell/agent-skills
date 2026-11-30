@@ -54,12 +54,18 @@ moved that same entry, no other). Re-measured 2026-11-15 at `repoSha d282fbe`, f
 its four cases and their published measurements are withdrawn from this table
 and remain in git history.
 
-Not in the table and not in those totals: `TASK-58` (visual change planning,
-`SPEC-0036`) and `TASK-60` (experience review, `SPEC-0038`) have no case, no
-fixture and no run dir. They are accepted on **declared human review** — a person
-reads the diff or the preview — and no harness separated them
+Not in the table and not in those totals: `experience-review` (`SPEC-0038`,
+`TASK-60`) ships as a skill but has **no eval case, no staged fixture and no run
+dir**, and `TASK-58` (visual change planning, `SPEC-0036`) has no skill yet. Both
+are accepted on **declared human review** — a person reads the diff or the
+preview — and no harness separated them
 ([`SPEC-0077`](../specs/active/SPEC-0077-no-visual-oracle-and-the-claim-says-so.md)).
-A visual oracle is a future item with its own budget, not a coverage cell. The
+Their shared fixture catalogue and the A/B/C protocol are in
+[`visual-corpus.md`](visual-corpus.md); the comparison is `SPEC-0117`'s and is
+recorded as `not run` — zero paid draws, because no authorised preview was
+supplied. A review run is **partial coverage by rule** and never an approval, and
+no measured visual pass rate is claimed. A visual oracle is a future item with its own budget, not a
+coverage cell. The
 four contract A/B cells (SPEC-0085) are also outside the table: they stage the
 official `datacontract-skills` from the gitignored mirror, not a checkout skill,
 and are recorded in the section below.
