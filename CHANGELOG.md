@@ -7,6 +7,29 @@ project uses [Semantic Versioning](https://semver.org/). The artifact is the set
 of skills plus the evidence that backs them, so a version is a claim: which
 skills, which cases, and which published measurements.
 
+## [Unreleased]
+
+### Removed
+
+- `agentworks-harness` leaves the catalog (SPEC-0115, issue #30). The skill, its
+  seven references, its check script, its seven templates and its four eval
+  cases are deleted; its published measurements are withdrawn from
+  `docs/evals/coverage.md` and stay in git history. No replacement is added and
+  nothing is deleted from your machine.
+  A **symlinked install** leaves the link dangling once `git pull` removes the
+  source directory — `~/.claude/skills/agentworks-harness`, and the same name
+  under `~/.codex/skills` and `~/.config/opencode/skills`. A **copied install**
+  keeps the old directory with its old contents. To clean either up, run:
+
+  ```sh
+  rm -rf ~/.claude/skills/agentworks-harness \
+         ~/.codex/skills/agentworks-harness \
+         ~/.config/opencode/skills/agentworks-harness
+  ```
+
+  If you copied the tree into `~/.agents/skills` rather than cloning there, also
+  remove `~/.agents/skills/agentworks-harness`.
+
 ## [0.10.1] — 2026-11-30
 
 ### Added
