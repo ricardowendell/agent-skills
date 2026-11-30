@@ -1,7 +1,7 @@
 ---
 id: SPEC-0119
 title: The Rust corpus tests resistance, not reporting
-status: draft
+status: ready
 priority: P1
 task: TASK-144
 milestone: V0.13.0
@@ -14,7 +14,8 @@ source_docs:
   - docs/specs/active/SPEC-0118-rust-luminary-measurement.md
 related_decisions: []
 depends_on: []
-blocks: []
+blocks:
+  - SPEC-0036-visual-change-planning
 files:
   - evals/rust-luminary/cases.md
   - evals/rust-luminary/fixtures/1/src/lib.rs

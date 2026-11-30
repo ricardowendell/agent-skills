@@ -16,7 +16,8 @@ source_docs:
   - docs/specs/SPEC-0034-iterative-corpus.md
   - docs/roadmap.md
 related_decisions: []
-depends_on: []
+depends_on:
+  - SPEC-0119-corpus-tests-resistance
 blocks:
   - SPEC-0103-loaded-documents-carry-decisions
 files:
