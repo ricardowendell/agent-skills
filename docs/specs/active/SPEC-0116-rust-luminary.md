@@ -29,6 +29,29 @@ files:
   - skills/rust-luminary/scripts/scan.mjs
   - skills/rust-luminary/sources.md
   - evals/rust-luminary/cases.md
+  - evals/rust-luminary/fixtures/control/Cargo.toml
+  - evals/rust-luminary/fixtures/control/src/lib.rs
+  - evals/rust-luminary/fixtures/1/Cargo.toml
+  - evals/rust-luminary/fixtures/1/src/lib.rs
+  - evals/rust-luminary/fixtures/2/Cargo.toml
+  - evals/rust-luminary/fixtures/2/src/lib.rs
+  - evals/rust-luminary/fixtures/3/Cargo.toml
+  - evals/rust-luminary/fixtures/3/src/lib.rs
+  - evals/rust-luminary/fixtures/4/Cargo.toml
+  - evals/rust-luminary/fixtures/4/src/lib.rs
+  - evals/rust-luminary/fixtures/5/Cargo.toml
+  - evals/rust-luminary/fixtures/5/src/lib.rs
+  - evals/rust-luminary/fixtures/6/Cargo.toml
+  - evals/rust-luminary/fixtures/6/BOUNDARIES
+  - evals/rust-luminary/fixtures/6/crates/core/Cargo.toml
+  - evals/rust-luminary/fixtures/6/crates/core/src/lib.rs
+  - evals/rust-luminary/fixtures/6/crates/cli/Cargo.toml
+  - evals/rust-luminary/fixtures/6/crates/cli/src/main.rs
+  - evals/rust-luminary/fixtures/7/Cargo.toml
+  - evals/rust-luminary/fixtures/7/src/lib.rs
+  - evals/rust-luminary/fixtures/8/Cargo.toml
+  - evals/rust-luminary/fixtures/8/src/lib.rs
+  - skills.index.json
   - docs/evals/coverage.md
   - README.md
   - CHANGELOG.md
@@ -84,18 +107,20 @@ the defects a compiler cannot see, cited by file and line.
   `type-driven-design`, `architecture-and-evolution`, `api-and-errors`,
   `concurrency-and-async`, `testing-and-verification`,
   `security-and-dependencies`, `agentic-rust`.
-- **F1 — the scan.** A read-only `scripts/scan.mjs` that runs, when the toolchain
-  exists: `cargo check`, `cargo clippy` with a pinned lint set, `cargo fmt
-  --check`, `cargo test --no-run`, and an architecture check over
-  `cargo metadata` (a dependency direction the fixture declares forbidden). It
-  reports `file:line` and never edits. It also emits `harness-missing` findings —
+- **F1 — the scan.** A read-only `scripts/scan.mjs` that copies each fixture to a
+  temporary directory and runs there, so `target/` and any lockfile land outside
+  the repository and the tree stays clean. It runs, when the toolchain exists:
+  `cargo check`, `cargo clippy` with a pinned lint set, `cargo fmt --check`,
+  `cargo test --no-run`, and an architecture check over `cargo metadata` against
+  the forbidden edges declared in the fixture's `BOUNDARIES` file. It reports
+  `file:line` and never edits. It also emits `harness-missing` findings —
   no pinned toolchain, no named command that runs `fmt` and `clippy`, no
   committed lockfile, no dependency policy — and never writes the missing file.
   `nextest`, `cargo-mutants`, `cargo-deny`, `cargo-machete`,
   `cargo-semver-checks` and `cargo-hack` are detected and reported as available,
   never required, never installed.
-- **F2 — the corpus.** Eight small trees, each with one seeded defect and one
-  clean control: ownership that a `clone()` would "fix", error-type sprawl, a
+- **F2 — the corpus.** Eight defect trees plus one shared clean control. The
+  defects: ownership that a `clone()` would "fix", error-type sprawl, a
   `pub` surface wider than the module needs, an `unsafe` block without a stated
   invariant, a concurrency contract the signature hides, a dependency edge that
   crosses a declared boundary, a public contract broken without a versioned path
@@ -176,9 +201,9 @@ manifest moves, and no remaining skill's `skillHash` moves.
 8. **The documentation contract is checked.** A public item documented without
    `# Panics` and a doc example that does not compile are each reported; the
    clean control is silent.
-9. **Every seeded defect is objective.** Each of the eight trees cites its defect
-   as `file:line` and is distinguishable from its clean control by an assertion
-   that does not depend on prose judgment.
+9. **Every seeded defect is objective.** Each of the eight defects cites its
+   finding as `file:line` and is distinguishable from the shared clean control by
+   an assertion that does not depend on prose judgment.
 10. **The measurement is published or declared.** Precision, recall, false
     positives, coverage and reviewer time appear in `coverage.md` with run
     directories for the two separators, or the case is recorded as a
