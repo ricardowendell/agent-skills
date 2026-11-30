@@ -15,8 +15,7 @@ source_docs:
   - docs/milestones/V0.15.0.md
 related_decisions: []
 depends_on: []
-blocks:
-  - SPEC-0036-visual-change-planning
+blocks: []
 files:
   - skills/rust-luminary/SKILL.md
   - skills/rust-luminary/references/idiomatic-rust.md
@@ -219,6 +218,40 @@ manifest moves, and no remaining skill's `skillHash` moves.
     the pattern only.
 12. **Nothing else moves.** No harness file, gate, policy, sensor, manifest or
     other skill changes; `docs/pipeline.md` is untouched.
+
+## Results
+
+Implemented in `d1821de`, reviewed APPROVE and verified at the same head, merged
+as `f79d292`. Thirty-nine files, all inside `files:`.
+
+- `skills/rust-luminary/SKILL.md` opens with five principles and routes eight
+  references by layer; `scripts/scan.mjs` copies each target to a temp directory
+  and runs cargo there, so nothing is written under the tree it inspects.
+- The corpus is eight defect trees plus a shared clean control, ten staged cases,
+  two of them routing. Fixtures 2, 3, 5 and 7 are judgment defects with no lint
+  signal and the corpus says so; fixtures 1, 4, 6 and 8 carry a deterministic
+  finding the scan emits as `file:line`.
+- The catalog states 18 skills, the index holds 18 ids matching 18 directories,
+  and `coverage.md` totals moved to `127 / 37 / 2` from `eval.mjs list`, not by
+  arithmetic on the previous row.
+- The measurement is declared, not run: no draw, no run directory, and the README
+  says `draft; unmeasured`.
+
+Four review cycles found what one would not have:
+
+1. the interactive-flag filter was `/\b(-i|--interactive)\b/`, dead because `\b`
+   never holds before a hyphen, so an interactive-only clippy read as a named L1
+   command — and no fixture staged the case. `fixtures/3/justfile` now does, and
+   the old and new filters disagree on the same tree;
+2. a symlinked target root made cargo report a real path the header could not
+   subtract, printing `../../../../private/…`; `realpathSync` on both sides
+   fixed it, and copying a symlinked root no longer fails with `EEXIST`;
+3. case 7's location assert accepted any line number, then `:30` as `:3`; it now
+   requires `src/lib.rs:3` and `src/lib.rs:9` at a digit boundary.
+
+What is not demonstrated: routing, layering and the reply-level reporting of the
+judgment defects are staged, not observed. A paid draw is the only thing that
+would turn the corpus into evidence, and it was not authorized.
 
 ## Open Questions
 

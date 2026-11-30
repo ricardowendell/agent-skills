@@ -1,9 +1,10 @@
 ---
 id: TASK-141
 title: 'skill: a Rust Luminary that judges Rust code from evidence'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-30T18:40:00Z'
+updated_date: '2026-11-30T21:06:00Z'
 labels:
   - skills
 dependencies: []
