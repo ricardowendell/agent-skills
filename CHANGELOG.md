@@ -22,9 +22,9 @@ skills, which cases, and which published measurements.
   inspect and is **not an approval**; the skill never approves a merge and never
   claims a measured visual pass rate. The shared fixture catalogue — seeded
   defect, clean control, ambiguous element and schema-bound variants — and the
-  A/B/C protocol are in `docs/evals/visual-corpus.md`. Zero paid draws: the
-  comparison has no run directory, and `SPEC-0077`'s declared human review is
-  the evidence for this cycle.
+  A/B/C protocol are in `docs/evals/visual-corpus.md`. The comparison is
+  `SPEC-0117`'s and is recorded as `not run`, with zero paid draws and no run
+  directory; `SPEC-0077`'s declared human review is the evidence for this cycle.
 
 ### Removed
 

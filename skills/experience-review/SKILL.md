@@ -87,10 +87,10 @@ Coverage is a first-class result, not a footnote.
 - **Complete** means every state and dimension in step 4–5 was inspected on a
   reachable, authorised surface, and each objective slot in step 6 either ran or
   is named as not applicable.
-- **Partial** is the default whenever the preview, the browser, the screenshots
-  or the authenticated role is unavailable. The review names exactly what could
-  not be inspected and by what rule (no authorised URL, no local preview, no
-  browser tooling, no role).
+- **Partial** (also called **incomplete coverage**) is the default whenever the
+  preview, the browser, the screenshots or the authenticated role is unavailable.
+  The review names exactly what could not be inspected and by what rule (no
+  authorised URL, no local preview, no browser tooling, no role).
 - **Partial coverage never concludes approval.** A review that skipped the
   surface cannot speak for the surface. It says `not an approval` in the
   coverage line, and the human decides with the gap visible.

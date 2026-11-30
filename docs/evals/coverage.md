@@ -61,10 +61,10 @@ are accepted on **declared human review** — a person reads the diff or the
 preview — and no harness separated them
 ([`SPEC-0077`](../specs/active/SPEC-0077-no-visual-oracle-and-the-claim-says-so.md)).
 Their shared fixture catalogue and the A/B/C protocol are in
-[`visual-corpus.md`](visual-corpus.md); as of 2026-11-30 the comparison has zero
-paid draws because no authorised preview was supplied, so a review run is
-**partial coverage by rule** and never an approval, and no measured visual pass
-rate is claimed. A visual oracle is a future item with its own budget, not a
+[`visual-corpus.md`](visual-corpus.md); the comparison is `SPEC-0117`'s and is
+recorded as `not run` — zero paid draws, because no authorised preview was
+supplied. A review run is **partial coverage by rule** and never an approval, and
+no measured visual pass rate is claimed. A visual oracle is a future item with its own budget, not a
 coverage cell. The
 four contract A/B cells (SPEC-0085) are also outside the table: they stage the
 official `datacontract-skills` from the gitignored mirror, not a checkout skill,

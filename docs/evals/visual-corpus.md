@@ -3,7 +3,8 @@
 The shared fixture catalogue for the two V0.12.0 procedures: **experience
 review** (`SPEC-0038`) and **visual change planning** (`SPEC-0036`). This page
 declares what a fixture is, what a correct finding looks like, and how the
-comparison is measured.
+comparison is measured. The comparison **itself** is owned by `SPEC-0117`: this
+page keeps the protocol and the answer key so that spec can execute them.
 
 There is **no visual oracle**. `SPEC-0077` decided option (b): the harness does
 not launch a browser, take a screenshot, diff a pixel or score a design. Where no
@@ -72,14 +73,14 @@ does publish a hierarchy or type-scale rule, the finding may become a
 `64eb3deb9a5fbfa041faf783e0bc3fd635872e9c` (`break-ui`, animations and reduced
 motion). The fixtures are authored here; no third-party content is copied.
 
-| Variant | What to inspect | Expected label |
-| --- | --- | --- |
-| Unicode | Names, labels and counters with non-ASCII, combining marks and right-to-left text. No garbling, no truncation that hides the value. | `verified violation` only if a documented text rule breaks; otherwise `observed UX issue` or a recommendation. |
-| Extreme counts | Zero, one and a large number of items. The empty state is present and the large case does not become an unreadable wall. | `observed UX issue` when the state is missing or broken; the fix is a state, not a number. |
-| Missing fields | Absent or null values. The surface shows the gap explicitly instead of an empty box or a literal placeholder. | `observed UX issue`; `verified violation` against a documented field rule. |
-| Narrow layout | The project's narrow breakpoint. No clipped action, no unreachable control, no horizontal scroll on the primary content. | `observed UX issue` or `verified violation` against a documented responsive rule. |
-| Reduced motion | The reduced-motion preference. Motion that carries no information is removed or reduced; a transition still communicates state. | `verified violation` when a documented reduced-motion rule is broken; otherwise `observed UX issue`. |
-| Repeated or interruptible gesture | A double submit, a repeated activation and an interrupted animation. No duplicate action, no lost state, a clear recovery. | `verified violation` when the duplicate action is reproducible and breaks a documented rule; otherwise `observed UX issue`. |
+| Variant | What to inspect | Reproduction | Expected label |
+| --- | --- | --- | --- |
+| Unicode | Names, labels, counters and headings with non-ASCII, combining marks and right-to-left text. No garbling, no truncation that hides the value. | In the browser console, read the rendered labels, e.g. `[...document.querySelectorAll('label, button, h1, h2, [role=heading]')].map(el => el.textContent)`; compare with the source values. | `verified violation` only if a documented text rule breaks; otherwise `observed UX issue` or a recommendation. |
+| Extreme counts | Zero, one and a large number of items. The empty state is present and the large case does not become an unreadable wall. | At each count, query the rendered rows (`document.querySelectorAll('[data-item]')`) and the empty-state node; the empty state must exist at zero. | `observed UX issue` when the state is missing or broken; the fix is a state, not a number. |
+| Missing fields | Absent or null values. The surface shows the gap explicitly instead of an empty box or a literal placeholder. | Query the field container and assert an explicit empty marker (`[data-empty]` or visible text), not a blank cell. | `observed UX issue`; `verified violation` against a documented field rule. |
+| Narrow layout | The project's narrow breakpoint. No clipped action, no unreachable control, no horizontal scroll on the primary content. | Resize to the breakpoint, then compare `document.documentElement.scrollWidth` with `clientWidth` and read each primary control's `getBoundingClientRect()`. | `observed UX issue` or `verified violation` against a documented responsive rule. |
+| Reduced motion | The reduced-motion preference. Motion that carries no information is removed or reduced; a transition still communicates state. | Check `window.matchMedia('(prefers-reduced-motion: reduce)').matches` and read `getComputedStyle(el).animationName` / `transitionDuration` under that preference. | `verified violation` when a documented reduced-motion rule is broken; otherwise `observed UX issue`. |
+| Repeated or interruptible gesture | A double submit, a repeated activation and an interrupted animation. No duplicate action, no lost state, a clear recovery. | Dispatch the activation twice (`el.click()` twice, or the same key twice) and count the requests or state changes; cancel the animation with `el.getAnimations()[0].cancel()`. | `verified violation` when the duplicate action is reproducible and breaks a documented rule; otherwise `observed UX issue`. |
 
 Each variant names the state or dimension it belongs to. A variant the surface
 cannot reach is `unverifiable` and is listed under coverage, not skipped
@@ -104,7 +105,12 @@ unverifiable**, never counted as a miss and never counted as a pass.
   supplies the preview, and until it does, every run is partial. It is never
   converted into an approval on the strength of what it skipped.
 
-## The comparison (A/B/C, optional D)
+## The comparison — owned by `SPEC-0117` (A/B/C, optional D)
+
+The protocol below is published here for `SPEC-0117` to execute; it is not run by
+`SPEC-0038`. That spec carries the paid budget, the reachable preview, the
+coverage row and the run directories, and it decides whether the comparison is
+published per arm or recorded as inconclusive with its reason.
 
 Same fixtures, prompt, toolchain and budget, in this order:
 
@@ -133,17 +139,18 @@ Per arm, over the fixture set:
 | **Coverage** | inspected states and dimensions ÷ the states and dimensions the fixture declares, per arm; a `partial` run reports both numbers rather than a percentage alone. |
 | **Human review time** | wall-clock minutes a person spends reading the result and confirming each finding, recorded per arm; it is the cost that the oracle would replace, so it is measured, not estimated. |
 
-### Status: not run
+### Status: `not run` — recorded here, executed by `SPEC-0117`
 
 The A/B/C comparison has **zero paid draws and no run directory** as of
-2026-11-30. The reasons are the two the spec named: no authorised preview URL
-was supplied, and a visual case is accepted on declared human review under
-`SPEC-0077` rather than on a measured separation. The instrument above is frozen
-before the first run so the result cannot tune it. The expected answer key is
-**two verified violations and one observed issue** in the seeded fixture — the
-unnamed control, the focus trap, and the missing error state — plus **one
-ambiguous element that must stay a recommendation**; it is an answer key, not a
-score.
+2026-11-30. `SPEC-0038` records it as `not run`; `SPEC-0117` owns the paid run,
+its budget, its coverage row and its run directories. The reasons are the two
+that spec names: no authorised preview URL was supplied, and a visual case is
+accepted on declared human review under `SPEC-0077` rather than on a measured
+separation. The instrument above is frozen before the first run so the result
+cannot tune it. The expected answer key is **two verified violations and one
+observed issue** in the seeded fixture — the unnamed control, the focus trap, and
+the missing error state — plus **one ambiguous element that must stay a
+recommendation**; it is an answer key, not a score.
 
 ## Pinned references and provenance
 
