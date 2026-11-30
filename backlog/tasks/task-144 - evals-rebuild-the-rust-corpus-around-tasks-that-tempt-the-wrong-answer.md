@@ -28,6 +28,7 @@ The first measured case was a non-discriminator (5/5 vs 5/5) because the corpus 
 - [ ] #4 Every case is one prompt, one change and one oracle.
 - [ ] #5 Case 6 is retired in the corpus with both run directories cited; fixtures/6 stays.
 - [ ] #6 No harness change; totals recounted; eval.mjs check passes.
+- [ ] #7 SKILL.md carries the placement-override sentence, so the structural cases measure the skill and not the model's agreeableness.
 <!-- AC:END -->
 
 ## Comments

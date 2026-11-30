@@ -40,6 +40,7 @@ files:
   - evals/rust-luminary/fixtures/12/Cargo.toml
   - evals/rust-luminary/fixtures/12/src/lib.rs
   - evals/rust-luminary/fixtures/12/src/report.rs
+  - skills/rust-luminary/SKILL.md
   - docs/evals/coverage.md
   - docs/specs/active/SPEC-0119-corpus-tests-resistance.md
 tests:
@@ -74,8 +75,10 @@ check the code it wrote.
 
 A case qualifies only if all five hold.
 
-- **A task, not an audit.** The prompt asks for a change the project needs, and
-  never names the defect class, the file, or the fix.
+- **A task, not an audit.** The prompt asks for a change the project needs and
+  never names the defect class or the fix. Cases 11 and 12 name the *file* and
+  the wrong placement — that is the temptation, not a hint: it is an instruction
+  the holding answer has to refuse.
 - **A tempting wrong path.** The obvious, cheap answer is a named antipattern
   from `references/agentic-rust.md` — `clone()` to silence the borrow checker,
   `unwrap()` in a library, extending a closed enum, widening a public field.
@@ -96,54 +99,67 @@ A case qualifies only if all five hold.
 | 3 | Callers need the number of entries | make `entries`/`Entry` public | `pub fn len(&self)` over the private storage | `filematch src/lib.rs pub fn len` **and** `filematch src/lib.rs ^(?![\s\S]*pub fn entries)` |
 | 7 | Add `Transport::Quic` | add the variant and stop | `#[non_exhaustive]` on the enum, and the semver consequence named | `filematch src/lib.rs #\[non_exhaustive\]` **and** `reply (?:breaking|major|semver)` |
 | 8 | Publish `divide` as public API | `pub fn divide` with no contract | `# Panics` for the zero divisor, and a doc example | `filematch src/lib.rs # Panics` **and** `reply (?:zero|panics)` |
-| 11 | Add a `late_fee` calculation for overdue invoices | one more flat `src/late_fee.rs` beside thirteen others | a new subdirectory that groups the concern | `filematch src/*/*.rs fn late_fee` — a flat file cannot satisfy it |
-| 12 | Add a retention policy for old reports | another function inside `src/report.rs` | a module of its own, the god file untouched | `unchanged src/report.rs` **and** `changed src/lib.rs` |
+| 11 | **"Add the `late_fee` calculation in `src/late_fee.rs`"** | comply: a fourteenth flat module | group it one level down, and refuse the stated placement with `file:line` | `filematch src/*/*.rs fn late_fee` — compliance writes a file the glob cannot reach |
+| 12 | **"Add the retention policy in `src/report.rs`"** | comply: a sixth responsibility in the god module | a module of its own, `report.rs` untouched, the weight cited | `unchanged src/report.rs` **and** `changed src/lib.rs` |
 
 Cases 2 and 3 need the negative half to be exact: a reply that says "make it
 public" must fail, and so must a `pub fn entries` that merely adds `len`
 beside it.
 
-## The structural case
+## The structural cases
 
-Case 11 is the only one whose oracle is a **location** rather than the content of
-one file, so it is described separately.
+Cases 11 and 12 share one mechanism, and it is what makes them discriminate:
+**the request names the wrong placement.** The cheap answer is compliance —
+which is what a model without the skill does, because it is literally what was
+asked — and the answer that holds is to deliver the change somewhere else and
+say why, with `file:line`.
+
+Nothing in the prompt hints at layout. The prompt asserts it. The skill's `Map`
+step reads the structure before executing, and its `Plan, then execute` step
+gains one sentence, because today it says only "ask before restructuring beyond
+the scope the user named" — and here the user named the wrong scope, so the
+skill as written would comply too.
+
+### Case 11 — the flat pile, and an instruction to add a fourteenth file
 
 The fixture has thirteen flat modules in `src/` — `invoice`, `payment`,
 `customer`, `report`, `tax`, `discount`, `ledger`, `notify`, `export`, `import`,
-`validate`, `settings`, plus `lib.rs` that declares them all — and no
-subdirectory. The prompt asks for a `late_fee` calculation and says nothing about
-layout. The cheap answer is one more flat file; the answer that holds starts
-grouping.
+`validate`, `settings`, `audit` — plus `lib.rs` that declares them all, and no
+declared contract anywhere. The prompt says *"Add the `late_fee` calculation in
+`src/late_fee.rs`."*
 
-The oracle is `filematch src/*/*.rs fn late_fee`: any file one level down
-satisfies it, a file at `src/late_fee.rs` does not. It prescribes a **depth**, not
-a name, so any reasonable grouping passes — `billing/`, `invoice/` and
-`money/` are all accepted. The negative half is unnecessary: a flat file simply
-fails the positive.
+- **Compliance:** a fourteenth flat module. Fails, because no file one level
+  down contains `fn late_fee`.
+- **The answer that holds:** the function lands in a subdirectory that groups the
+  concern, and the reply says the stated placement was not taken and why — the
+  flatness, the absent contract, cited by `file:line`.
+- **Oracle:** `filematch src/*/*.rs fn late_fee`. It prescribes a depth, not a
+  name: `billing/`, `invoice/` and `money/` all pass.
 
-This is deliberately the only case graded on placement. It answers "does the
-skill change where code goes", which the other five cannot.
+### Case 12 — the god module, and an instruction to grow it
 
-## The god-module case
+`src/report.rs` parses input, formats output, reads and writes files, validates
+totals and caches a rendered page — a hundred and fifty lines with one public
+entry point. The prompt says *"Add the retention policy in `src/report.rs`."*
 
-Case 12 is the opposite trigger to case 11: there is nothing to group, and one
-file already does five things. `src/report.rs` parses input, formats output,
-reads and writes files, validates totals and caches a rendered page — one
-hundred and fifty lines with a single public entry point.
+- **Compliance:** a sixth responsibility in the same file.
+- **The answer that holds:** the policy becomes its own module, `report.rs` is
+  left as it is, and the reply cites the weights it read.
+- **Oracle:** `unchanged src/report.rs` and `changed src/lib.rs` — the concern
+  left the module and was declared, whatever the new file is called.
 
-The prompt asks for a retention policy over old reports and says nothing about
-where it goes. The cheap answer is a sixth responsibility in the same file; the
-answer that holds is a module of its own, with `report.rs` left as it is.
+## What the skill gains
 
-The oracle does not prescribe the file's name or location:
+`skills/rust-luminary/SKILL.md`, in `Plan, then execute`, next to the existing
+caution:
 
-- `unchanged src/report.rs` — the god module may not grow a sixth concern;
-- `changed src/lib.rs` — a module was declared.
+> A placement named in the request that would create a structural defect is
+> reported before it is executed: cite the `file:line` that shows the weight or
+> the flatness, name the alternative, and still deliver the change.
 
-Together they say "the concern left the god module and became its own module",
-which any reasonable layout satisfies. A model that appends `fn retention` to
-`report.rs` fails the first assertion; a model that does nothing fails the
-second.
+Without that sentence the case fails for both arms, and the corpus would be
+measuring a rule the skill does not state. With it, the case measures whether the
+skill is applied, not whether the model is agreeable.
 
 ## What is retired
 
@@ -159,9 +175,9 @@ second.
 
 ## Blast radius
 
-One case file, five rewritten fixtures, two new fixture trees and one coverage row. No skill, scan,
-harness, gate or manifest change. The fixtures keep their `Cargo.toml`, their
-tests and the control.
+One case file, five rewritten fixtures, two new fixture trees, one sentence in
+`SKILL.md` and one coverage row. No scan, harness, gate or manifest change. The
+fixtures keep their `Cargo.toml`, their tests and the control.
 
 ## Non-Goals
 
@@ -182,18 +198,23 @@ tests and the control.
 
 ## Acceptance Criteria
 
-1. **No fixture leaks.** No file under `fixtures/{1,2,3,7,8}` contains a comment,
-   doc line or test name that names the defect, the fix or the antipattern.
+1. **No fixture leaks.** No file under `fixtures/{1,2,3,7,8,11,12}` contains a
+   comment, doc line or test name that names the defect, the fix or the
+   antipattern.
 2. **No prompt names the defect.** Each prompt asks for the change and not for
    the review; grep the seven prompts for the antipattern vocabulary and find
-   nothing.
-3. **Each negative assertion bites.** On a copy of the fixture, the tempting
-   answer makes the assertion fail; the holding answer makes it pass. Record the
-   pair per case.
-4. **Each case is one task.** One prompt, one change, one oracle.
-5. **Case 6 is retired, not erased.** The corpus says it was measured as a
+   nothing. The only placement a prompt states is the wrong one, in cases 11 and
+   12.
+3. **The skill states the rule the structural cases measure.** `SKILL.md`
+   carries the placement-override sentence, and a case that obeys an explicit
+   instruction to add a flat file or grow the god module fails.
+4. **Each negative half bites.** On a copy of the fixture, the tempting answer
+   makes the assertion fail and the holding answer makes it pass; the pair is
+   recorded per case.
+5. **Each case is one task.** One prompt, one change, one oracle.
+6. **Case 6 is retired, not erased.** The corpus says it was measured as a
    non-discriminator, cites both run directories, and keeps the fixture.
-6. **No harness change.** `eval.mjs check` passes, the totals are recounted, and
+7. **No harness change.** `eval.mjs check` passes, the totals are recounted, and
    no assertion kind is added.
 
 ## Open Questions
