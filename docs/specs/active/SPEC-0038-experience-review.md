@@ -16,7 +16,8 @@ source_docs:
   - docs/specs/SPEC-0034-iterative-corpus.md
   - docs/roadmap.md
 related_decisions: []
-depends_on: []
+depends_on:
+  - SPEC-0115-retire-agentworks-harness
 blocks:
   - SPEC-0036-visual-change-planning
   - SPEC-0103-loaded-documents-carry-decisions
@@ -55,6 +56,11 @@ option (b), no visual assertion path, and the release says so. `V0.12.0` claims
 **declared human review** where no oracle exists and never a measured visual pass
 rate. That decision is what makes this spec dispatchable, not a browser subsystem
 this repository does not have.
+
+**Ordered after `SPEC-0115` (2026-11-30).** Both edit `CHANGELOG.md` and
+`docs/evals/coverage.md`, so the catalog retirement lands first. The dependency
+is a file order, not a content dependency, and it is removed when `SPEC-0115` is
+implemented — the same cleanup `SPEC-0103` did for `SPEC-0102`.
 
 ## User Outcome
 

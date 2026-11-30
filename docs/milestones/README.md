@@ -26,7 +26,7 @@ commit**; a tag alone advances nothing.
 | --- | --- | --- | --- | --- |
 | [`V0.10.0.md`](V0.10.0.md) | `0.10.0` | #27, #26, #28 (conditional), #29 | `prose`, `evals`, `release` | A rewrite is checked by an obligation oracle; controlled language is adopted only on measured cost |
 | [`V0.11.0.md`](V0.11.0.md) | `0.11.0` | #24 | `learning`, `evals`, `release` | A correction becomes one cited proposal for an existing target (absorbed by `0.10.0`) |
-| [`V0.12.0.md`](V0.12.0.md) | `0.12.0` | #10, #8 | `design`, `evals`, `release` | A visual change is planned and an experience reviewed from reproducible evidence, with declared human review |
+| [`V0.12.0.md`](V0.12.0.md) | `0.12.0` | #10, #8, #30 | `design`, `evals`, `release` | A visual change is planned and an experience reviewed from reproducible evidence, with declared human review |
 | [`V0.13.0.md`](V0.13.0.md) | `0.13.0` | #9, #25 | `design`, `evals`, `release` | Framing and executable divergence are adopted only if they beat the existing composition |
 | [`V0.14.0.md`](V0.14.0.md) | — (tasks, no issues) | `TASK-133`, `TASK-132` | `pipeline`, `evals`, `release` | The bootstrap carries only what was decided, and every gate and required step justifies its cost or is narrowed |
 
@@ -38,6 +38,11 @@ triggers are recorded on the issues and in [`docs/roadmap.md`](../roadmap.md).
 learning claim shipped there and the horizon has no release of its own. The
 recorded-answer replay followed as `0.10.1`, and the active horizon is now
 `V0.12.0`.
+
+`0.12.0` also carries `#30` as release housekeeping (`SPEC-0115`, capability
+`release`). The retirement of `agentworks-harness` is a catalog subtraction, so
+the manifest's outcome and its exit evidence stay as they are and
+`V0.12.0.md` is not edited.
 
 Two specs left the active queue on 2026-11-30: `SPEC-0095` is retired
 (`TASK-116` is `Won't Do`) and `SPEC-0040` is parked as a draft (`TASK-63` stays
