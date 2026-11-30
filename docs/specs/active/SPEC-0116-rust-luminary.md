@@ -1,10 +1,10 @@
 ---
 id: SPEC-0116
 title: A Rust Luminary judges Rust code from evidence
-status: draft
+status: ready
 priority: P2
 task: TASK-141
-milestone: V0.15.0
+milestone: V0.13.0
 capabilities: [languages, evals]
 created_at: 2026-11-30
 updated_at: 2026-11-30
@@ -15,7 +15,8 @@ source_docs:
   - docs/milestones/V0.15.0.md
 related_decisions: []
 depends_on: []
-blocks: []
+blocks:
+  - SPEC-0036-visual-change-planning
 files:
   - skills/rust-luminary/SKILL.md
   - skills/rust-luminary/references/idiomatic-rust.md
@@ -65,9 +66,12 @@ tests:
 
 # SPEC-0116: A Rust Luminary judges Rust code from evidence
 
-> **Draft until `V0.15.0` is active.** The horizon declares the `languages`
-> capability this spec needs; activation is a human commit in
-> `docs/pipeline.md`. Nothing here is dispatched before that.
+> **Regroomed 2026-11-30 for `V0.13.0`.** The horizon declares the `languages`
+> capability this spec needs; it was first written as `V0.15.0` and swapped with
+> the design horizon, which waits on `V0.12.0`'s evidence. `SPEC-0036` declares
+> `depends_on: SPEC-0116` because both edit `CHANGELOG.md` and
+> `docs/evals/coverage.md`: that is a file order, not a content dependency, and
+> it is removed when this spec lands.
 
 ## Purpose
 

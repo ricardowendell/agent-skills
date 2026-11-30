@@ -27,9 +27,9 @@ commit**; a tag alone advances nothing.
 | [`V0.10.0.md`](V0.10.0.md) | `0.10.0` | #27, #26, #28 (conditional), #29 | `prose`, `evals`, `release` | A rewrite is checked by an obligation oracle; controlled language is adopted only on measured cost |
 | [`V0.11.0.md`](V0.11.0.md) | `0.11.0` | #24 | `learning`, `evals`, `release` | A correction becomes one cited proposal for an existing target (absorbed by `0.10.0`) |
 | [`V0.12.0.md`](V0.12.0.md) | `0.12.0` | #10, #8, #30 | `design`, `evals`, `release` | A visual change is planned and an experience reviewed from reproducible evidence, with declared human review |
-| [`V0.13.0.md`](V0.13.0.md) | `0.13.0` | #9, #25 | `design`, `evals`, `release` | Framing and executable divergence are adopted only if they beat the existing composition |
+| [`V0.13.0.md`](V0.13.0.md) | `0.13.0` | #34 | `languages`, `evals`, `release` | A language skill judges its language from evidence, and the catalog classifies it |
 | [`V0.14.0.md`](V0.14.0.md) | — (tasks, no issues) | `TASK-133`, `TASK-132` | `pipeline`, `evals`, `release` | The bootstrap carries only what was decided, and every gate and required step justifies its cost or is narrowed |
-| [`V0.15.0.md`](V0.15.0.md) | — (#34) | #34 | `languages`, `evals`, `release` | A language skill judges its language from evidence, and the catalog classifies it |
+| [`V0.15.0.md`](V0.15.0.md) | `0.15.0` | #9, #25 | `design`, `evals`, `release` | Framing and executable divergence are adopted only if they beat the existing composition |
 
 Parked with no horizon: #20, #21 and #22. Each waits on a real consumer, and a
 manifest is a release claim; a horizon is written when the trigger fires. The

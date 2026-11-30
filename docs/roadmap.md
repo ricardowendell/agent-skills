@@ -53,8 +53,9 @@ makes one horizon active, and a ready spec for a later horizon is visible in
 | **V0.10.0** (released) | #27, #26, #28 conditional, #29 | an obligation oracle checks a prose rewrite; controlled language is adopted only on measured cost; a bounded decision contract is frozen before any model |
 | **V0.11.0** (absorbed by 0.10.0) | #24 | a correction becomes one cited proposal for an existing target, with no second store |
 | **V0.12.0** (active) | #10, #8 | a visual change is planned and an experience reviewed from reproducible evidence, under declared human review |
-| **V0.13.0** | #9, #25 | framing and executable divergence are adopted only if they beat the existing composition |
+| **V0.13.0** | #34 | a language skill judges its language from evidence, and the catalog classifies it |
 | **V0.14.0** | `TASK-133`, `TASK-132` | the bootstrap carries only what was decided, and every gate justifies its cost or is narrowed |
+| **V0.15.0** | #9, #25 | framing and executable divergence are adopted only if they beat the existing composition |
 
 **V0.10.0 progress:** #27 shipped — `SPEC-0108` implemented and verified (the
 oracle, the 25-fixture corpus and the measurement). #26 is measured and closed:
@@ -86,7 +87,7 @@ deterministic oracle #26 needs, and #28 is a vocabulary sensor that opens only i
 shipped in it, the recorded-answer replay followed as 0.10.1, and only the paid
 benchmark remains unauthorized. **V0.12.0 is the active horizon**: `SPEC-0038`
 and `SPEC-0036` are ready and ordered, and both wait on a named consumer and its
-browser tooling before dispatch. V0.13.0 waits on V0.12.0's evidence;
+browser tooling before dispatch. V0.15.0 waits on V0.12.0's evidence;
 `SPEC-0077` still says the harness does not measure a visual case. V0.14.0 is
 declared ahead of activation and hosts `SPEC-0103` (the loaded documents carry
 only what was decided) and `SPEC-0114` (the harness cost review), both from
@@ -110,7 +111,7 @@ scope and the external references. A spec is written at groom, from the task.
 | #6 | `TASK-56` | `SPEC-0034` (implemented) | the discriminating corpus for iterative work (the gate) |
 | #7 | `TASK-57` | `SPEC-0035` (implemented) | spike: a localized refinement path without a full spec |
 | #8 | `TASK-58` | `SPEC-0036` (ready, V0.12.0) | planning a visual change from element and design tokens |
-| #9 | `TASK-59` | `SPEC-0037` (draft, V0.13.0) | light solution framing before a template is chosen |
+| #9 | `TASK-59` | `SPEC-0037` (draft, V0.15.0) | light solution framing before a template is chosen |
 | #10 | `TASK-60` | `SPEC-0038` (ready, V0.12.0) | read-only experience review with evidence and limits |
 
 All five were `paused` on 2026-11-08. The re-decision of 2026-11-12 records the
@@ -121,7 +122,7 @@ the measured demand below, not on difficulty; **`SPEC-0040`** (recap mode, P2)
 stays `paused` as an increment behind the P1s.
 
 That pause was lifted on 2026-11-30 by the release horizons: `SPEC-0038` and
-`SPEC-0036` are `ready` for V0.12.0, and `SPEC-0037` is the V0.13.0 candidate.
+`SPEC-0036` are `ready` for V0.12.0, and `SPEC-0037` is the V0.15.0 candidate.
 The measured demand did not change; the horizon is a release claim that a human
 made, and `SPEC-0077`'s declared human review is what makes the two visual
 procedures dispatchable without a visual oracle.
