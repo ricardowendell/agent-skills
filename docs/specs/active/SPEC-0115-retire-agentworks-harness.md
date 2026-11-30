@@ -1,7 +1,7 @@
 ---
 id: SPEC-0115
 title: The catalog retires agentworks-harness
-status: ready
+status: implemented
 priority: high
 task: TASK-140
 milestone: V0.12.0
