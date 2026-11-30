@@ -132,6 +132,33 @@ DOM query that reproduces a finding.
 6. **No drift.** Every command in `tests:` passes, and `skills.index.json` names
    the new skill in the `verify` scope.
 
+## Results
+
+Implemented in `d3090c9`, reviewed APPROVE and verified at the same head, merged
+as `d7f879b`. Nine files, `+392/−8`, every one inside `files:`.
+
+- `skills/experience-review/SKILL.md` makes partial coverage operational: the
+  declaration comes before any finding, the output carries `COVERAGE:`,
+  `NOT AN APPROVAL:` and `NOT INSPECTED:`, and `VERDICT: APPROVE` is forbidden.
+- `skills.index.json` names the skill in `verify`; the index states 17 and holds
+  17 ids with no missing or extra entry. `README.md` carries one row in the
+  existing shape; `commands/` and `claude/commands/` each carry the stub the row
+  advertises.
+- `docs/evals/visual-corpus.md` publishes the seeded defect, the clean control,
+  the ambiguous element and the schema-bound variants with their reproducing
+  queries, and records the comparison as `not run` with its reasons.
+- `docs/evals/coverage.md` totals stay `117 / 35 / 2`; the skill is named outside
+  the table, with no case, fixture or run directory claimed.
+
+Three contract defects were found and fixed during the cycle, not after: a
+`references/evals*` path is refused by the validator, `README.md` and
+`skills.index.json` were undeclared so the id could not be published, and the
+command stubs the README advertises were missing from `files:`.
+
+The measurement — precision, recall, false positives, coverage and human review
+time — is `SPEC-0117`, deliberately not run here. This spec claims a procedure,
+not an improvement.
+
 ## Open Questions
 
 - **What is the independent oracle for a UX finding?** A DOM assertion (accessible

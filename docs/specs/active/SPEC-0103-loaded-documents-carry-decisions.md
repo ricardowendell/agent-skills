@@ -15,7 +15,6 @@ source_docs:
   - docs/milestones/V0.14.0.md
 related_decisions: []
 depends_on:
-  - SPEC-0038-experience-review
   - SPEC-0036-visual-change-planning
 blocks: []
 files:

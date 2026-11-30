@@ -1,10 +1,10 @@
 ---
 id: TASK-60
 title: 'skill: revisao de experiencia (read-only) com evidencia e limites'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-08T00:48:00Z'
-updated_date: '2026-11-30T13:03:00Z'
+updated_date: '2026-11-30T19:24:00Z'
 labels: []
 dependencies:
   - TASK-56
