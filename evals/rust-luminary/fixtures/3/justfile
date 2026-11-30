@@ -1,0 +1,6 @@
+# Deliberately interactive: this file does not provide a named L1 command.
+fmt:
+    cargo fmt --all
+
+lint:
+    cargo clippy -i

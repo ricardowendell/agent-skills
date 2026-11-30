@@ -126,6 +126,7 @@ function dedupe(findings) {
 
 // A named L1 command is a non-interactive invocation that runs both fmt and
 // clippy. An interactive-only invocation does not satisfy it.
+const INTERACTIVE_FLAG = /(^|\s)(-i|--interactive)(\s|$)/
 function namedL1Command(root) {
   const candidates = [...L1_FILES.map((name) => join(root, name))]
   const workflows = join(root, ".github/workflows")
@@ -137,7 +138,7 @@ function namedL1Command(root) {
   for (const file of candidates) {
     const text = readIf(file)
     if (!text) continue
-    const lines = text.split("\n").filter((line) => !/\b(-i|--interactive)\b/.test(line))
+    const lines = text.split("\n").filter((line) => !INTERACTIVE_FLAG.test(line))
     const hasFmt = lines.some((line) => /\bcargo\s+fmt\b|\bfmt\b/.test(line))
     const hasClippy = lines.some((line) => /\bcargo\s+clippy\b|\bclippy\b/.test(line))
     if (hasFmt && hasClippy) return relative(root, file)

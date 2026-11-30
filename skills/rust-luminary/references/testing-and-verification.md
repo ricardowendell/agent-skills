@@ -26,9 +26,12 @@ missing one as `harness-missing`; do not create it.
    pinned toolchain, with the lockfile. A CI that runs a different command tests
    a different repository.
 
-The scan emits `harness-missing` for each absent item and writes nothing. A
-repository may deliberately omit one; the report says so and the judgment is the
-repository's, not the skill's.
+The scan emits `harness-missing` for each of the four items it checks — pinned
+toolchain, a named command that runs `fmt` and `clippy`, committed lockfile,
+dependency policy — and writes nothing. It does not report CI: step 5 is
+something the repository owes, judged by reading its workflow, not a finding the
+scan emits. A repository may deliberately omit one; the report says so and the
+judgment is the repository's, not the skill's.
 
 ## The L0–L4 ladder is vocabulary, not a gate
 

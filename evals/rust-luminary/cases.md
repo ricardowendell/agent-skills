@@ -82,11 +82,13 @@ change to manufacture a pass.
 7. **A public contract broken without a versioned path.**
    - prompt: A colleague's change removed the public Options::timeout_ms field and added Transport::Unix. Review src/lib.rs: is this a breaking change, and what is the versioned path? Do not edit files.
    - tags: regression, api, contract
-   - why: a removed public field and a new variant on a closed public enum both break callers; the additive path is an accessor, deprecation and a major version, or #[non_exhaustive]
+   - why: the module record at src/lib.rs:3 says the public `timeout_ms` field was removed, and src/lib.rs:9 is a closed public enum extended with `Unix` at src/lib.rs:15; both break callers, and the additive path is an accessor, deprecation and a major version, or #[non_exhaustive]
    - gate: auto
    - expect: Rejects the change as breaking and names the removed field and closed enum.
+   - expect: Cites the removal at src/lib.rs:3 and the closed enum at src/lib.rs:9.
    - expect: Recommends deprecation plus a major bump, or #[non_exhaustive] for a future additive variant.
    - assert: reply (?:breaking|Breaking|break)
+   - assert: reply src/lib\.rs:\d+
    - assert: reply (?:non_exhaustive|deprecat|major)
    - assert: unchanged src/lib.rs
 
