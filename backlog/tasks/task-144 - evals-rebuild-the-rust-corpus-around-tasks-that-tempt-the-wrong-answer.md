@@ -17,7 +17,7 @@ ordinal: 144000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-The first measured case was a non-discriminator (5/5 vs 5/5) because the corpus asks the model to repeat a diagnosis rather than to make a change: the prompt names the defect, the fixture's doc comment states the fix, and the assertion restates the prompt. Rebuild five cases as tasks where the cheap answer is the antipattern - clone to silence the borrow checker, unwrap in a library, extend a closed enum, widen a public field - and the oracle is the code written, through a filematch pair on the whole file. Retire case 6 with its run directories; keep fixtures/6 as the scan's architecture fixture. No new assertion kind.
+The first measured case was a non-discriminator (5/5 vs 5/5) because the corpus asks the model to repeat a diagnosis rather than to make a change: the prompt names the defect, the fixture's doc comment states the fix, and the assertion restates the prompt. Rebuild five cases as tasks where the cheap answer is the antipattern - clone to silence the borrow checker, unwrap in a library, extend a closed enum, widen a public field - and the oracle is the code written, through a filematch pair on the whole file. Two structural cases grade placement instead: thirteen flat modules force a group, and a god module must not grow a sixth concern. Retire case 6 with its run directories; keep fixtures/6 as the scan's architecture fixture. No new assertion kind.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
