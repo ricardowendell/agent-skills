@@ -4,10 +4,10 @@ title: The process and its checks are reviewed for cost and yield
 status: draft
 priority: low
 task: TASK-132
-milestone:
-capabilities: []
+milestone: V0.14.0
+capabilities: [pipeline, evals]
 created_at: 2026-11-28
-updated_at: 2026-11-28
+updated_at: 2026-11-30
 source_docs:
   - backlog/tasks/task-132 - harness-review-whether-the-existing-process-and-checks-still-justify-their-cost.md
   - docs/pipeline.md
@@ -90,16 +90,17 @@ skill, policy, milestone, gate or workflow changes, and no new dependency.
 
 ## Open Questions
 
-- **Dependencies are unstarted.** TASK-132 depends on TASK-127 (survey collector),
-  TASK-128 (bootstrap change plan) and TASK-130 (evidence packet), all still
-  `To Do`; this spec cannot be dispatched before them without re-deciding that
-  order.
-- **The horizon does not host it yet.** The active V0.11.0 declares
-  `[learning, evals, release]`, and a harness/process review needs a `pipeline`
-  capability; the spec stays `draft` until a horizon that carries it is active
-  (precedent: SPEC-0103 sits as a draft without a milestone).
+- **Dependencies were re-decided on 2026-11-30.** `TASK-132` originally waited
+  on `TASK-127` (survey collector), `TASK-128` (bootstrap change plan) and
+  `TASK-130` (evidence packet), all `To Do`. The spec's own flow reads
+  `docs/pipeline.md`, the hook configuration and the recent cycles, so the
+  inventory does not need them; the order is lifted here and those tasks keep
+  their own horizons.
+- **The horizon now exists.** `V0.14.0` declares the `pipeline` capability this
+  review needs, alongside `SPEC-0103`. The manifest is documentation until a
+  human activates it.
 - **The recent cycles are the evidence window.** The review should name the
-  window it used (for example the V0.10.0–V0.11.0 cycles) so the yield claims
+  window it used (for example the V0.10.0–V0.12.0 cycles) so the yield claims
   are checkable.
 
 ## Prompt Notes

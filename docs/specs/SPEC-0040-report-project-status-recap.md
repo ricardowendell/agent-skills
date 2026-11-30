@@ -1,11 +1,11 @@
 ---
 id: SPEC-0040
 title: A stakeholder recap mode for report-project-status
-status: paused
+status: draft
 priority: P2
 task: TASK-63
 created_at: 2026-11-08
-updated_at: 2026-11-08
+updated_at: 2026-11-30
 source_docs:
   - backlog/tasks/task-63 - report-project-status-modo-recap-para-stakeholder-nao-e-skill-nova.md
   - docs/analysis/skills-from-sessions-2026-11-07.md
@@ -22,19 +22,26 @@ files:
   - docs/evals/coverage.md
   - README.md
   - CHANGELOG.md
-  - docs/specs/active/SPEC-0040-report-project-status-recap.md
+  - docs/specs/SPEC-0040-report-project-status-recap.md
 tests:
   - node scripts/validate-skills.mjs --root skills
-  - node scripts/run-evals.mjs --root skills --list --check
+  - node scripts/eval.mjs check --root skills
   - node --test scripts/lib/evals/*.test.mjs
   - node --test scripts/lib/*.test.mjs
   - node --test skills/bootstrap-project-harness/scripts/*.test.mjs
   - node scripts/check-sensor-parity.mjs
   - node scripts/check-evidence.mjs
-  - node scripts/spec-check.mjs --spec docs/specs/active/SPEC-0040-report-project-status-recap.md --base main
+  - node scripts/spec-check.mjs --spec docs/specs/SPEC-0040-report-project-status-recap.md --base main
 ---
 
 # SPEC-0040: A stakeholder recap mode for report-project-status
+
+> **Parked 2026-11-30 — not a queue item.** The original blockers are gone
+> (`SPEC-0034` shipped and the 2026-11-12 re-decision ran), but no measured
+> demand exists for the recap audience specifically, and part of the spec is
+> already true: the README row and both `status` command stubs exist. It stays
+> as a draft for the next docs/pipeline horizon; `TASK-63` remains a candidate.
+> The `tests:` command was corrected from the retired `scripts/run-evals.mjs`.
 
 ## Purpose
 

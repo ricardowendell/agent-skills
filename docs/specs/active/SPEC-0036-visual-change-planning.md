@@ -18,7 +18,8 @@ source_docs:
 related_decisions: []
 depends_on:
   - SPEC-0038-experience-review
-blocks: []
+blocks:
+  - SPEC-0103-loaded-documents-carry-decisions
 files:
   - skills/visual-change-planning/SKILL.md
   - skills/visual-change-planning/references/evals.md

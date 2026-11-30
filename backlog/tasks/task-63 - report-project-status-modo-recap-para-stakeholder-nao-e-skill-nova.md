@@ -46,4 +46,12 @@ created: 2026-11-08T09:30:12.479Z
 Status corrigido: paused, nao ready. Dois motivos independentes: (1) o roadmap re-decide prioridades no commit que registra os Results da SPEC-0034; (2) o pdlc groom rejeita a colisao em docs/evals/coverage.md entre specs sem dependencia declarada. A spec flipa para ready nesse commit, nao antes.
 
 ---
+
+created: 2026-11-30T13:36:32.250Z
+
+---
+
+Parkeada em 2026-11-30. A SPEC-0040 saiu da fila para docs/specs/ como draft: o bloqueio original (SPEC-0034 e a re-decisao) caiu, mas nao ha demanda medida para o recap e parte da spec ja e verdadeira (a linha do README e os dois stubs de status existem). A task continua candidata para um horizonte de docs/pipeline; o teste morto run-evals.mjs foi corrigido para eval.mjs.
+
+---
 <!-- COMMENTS:END -->

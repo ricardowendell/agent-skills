@@ -1,18 +1,22 @@
 ---
 id: SPEC-0103
 title: The loaded documents carry only what was decided
-status: draft
+status: ready
 priority: high
 task: TASK-133
+milestone: V0.14.0
+capabilities: [pipeline, evals]
 created_at: 2026-11-19
-updated_at: 2026-11-19
+updated_at: 2026-11-30
 source_docs:
   - backlog/tasks/task-133 - bootstrap-the-loaded-docs-carry-only-what-was-decided.md
   - docs/inbox/2026-11-19-bootstrap-aprender-antes-de-decidir.md
-  - docs/specs/active/SPEC-0102-documents-carry-their-certainty.md
+  - docs/specs/SPEC-0102-documents-carry-their-certainty.md
+  - docs/milestones/V0.14.0.md
 related_decisions: []
 depends_on:
-  - SPEC-0102
+  - SPEC-0038-experience-review
+  - SPEC-0036-visual-change-planning
 blocks: []
 files:
   - skills/bootstrap-project-harness/templates/architecture.md.template
@@ -28,6 +32,11 @@ tests:
 ---
 
 # SPEC-0103: The loaded documents carry only what was decided
+
+> **Regroomed 2026-11-30 for V0.14.0.** `SPEC-0102` (the certainty vocabulary)
+> is implemented, so the `depends_on` is removed: a ready spec cannot depend on
+> a spec that left the active queue. The horizon introduces the `pipeline`
+> capability this slice needs.
 
 ## Purpose
 

@@ -5,7 +5,7 @@ status: paused
 priority: P2
 task: TASK-116
 created_at: 2026-11-15
-updated_at: 2026-11-15
+updated_at: 2026-11-30
 source_docs:
   - backlog/tasks/task-116 - evals-uma-medicao-valida-do-contrato-precisa-de-prompt-neutro-e-A-sem-CLI.md
   - docs/analysis/data-corpus/ab-cases.md
@@ -18,7 +18,7 @@ files:
   - docs/analysis/data-corpus/decision.md
   - docs/evals/coverage.md
   - CHANGELOG.md
-  - docs/specs/active/SPEC-0095-contract-valid-ab.md
+  - docs/specs/SPEC-0095-contract-valid-ab.md
 tests:
   - node scripts/validate-skills.mjs --root skills
   - node scripts/eval.mjs check --root skills
@@ -31,6 +31,13 @@ tests:
 ---
 
 # SPEC-0095: The official contract skill is measured with a neutral prompt and no CLI in the A arm
+
+> **Retired 2026-11-30 — not a queue item.** F0 (the neutral prompt) was already
+> committed on 2026-11-15. The CLI-free A arm needs a freeze exception because
+> the isolation layer shares `~/.local`, and the decision it would refine
+> (`reuse external`) is already recorded and does not turn on a small effect.
+> The spec stays as the record of why the follow-up is not worth its paid draws;
+> `TASK-116` is `Won't Do`. See `docs/analysis/data-corpus/decision.md` §7.
 
 ## Purpose
 

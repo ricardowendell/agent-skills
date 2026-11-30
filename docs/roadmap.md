@@ -54,6 +54,7 @@ makes one horizon active, and a ready spec for a later horizon is visible in
 | **V0.11.0** (absorbed by 0.10.0) | #24 | a correction becomes one cited proposal for an existing target, with no second store |
 | **V0.12.0** (active) | #10, #8 | a visual change is planned and an experience reviewed from reproducible evidence, under declared human review |
 | **V0.13.0** | #9, #25 | framing and executable divergence are adopted only if they beat the existing composition |
+| **V0.14.0** | `TASK-133`, `TASK-132` | the bootstrap carries only what was decided, and every gate justifies its cost or is narrowed |
 
 **V0.10.0 progress:** #27 shipped — `SPEC-0108` implemented and verified (the
 oracle, the 25-fixture corpus and the measurement). #26 is measured and closed:
@@ -86,7 +87,10 @@ shipped in it, the recorded-answer replay followed as 0.10.1, and only the paid
 benchmark remains unauthorized. **V0.12.0 is the active horizon**: `SPEC-0038`
 and `SPEC-0036` are ready and ordered, and both wait on a named consumer and its
 browser tooling before dispatch. V0.13.0 waits on V0.12.0's evidence;
-`SPEC-0077` still says the harness does not measure a visual case.
+`SPEC-0077` still says the harness does not measure a visual case. V0.14.0 is
+declared ahead of activation and hosts `SPEC-0103` (the loaded documents carry
+only what was decided) and `SPEC-0114` (the harness cost review), both from
+tasks rather than issues.
 
 Three open issues are already decided in the repo and close with the decision
 memo: #16, #17 and #19 are `do not add`, measured by the composition screens and

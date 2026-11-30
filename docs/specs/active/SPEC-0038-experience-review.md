@@ -19,6 +19,7 @@ related_decisions: []
 depends_on: []
 blocks:
   - SPEC-0036-visual-change-planning
+  - SPEC-0103-loaded-documents-carry-decisions
 files:
   - skills/experience-review/SKILL.md
   - skills/experience-review/references/evals.md

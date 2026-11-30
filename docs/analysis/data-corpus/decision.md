@@ -688,3 +688,13 @@ the CLI (or with the CLI hidden). That is a follow-up in its own spec with its
 own budget; it is not run here, and no claim in this memo depends on it. A thin
 routing reference remains a separate, optional decision and is not underwritten
 by these counts.
+
+### Retired follow-up (2026-11-30)
+
+`SPEC-0095` / `TASK-116` is `Won't Do`. The neutral prompt (limit a) was
+committed on 2026-11-15; the CLI-free A arm (limit b) needs a freeze exception
+because the isolation layer shares `~/.local`, and n=5 (limit c) cannot be
+fixed without a larger paid wave. The decision above — no local skill, the
+official skills as the recommended process route — does not turn on a small
+effect, so the re-measurement would spend paid draws to refine a closed verdict.
+The three limits stay declared; this memo does not claim they were removed.

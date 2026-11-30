@@ -30,3 +30,15 @@ Split from TASK-125 (2026-11-19): the task mixed two feature areas, so the loade
 - [ ] #4 Screening on the cells that assert the threshold location is recorded as screening, not a separation claim.
 - [ ] #5 No script, sensor, or parity fixture changes.
 <!-- AC:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+created: 2026-11-30T13:36:42.059Z
+
+---
+
+Regroomed em 2026-11-30 para V0.14.0 (capabilities pipeline, evals). A SPEC-0103 esta ready; a SPEC-0102 (vocabulario de certeza) esta implementada, entao o depends_on foi removido para nao deixar dependencia dangling na fila.
+
+---
+<!-- COMMENTS:END -->

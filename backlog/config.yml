@@ -1,6 +1,6 @@
 project_name: "agent-skills"
 default_status: "To Do"
-statuses: ["To Do", "In Progress", "Done"]
+statuses: ["To Do", "In Progress", "Done", "Won't Do"]
 labels: []
 date_format: yyyy-mm-dd
 max_column_width: 20
