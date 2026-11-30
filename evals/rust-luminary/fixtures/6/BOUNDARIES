@@ -1,0 +1,3 @@
+# Forbidden dependency edges for this workspace.
+# One edge per line: <from> -> <to>
+fixture-core -> fixture-cli

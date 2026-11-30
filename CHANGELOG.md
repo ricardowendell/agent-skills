@@ -11,6 +11,19 @@ skills, which cases, and which published measurements.
 
 ### Added
 
+- `rust-luminary`: Rust implementation, refactoring and review that judges the
+  layer above the compiler (SPEC-0116, issue #34). Five principles settle the
+  shape first — invalid states unrepresentable, delegate to the compiler and
+  verify behavior, ownership as a design decision, the smallest abstraction
+  that carries the invariant, a contract that evolves additively — and eight
+  references load by layer. The bundled read-only scan copies each target to a
+  temporary directory, runs `cargo check`, `cargo clippy` with a small pinned
+  lint set, `cargo fmt --check` and `cargo test --no-run`, and checks
+  `cargo metadata` against a `BOUNDARIES` file; it reports `file:line`,
+  `harness-missing` items and `toolchain-missing: cargo`, never installs and
+  never writes the missing file. The corpus is eight synthetic defect trees and
+  a clean control. It is `draft; unmeasured`: no paid draw has been made, and
+  `docs/evals/coverage.md` records it as declared, not measured.
 - `experience-review`: a read-only review of the experience that was actually
   built, beside `review-code` (SPEC-0038, issue #10). Every finding carries one
   of four certainty labels — `verified violation`, `observed UX issue`,

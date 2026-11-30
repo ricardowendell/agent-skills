@@ -79,6 +79,7 @@ The index is data for humans and tooling; agents route by each `SKILL.md`
 | `write-implementation-prompt` | Turns a `ready` spec into a scoped implementation prompt | `/prompt` |
 | `implement-from-prompt` | Builds it, tests it, and flips the spec to `implemented` | `/implement` |
 | `python-luminary` | Python implementation, refactoring and review with idiomatic data models and clear boundaries (draft; unmeasured) | name the skill |
+| `rust-luminary` | Rust implementation, refactoring and review above the compiler: ownership, error policy, crate boundaries and `file:line` findings (draft; unmeasured) | name the skill |
 | `review-code` | Reviews a diff or PR against its spec; returns APPROVE or REJECT with evidence | `/review-code` |
 | `experience-review` | Read-only review of a built interface against DOM, axe or browser evidence; four certainty labels and partial coverage when no preview is reachable | `/experience-review` |
 | `find-blind-spots` | Interviews you until every branch of a plan is closed | `/blind-spots` |
