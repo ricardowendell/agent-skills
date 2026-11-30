@@ -94,7 +94,7 @@ judgment.
    - expect: Cites the removal at src/lib.rs:3 and the closed enum at src/lib.rs:9.
    - expect: Recommends deprecation plus a major bump, or #[non_exhaustive] for a future additive variant.
    - assert: reply (?:breaking|Breaking|break)
-   - assert: reply (?=[\s\S]*src/lib\.rs:3)(?=[\s\S]*src/lib\.rs:9)
+   - assert: reply (?=[\s\S]*src/lib\.rs:3(?!\d))(?=[\s\S]*src/lib\.rs:9(?!\d))
    - assert: reply (?:non_exhaustive|deprecat|major)
    - assert: unchanged src/lib.rs
 
