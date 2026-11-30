@@ -20,7 +20,7 @@ files:
   - skills/rust-luminary/SKILL.md
   - skills/rust-luminary/references/idiomatic-rust.md
   - skills/rust-luminary/references/type-driven-design.md
-  - skills/rust-luminary/references/architecture-and-crates.md
+  - skills/rust-luminary/references/architecture-and-evolution.md
   - skills/rust-luminary/references/api-and-errors.md
   - skills/rust-luminary/references/concurrency-and-async.md
   - skills/rust-luminary/references/testing-and-verification.md
@@ -57,10 +57,12 @@ policy, crate and module boundaries, `unsafe` invariants, concurrency contracts
 hidden by signatures, dependency hygiene — and a deterministic scan that reports
 those findings as `file:line` instead of prose.
 
-The temptation is to build a fifteen-theme Rust engineering knowledge system
-with its own policy files and a graduated gate ladder. That is out of scope here
-for one reason: a reference no case exercises is unmeasured prose, and this
-catalog does not ship prose it cannot evidence.
+The temptation is to build the full fifteen-theme Rust engineering knowledge
+system the reference material describes — its own policy files, a graduated gate
+ladder, a six-arm evaluation. We take the themes a case can exercise and refuse
+the parts that duplicate an owner: construction belongs to the bootstrap skill
+and the process gate belongs to pdlc. A reference no case exercises is
+unmeasured prose, and this catalog does not ship prose it cannot evidence.
 
 ## User Outcome
 
@@ -71,49 +73,65 @@ the defects a compiler cannot see, cited by file and line.
 
 ## Scope
 
-- **F0 — the contract.** `SKILL.md` of about 150 lines, same skeleton as the
-  Python skill: establish the contract → apply the core judgment → analyze
-  existing code → load only the relevant layer → verify the guarantees that
-  changed → report. Eight references, loaded by layer, not all at once:
-  `idiomatic-rust`, `type-driven-design`, `architecture-and-crates`,
-  `api-and-errors`, `concurrency-and-async`, `testing-and-verification`,
+- **F0 — the contract.** `SKILL.md` of about 150 lines in two halves: **five
+  principles** that settle the shape before any detail — make invalid states
+  unrepresentable; delegate to the compiler and then verify behavior; ownership
+  is a design decision; the smallest abstraction that carries the invariant; a
+  contract that evolves additively — and the Python skill's skeleton (establish
+  the contract → apply the core judgment → analyze existing code → load only the
+  relevant layer → verify the guarantees that changed → report). Eight
+  references, loaded by layer, never all at once: `idiomatic-rust`,
+  `type-driven-design`, `architecture-and-evolution`, `api-and-errors`,
+  `concurrency-and-async`, `testing-and-verification`,
   `security-and-dependencies`, `agentic-rust`.
 - **F1 — the scan.** A read-only `scripts/scan.mjs` that runs, when the toolchain
   exists: `cargo check`, `cargo clippy` with a pinned lint set, `cargo fmt
   --check`, `cargo test --no-run`, and an architecture check over
   `cargo metadata` (a dependency direction the fixture declares forbidden). It
-  reports `file:line` and never edits. `nextest`, `cargo-mutants`, `cargo-deny`,
-  `cargo-machete`, `cargo-semver-checks` and `cargo-hack` are detected and
-  reported as available, never required, never installed.
-- **F2 — the corpus.** Six small trees, each with one seeded defect and one
+  reports `file:line` and never edits. It also emits `harness-missing` findings —
+  no pinned toolchain, no named command that runs `fmt` and `clippy`, no
+  committed lockfile, no dependency policy — and never writes the missing file.
+  `nextest`, `cargo-mutants`, `cargo-deny`, `cargo-machete`,
+  `cargo-semver-checks` and `cargo-hack` are detected and reported as available,
+  never required, never installed.
+- **F2 — the corpus.** Eight small trees, each with one seeded defect and one
   clean control: ownership that a `clone()` would "fix", error-type sprawl, a
   `pub` surface wider than the module needs, an `unsafe` block without a stated
-  invariant, a concurrency contract the signature hides, and a dependency edge
-  that crosses a declared boundary. Plus one fixture **reduced** from a private
-  workspace — the pattern, never the code, no crate names, no identifiers.
-- **F3 — the measurement.** Two arms only: with the skill and without it, five
-  draws per arm on the same model the Python skill used, a seeded-defect
-  separator and a clean control, published in `docs/evals/coverage.md` with run
-  directories.
+  invariant, a concurrency contract the signature hides, a dependency edge that
+  crosses a declared boundary, a public contract broken without a versioned path
+  (a removed field, or a closed enum extended), and a public item whose failure
+  mode is undocumented (no `# Panics`, or a doc example that does not compile).
+  Plus one fixture **reduced** from a private workspace — the pattern, never the
+  code, no crate names, no identifiers.
+- **F3 — the measurement.** Two arms only: with the skill and without it. Two
+  separator cases are drawn at five per arm (ownership and the boundary edge);
+  the other six stay staged regression cases without a control arm, because a
+  control per case multiplies the spend before any separation is observed. The
+  result is published in `docs/evals/coverage.md` with run directories.
 - **F4 — the catalog.** `README.md` lists the skill as `draft; unmeasured` until
   F3 publishes a separator; `CHANGELOG.md` records it under `Unreleased`.
 
 ## Blast radius
 
-One new skill directory (nine files), one eval directory (six trees plus cases),
-one coverage row, one README row and a changelog entry. No other skill changes,
-no script outside the skill changes, no gate, policy, sensor or manifest moves,
-and no remaining skill's `skillHash` moves.
+One new skill directory (eleven files), one eval directory (eight trees plus
+cases), one coverage row, one README row and a changelog entry. No other skill
+changes, no script outside the skill changes, no gate, policy, sensor or
+manifest moves, and no remaining skill's `skillHash` moves.
 
 ## Non-Goals
 
 - **Themes deferred by name**, because no case in this corpus exercises them:
-  runtime performance, build performance, observability, documentation, harness
-  engineering and formal verification. Each is a real Rust concern and each
-  needs its own evidence before it becomes a reference.
-- A policy file, a risk profile or a graduated gate ladder (L0–L4) inside the
-  skill. That is harness work, it is frozen, and this repository already owns a
-  harness.
+  runtime performance, build performance, observability and formal verification.
+  Each is a real Rust concern and each needs its own evidence before it becomes
+  part of the skill.
+- **Building** the harness, not judging it. The skill reports what a Rust
+  repository owes — a pinned toolchain, a named command that runs `fmt` and
+  `clippy`, a committed lockfile, a dependency policy, CI running the same
+  command — and never writes or configures it. `bootstrap-project-harness` owns
+  construction (issue #35); pdlc owns the process gate.
+- A policy file, a risk profile or a gate the skill enforces. The L0–L4 ladder
+  appears only as diagnostic vocabulary ("this repo has no L1"), never as a
+  decision the skill makes for the repo's CI.
 - The multi-arm evaluation (sensor-only, skill+sensors, risk-adaptive). The
   harness supports two arms; more needs its own decision.
 - `no_std`, embedded and FFI-heavy crates: no consumer, no corpus.
@@ -124,10 +142,12 @@ and no remaining skill's `skillHash` moves.
 ## Flow
 
 1. Write the eight references from the pinned sources, one theme each.
-2. Write `SKILL.md` so a layer is loaded only when the task needs it.
+2. Write `SKILL.md` so the five principles come before any layer, and a layer is
+   loaded only when the task needs it.
 3. Write the scan and prove it read-only against each fixture.
-4. Seed the six trees and the clean controls; confirm every defect is `file:line`.
-5. Draw the two arms; publish or classify as a non-discriminator.
+4. Seed the eight trees and the clean controls; confirm every defect is
+   `file:line`.
+5. Draw the two separators; stage the rest; publish or classify.
 6. Stop; the rollout to `README.md` and `coverage.md` follows the result.
 
 ## Acceptance Criteria
@@ -146,18 +166,28 @@ and no remaining skill's `skillHash` moves.
 5. **The architecture check is deterministic.** `cargo metadata` yields the
    dependency graph, and the fixture with a forbidden edge fails with the two
    crate names; the clean control passes.
-6. **Every seeded defect is objective.** Each of the six trees cites its defect
+6. **The harness is judged, never written.** A fixture with no pinned toolchain
+   reports `missing: rust-toolchain.toml`, and the same run creates no file; a
+   fixture whose only `clippy` invocation is interactive is reported as having no
+   named L1 command.
+7. **A broken contract is reported.** The fixture that removes or narrows a
+   public field is reported as a contract break at `file:line`; the control that
+   extends a `#[non_exhaustive]` enum is not.
+8. **The documentation contract is checked.** A public item documented without
+   `# Panics` and a doc example that does not compile are each reported; the
+   clean control is silent.
+9. **Every seeded defect is objective.** Each of the eight trees cites its defect
    as `file:line` and is distinguishable from its clean control by an assertion
    that does not depend on prose judgment.
-7. **The measurement is published or declared.** Precision, recall, false
-   positives, coverage and reviewer time appear in `coverage.md` with run
-   directories, or the case is recorded as a non-discriminator and the skill
-   stays `draft; unmeasured` in `README.md`.
-8. **No private material.** No repository name, crate name, path or identifier
-   from the private workspace appears in the diff; the reduced fixture carries
-   the pattern only.
-9. **Nothing else moves.** No harness file, gate, policy, sensor, manifest or
-   other skill changes; `docs/pipeline.md` is untouched.
+10. **The measurement is published or declared.** Precision, recall, false
+    positives, coverage and reviewer time appear in `coverage.md` with run
+    directories for the two separators, or the case is recorded as a
+    non-discriminator and the skill stays `draft; unmeasured` in `README.md`.
+11. **No private material.** No repository name, crate name, path or identifier
+    from the private workspace appears in the diff; the reduced fixture carries
+    the pattern only.
+12. **Nothing else moves.** No harness file, gate, policy, sensor, manifest or
+    other skill changes; `docs/pipeline.md` is untouched.
 
 ## Open Questions
 
@@ -169,21 +199,22 @@ and no remaining skill's `skillHash` moves.
   violation) must be re-seeded from a public example instead.
 - **A third arm.** Reference-on versus reference-off would separate the
   `SKILL.md` from the references, and the harness cannot express it today. That
-  is a harness decision under freeze, not a spec decision.
+  is a harness decision, not a spec decision — and the freeze covers the eval
+  mechanism, not the skill's content.
 - **Where `sources.md` lives.** The Python skill keeps its sources in
   `references/sources.md`; this spec puts it at `skills/rust-luminary/sources.md`
   to keep the layer count at eight. Consistency may win instead.
 
 ## Prompt Notes
 
-- Requirements: one skill, eight references, one read-only scan, six fixtures,
-  one two-arm measurement; nothing else.
-- Entities: skill, reference layer, scan finding, seeded defect, clean control,
-  arm, run directory.
+- Requirements: one skill, eight references, one read-only scan, eight fixtures,
+  two separators and six staged regressions; nothing else.
+- Entities: skill, principle, reference layer, scan finding, seeded defect, clean
+  control, arm, run directory.
 - Approach: write the references from pinned sources, then the scan, then the
   corpus, then the measurement; publish or declare.
 - Structure: `skills/rust-luminary/` (SKILL.md, references, scripts, sources),
-  `evals/rust-luminary/` (cases plus six trees), one coverage row, one README
+  `evals/rust-luminary/` (cases plus eight trees), one coverage row, one README
   row.
 - Operations: pin the sources first; write each reference against its theme;
   prove the scan read-only per fixture; seed defects that a non-prose assertion
