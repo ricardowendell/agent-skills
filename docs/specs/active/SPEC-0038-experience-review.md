@@ -22,6 +22,8 @@ blocks:
   - SPEC-0103-loaded-documents-carry-decisions
 files:
   - skills/experience-review/SKILL.md
+  - commands/experience-review.md
+  - claude/commands/experience-review.md
   - docs/evals/visual-corpus.md
   - docs/evals/coverage.md
   - docs/README.md
