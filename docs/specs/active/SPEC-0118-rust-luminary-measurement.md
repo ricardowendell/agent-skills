@@ -35,10 +35,11 @@ tests:
 `SPEC-0116` delivered a procedure, a scan and a corpus of ten staged cases. None
 of them has been observed against a model, so the catalog cannot say the skill
 finds anything a bare model does not. Two cases have an objective oracle — a
-defect the scan names as `file:line` — and they are the cheapest honest test of
-whether the skill changes the outcome.
+defect the scan names as `file:line` — and one of them is the cheapest decisive
+test of whether the skill changes the outcome: the boundary case, where the scan
+is the instrument a bare model does not have.
 
-The other six cases stay staged. Measuring all ten would multiply the spend
+The other eight cases stay staged. Measuring all ten would multiply the spend
 before any case has shown a separation.
 
 ## Scope
@@ -46,12 +47,16 @@ before any case has shown a separation.
 - **The arms.** Two: the skill loaded, and the same model with no skill. No
   reference-on/reference-off arm: the harness cannot express it and adding one is
   a harness decision.
-- **The cases.** Case 1 (ownership: a `clone()` hiding a decision) and case 6 (a
-  dependency edge crossing a declared boundary). Both have a deterministic
-  finding and an assertion that can fail.
-- **The draws.** Five per arm per case — twenty draws. The model is pinned in the
-  run manifest, the same family `python-luminary` used; the pin is recorded with
-  the result.
+- **The cases.** Wave 1 measures **case 6 only** (a dependency edge crossing a
+  declared boundary): the scan is the instrument a bare model does not have, so
+  it is the cheapest decisive test — if the skill does not separate there, the
+  design is in question and the spend stopped at ten. Wave 2 (case 1, ownership:
+  a `clone()` hiding a decision) runs only if wave 1 separates.
+- **The draws.** Five per arm, ten in wave 1. The model is pinned to
+  `agentworks/deepseek-v4-1-flash`, the same pin `python-luminary` used; the
+  platform's skill was retired, not the model provider. If the provider cannot
+  resolve at run time, the run stops and reports it rather than silently
+  substituting the default model.
 - **The metrics.** Pass rate per arm per case, false positives on the clean
   control, coverage (how many of the ten cases the two separators represent), and
   reviewer minutes to read the two reports.
@@ -80,21 +85,22 @@ gate, policy or manifest changes.
 
 1. Approve the budget: twenty draws plus reviewer time.
 2. Freeze the model, the two cases, the answer key and the assertions.
-3. Draw both arms for case 1, then both arms for case 6.
+3. Draw both arms for case 6 — ten draws — and report the separation.
 4. Score against the corpus assertions; count false positives on the control.
 5. Run the scan on the real workspace and summarize by class and count.
-6. Publish the page and the coverage row; stop.
+6. Publish the page and the coverage row; stop. Wave 2 is a separate decision.
 
 ## Acceptance Criteria
 
-1. **Both separators are drawn.** Five draws per arm per case, twenty in total,
-   each with a run directory recorded in `coverage.md`.
+1. **Wave 1 is drawn and recorded.** Five draws per arm on case 6, ten in total,
+   each with a run directory recorded in `coverage.md`. Wave 2 is not run.
 2. **Scoring is the corpus's.** Every draw is judged by the assertions already in
    `evals/rust-luminary/cases.md`, not by a fresh rubric written after the fact.
 3. **False positives are counted.** The clean control is scanned by the skill arm
    and any finding it reports is recorded as a false positive.
-4. **Coverage is stated.** The report says the two separators represent two of
-   ten cases, and that the other eight remain unmeasured.
+4. **Coverage is stated.** The report says one case of ten is measured, that
+   wave 2 is conditional on the first separating, and that the other eight remain
+   unmeasured.
 5. **Reviewer minutes are recorded** per arm, measured, not estimated.
 6. **The smoke test leaks nothing.** The real-workspace result is counts by
    defect class only, with no path, crate name or identifier.
@@ -105,11 +111,12 @@ gate, policy or manifest changes.
 
 ## Open Questions
 
-- **Budget.** Twenty draws is the floor; whether the owner wants five per arm or
-  fewer is a cost decision, not a design one.
-- **The model pin.** `python-luminary` was measured on
-  `agentworks/deepseek-v4-1-flash`; that provider may be retired with the
-  platform. The pin has to be a model that still exists when the draw runs.
+- **Budget.** Wave 1 is ten draws; wave 2 is a separate decision taken only if
+  the first separates. Whether that is five per arm or fewer is a cost decision,
+  not a design one.
+- **The model pin.** `agentworks/deepseek-v4-1-flash` is the pin: the platform's
+  skill was retired, not the provider. If the provider cannot resolve at run
+  time, the run stops with that reason; the default model is not a substitute.
 - **The real workspace.** It is supplied by the owner at run time. If it is not
   supplied, AC6 is recorded as not run rather than skipped silently.
 

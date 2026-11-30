@@ -17,12 +17,12 @@ ordinal: 143000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-The Rust Luminary ships as draft; unmeasured: ten staged cases, no draw. Two of them have an objective oracle - ownership (fixture 1) and the dependency boundary (fixture 6) - and they are the cheapest honest test of whether the skill changes the outcome. Two arms, five draws per arm per case, scored by the assertions already in cases.md, with false positives counted on the clean control and reviewer minutes recorded. A real workspace the owner supplies is scanned once and summarized by defect class and count only, with no path or identifier. An inconclusive result is published as inconclusive.
+The Rust Luminary ships as draft; unmeasured: ten staged cases, no draw. Two of them have an objective oracle - ownership (fixture 1) and the dependency boundary (fixture 6) - and they are the cheapest honest test of whether the skill changes the outcome. Two arms, five draws per arm on the boundary case (wave 1), scored by the assertions already in cases.md, with false positives counted on the clean control and reviewer minutes recorded. A real workspace the owner supplies is scanned once and summarized by defect class and count only, with no path or identifier. An inconclusive result is published as inconclusive.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Twenty draws (2 cases x 2 arms x 5) with run directories recorded in coverage.md.
+- [ ] #1 Ten draws (case 6 x 2 arms x 5) in wave 1, with run directories recorded in coverage.md.
 - [ ] #2 Every draw is scored by the assertions already in cases.md, not a rubric written after the fact.
 - [ ] #3 False positives on the clean control are counted and published.
 - [ ] #4 The report states that two of ten cases are measured and the other eight remain unmeasured.
