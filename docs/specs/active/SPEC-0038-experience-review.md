@@ -22,10 +22,11 @@ blocks:
   - SPEC-0103-loaded-documents-carry-decisions
 files:
   - skills/experience-review/SKILL.md
-  - skills/experience-review/references/evals.md
   - docs/evals/visual-corpus.md
   - docs/evals/coverage.md
   - docs/README.md
+  - README.md
+  - skills.index.json
   - CHANGELOG.md
   - docs/specs/active/SPEC-0038-experience-review.md
 tests:
@@ -56,6 +57,14 @@ option (b), no visual assertion path, and the release says so. `V0.12.0` claims
 rate. That decision is what makes this spec dispatchable, not a browser subsystem
 this repository does not have.
 
+**Regroomed 2026-11-30 — the measurement split out.** This spec delivers the
+procedure and the corpus: the four labels, the evidence rule, the coverage rule
+and the shared fixtures. The comparison across arms, with precision, recall,
+coverage, false positives and human review time, moves to `SPEC-0117`, because it
+needs a paid budget and a reachable preview and neither exists today. The
+`references/evals.md` entry left `files:`: the validator refuses any
+`references/evals*` path, so an installed copy cannot carry its own answer key.
+
 ## User Outcome
 
 A review that says, per finding, what was observed, how to reproduce it, and how
@@ -74,28 +83,6 @@ there is no preview.
 - **Contrast is measured** when claimed; a screenshot is not a WCAG proof.
 - **Missing access is a finding about coverage**, not a pass.
 - **Never approves a merge.** A review is input to a human decision.
-
-## Arms
-
-The same fixtures, prompt, toolchain and budget, in this order:
-
-- **A — current route**: `review-code` plus `audit-docs` plus the consuming
-  project's browser tooling, with no new procedure.
-- **B — reference-guided**: the pinned external procedures as read-only
-  guidance — Impeccable at its pinned revision for `audit`/`harden`, the Emil
-  skills at `64eb3deb9a5fbfa041faf783e0bc3fd635872e9c` for break-ui, animations
-  and reduced motion, Vercel `web-design-guidelines` and Anthropic
-  `webapp-testing` as checklists. A mutable URL is never the baseline; the pin
-  is recorded with the result.
-- **C — candidate**: the four labels, the seeded-defect protocol and the
-  coverage rule in this spec.
-- **D — optional, pstack**: a persistent project-owned verification driver
-  against disposable scripts, on the same fixtures. It is recorded as `adopted`,
-  `inconclusive` or `no-go`; it adds no runtime, no dependency and no gate.
-
-The comparison produces precision, recall, false positives, coverage and human
-review time. A requirement that no arm can verify is published as
-`unverifiable`, not scored.
 
 ## Fixtures
 
@@ -124,23 +111,24 @@ DOM query that reproduces a finding.
 
 ## Acceptance Criteria
 
-1. **The seeded fixture produces reproducible findings** for the unnamed button,
-   the missing error state and the focus trap, each citing DOM, axe or browser
-   evidence or labelled `unverifiable`.
-2. **The clean control produces no verified violation**, and any finding there is
-   recorded as a false positive in the measurement.
-3. **Without a browser, screenshots or preview, the review declares incomplete
-   coverage** and does not conclude approval.
+1. **Without a browser, screenshots or preview, the review declares incomplete
+   coverage** and does not conclude approval. With them, it inspects the loading,
+   empty and error states, keyboard navigation, focus and responsive behaviour,
+   and names anything it could not inspect.
+2. **The four labels are never blurred**: every finding is a `verified
+   violation`, `observed UX issue`, `subjective recommendation` or
+   `unverifiable`, and an inferred certainty is not promoted.
+3. **Every finding links to concrete evidence**: the principle or requirement,
+   the reproduction, the observed result. An accessibility claim names the
+   command or DOM query behind it, and `unknown` stays explicit.
 4. **Read-only is observable**: no file, asset, policy or gate changed; no merge
    approved and nothing published.
-5. **The measurement separates a provable violation from a preference** and
-   reports precision, recall, coverage and false positives per arm, plus human
-   review time.
-6. **Every finding links to concrete evidence**; `unknown` stays explicit, and an
-   accessibility claim names the command or DOM query behind it.
-7. **The pstack arm is recorded** as adopted, inconclusive or no-go, with no new
-   runtime and no mandatory gate.
-8. **No drift.** Every command in `tests:` passes.
+5. **The corpus is published**: `docs/evals/visual-corpus.md` carries the seeded
+   objective defect, the clean control, the ambiguous element and the
+   schema-bound variants, each with its provenance and the query that reproduces
+   a finding, and records the measurement as `not run` with the reason.
+6. **No drift.** Every command in `tests:` passes, and `skills.index.json` names
+   the new skill in the `verify` scope.
 
 ## Open Questions
 
@@ -149,7 +137,7 @@ DOM query that reproduces a finding.
   corpus splits those before any separation is claimed.
 - **Where does the preview come from?** The consuming project: an authorised URL
   or a local preview. Without one the coverage is partial, by rule rather than by
-  accident.
+  accident. The measurement that needs it is `SPEC-0117`, not this slice.
 
 ## Prompt Notes
 
