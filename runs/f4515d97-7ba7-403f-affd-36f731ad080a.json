@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "project": "github.com/ricardowendell/agent-skills",
+  "external_run_id": "f4515d97-7ba7-403f-affd-36f731ad080a",
+  "started_at": "2026-11-30T16:38:38.251Z",
+  "executor": {
+    "name": "pdlc",
+    "version": "1.10.0"
+  },
+  "base_commit": "878c9e20c28284261470295fdffba35515b77b79",
+  "head_commit": "c5060b9af34f7f2bf0bb2780ea54f1720260b375",
+  "task": "SPEC-0115",
+  "spec_sha": "a15a5a116347b39cd00669f352ffb55b81e4946aba62cc3726e032708cc63682",
+  "gates": [
+    {
+      "name": "lint",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "name": "selftest",
+      "ok": true,
+      "exit": 0
+    }
+  ],
+  "evidence": [
+    {
+      "path": ".pdlc/reviews/SPEC-0115-retire-agentworks-harness.json",
+      "sha256": "ff0a83fdea9265ce2e1e2abd09056178a3edc7753a65c54e79f362646860b449"
+    },
+    {
+      "path": ".pdlc/verifications/SPEC-0115-retire-agentworks-harness.json",
+      "sha256": "de21f97aa0a5775b7d9c09f90ae17e3f4f21eb25b3bbfe15c4f336f602c91cfb"
+    },
+    {
+      "path": ".pdlc/verified.json",
+      "sha256": "b9682f30f3941d5058f88596fa7f5112fb0153625b76787f5bdae2f0cfd77ec2"
+    }
+  ],
+  "attempts": 1,
+  "duration": 1152,
+  "status": "merged",
+  "cycle": "cycle",
+  "patterns": [],
+  "learn": [],
+  "merge_commit": "c5060b9af34f7f2bf0bb2780ea54f1720260b375"
+}

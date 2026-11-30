@@ -1,9 +1,10 @@
 ---
 id: TASK-140
 title: 'catalog: retire agentworks-harness from the first-party catalog'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-30T17:20:00Z'
+updated_date: '2026-11-30T16:57:00Z'
 labels:
   - skills
 dependencies: []

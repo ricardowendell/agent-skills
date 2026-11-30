@@ -187,6 +187,38 @@ them would rewrite measurements.
   edge added here is bookkeeping for the two shared files and is removed when
   this spec is implemented.
 
+## Results
+
+Implemented in `088978a`, verified at `c5060b9`, merged as `6e907b2`; the run
+record is `runs/f4515d97-7ba7-403f-affd-36f731ad080a.json` with its metrics
+sidecar.
+
+- 23 files deleted across the two directories; the `platform` scope is gone and
+  the index states 16 skills, matching the 16 directories the validator counts.
+- `coverage.md` moved from `121 / 37 / 2` to `117 / 35 / 2`. The retired row's
+  four cells left `check-staleness` (`87 → 83` cited, `61 → 57` stale) and no
+  other cell changed or flipped; every `agentworks/…` draw identifier in
+  `coverage.md`, `coverage-history.md` and the `*-matrix.md` files is
+  byte-identical.
+- `Scanned 16 SKILL.md`; `eval check` parses 117 cases with no findings;
+  `eval list` names no retired case; `check-evidence` reports 6 documents, 0
+  errors, 0 warnings; `pdlc preflight` reports the repo ready.
+
+Two defects in this spec's own contract were found and corrected before the
+merge, and both are reported upstream:
+
+1. `pdlc verify` compares `files:` entries literally and does not expand the
+   subtree syntax `spec-check` accepts, so the two directory entries were
+   replaced by the 23 paths they covered (`pdlc#80`). The failure arrived only
+   after the worker and the reviewer had finished.
+2. `pdlc` derived the backlog task id from the slug (`SPEC-0115`), not from the
+   declared `task:` (`TASK-140`), so the `In Progress` and `In Review`
+   transitions were skipped with exit 0 (`pdlc#81`). The merge path resolved the
+   declared task and set `TASK-140` to `Done`.
+
+The `agentworks` MCP server and the managed `AGENTS.md` block are untouched, as
+the Open Questions require.
+
 ## Prompt Notes
 
 - Requirements: pure deletion plus three doc corrections and one changelog
