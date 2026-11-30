@@ -25,13 +25,18 @@ commit**; a tag alone advances nothing.
 | Manifest | GitHub milestone | Issues | Capabilities | Outcome |
 | --- | --- | --- | --- | --- |
 | [`V0.10.0.md`](V0.10.0.md) | `0.10.0` | #27, #26, #28 (conditional), #29 | `prose`, `evals`, `release` | A rewrite is checked by an obligation oracle; controlled language is adopted only on measured cost |
-| [`V0.11.0.md`](V0.11.0.md) | `0.11.0` | #24 | `learning`, `evals`, `release` | A correction becomes one cited proposal for an existing target |
+| [`V0.11.0.md`](V0.11.0.md) | `0.11.0` | #24 | `learning`, `evals`, `release` | A correction becomes one cited proposal for an existing target (absorbed by `0.10.0`) |
 | [`V0.12.0.md`](V0.12.0.md) | `0.12.0` | #10, #8 | `design`, `evals`, `release` | A visual change is planned and an experience reviewed from reproducible evidence, with declared human review |
 | [`V0.13.0.md`](V0.13.0.md) | `0.13.0` | #9, #25 | `design`, `evals`, `release` | Framing and executable divergence are adopted only if they beat the existing composition |
 
 Parked with no horizon: #20, #21 and #22. Each waits on a real consumer, and a
 manifest is a release claim; a horizon is written when the trigger fires. The
 triggers are recorded on the issues and in [`docs/roadmap.md`](../roadmap.md).
+
+`0.11.0` was absorbed: `SPEC-0112` landed before the `0.10.0` cut, so the
+learning claim shipped there and the horizon has no release of its own. The
+recorded-answer replay followed as `0.10.1`, and the active horizon is now
+`V0.12.0`.
 
 ## Capability vocabulary
 

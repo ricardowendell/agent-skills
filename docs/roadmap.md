@@ -51,8 +51,8 @@ makes one horizon active, and a ready spec for a later horizon is visible in
 | Horizon | Issues | Claim |
 | --- | --- | --- |
 | **V0.10.0** (released) | #27, #26, #28 conditional, #29 | an obligation oracle checks a prose rewrite; controlled language is adopted only on measured cost; a bounded decision contract is frozen before any model |
-| **V0.11.0** (active) | #24 | a correction becomes one cited proposal for an existing target, with no second store |
-| **V0.12.0** | #10, #8 | a visual change is planned and an experience reviewed from reproducible evidence, under declared human review |
+| **V0.11.0** (absorbed by 0.10.0) | #24 | a correction becomes one cited proposal for an existing target, with no second store |
+| **V0.12.0** (active) | #10, #8 | a visual change is planned and an experience reviewed from reproducible evidence, under declared human review |
 | **V0.13.0** | #9, #25 | framing and executable divergence are adopted only if they beat the existing composition |
 
 **V0.10.0 progress:** #27 shipped — `SPEC-0108` implemented and verified (the
@@ -75,16 +75,18 @@ arms and the pinned `learn-taste` comparison stay unexecuted pending their own
 approved spec. Evidence: [`evals/correction-learning.md`](evals/correction-learning.md).
 On 2026-11-30 the horizon's exit evidence was recorded as met by that offline
 slice; the model arms and the 2026-11-29 architecture-first complement are
-parked, and the advance to V0.12.0 is a human policy commit.
+parked. Because `SPEC-0112` landed before the 0.10.0 cut, the horizon is
+absorbed by 0.10.0 and has no release of its own; the replay adapter shipped as
+0.10.1.
 
 The order inside V0.10.0 is a dependency, not a preference: #27 is the
 deterministic oracle #26 needs, and #28 is a vocabulary sensor that opens only if
-#26's result justifies it. V0.10.0 is released: #29's contract, corpus and
-recorded-answer replay shipped, and only the paid benchmark remains
-unauthorized. **V0.11.0 is the active horizon**; its offline evidence is
-recorded and the advance to V0.12.0 waits on the human policy commit. V0.12.0
-and V0.13.0 wait for the consumer and browser evidence the design specs already
-declare; `SPEC-0077` still says the harness does not measure a visual case.
+#26's result justifies it. V0.10.0 is released: #29's contract and corpus
+shipped in it, the recorded-answer replay followed as 0.10.1, and only the paid
+benchmark remains unauthorized. **V0.12.0 is the active horizon**: `SPEC-0038`
+and `SPEC-0036` are ready and ordered, and both wait on a named consumer and its
+browser tooling before dispatch. V0.13.0 waits on V0.12.0's evidence;
+`SPEC-0077` still says the harness does not measure a visual case.
 
 Three open issues are already decided in the repo and close with the decision
 memo: #16, #17 and #19 are `do not add`, measured by the composition screens and
@@ -103,9 +105,9 @@ scope and the external references. A spec is written at groom, from the task.
 | --- | --- | --- | --- |
 | #6 | `TASK-56` | `SPEC-0034` (implemented) | the discriminating corpus for iterative work (the gate) |
 | #7 | `TASK-57` | `SPEC-0035` (implemented) | spike: a localized refinement path without a full spec |
-| #8 | `TASK-58` | `SPEC-0036` (paused) | planning a visual change from element and design tokens |
-| #9 | `TASK-59` | `SPEC-0037` (paused) | light solution framing before a template is chosen |
-| #10 | `TASK-60` | `SPEC-0038` (paused) | read-only experience review with evidence and limits |
+| #8 | `TASK-58` | `SPEC-0036` (ready, V0.12.0) | planning a visual change from element and design tokens |
+| #9 | `TASK-59` | `SPEC-0037` (draft, V0.13.0) | light solution framing before a template is chosen |
+| #10 | `TASK-60` | `SPEC-0038` (ready, V0.12.0) | read-only experience review with evidence and limits |
 
 All five were `paused` on 2026-11-08. The re-decision of 2026-11-12 records the
 outcome: **#6 and #7 close** (their verdicts shipped in 0.7.0 — the deterministic
@@ -113,6 +115,12 @@ corpus slice and `do not add skill` for quick-refine); **`SPEC-0039` becomes
 `ready`** as the 0.8.0 claim; **`SPEC-0036`, `0037` and `0038` stay `paused`** on
 the measured demand below, not on difficulty; **`SPEC-0040`** (recap mode, P2)
 stays `paused` as an increment behind the P1s.
+
+That pause was lifted on 2026-11-30 by the release horizons: `SPEC-0038` and
+`SPEC-0036` are `ready` for V0.12.0, and `SPEC-0037` is the V0.13.0 candidate.
+The measured demand did not change; the horizon is a release claim that a human
+made, and `SPEC-0077`'s declared human review is what makes the two visual
+procedures dispatchable without a visual oracle.
 
 ## Priority is measured, not asserted
 
