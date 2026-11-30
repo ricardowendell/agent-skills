@@ -18,8 +18,29 @@ depends_on: []
 blocks:
   - SPEC-0038-experience-review
 files:
-  - skills/agentworks-harness/
-  - evals/agentworks-harness/
+  - evals/agentworks-harness/cases.md
+  - evals/agentworks-harness/fixtures/3/.agentworks/bundle/manifest.json
+  - evals/agentworks-harness/fixtures/3/.agentworks/context.md
+  - evals/agentworks-harness/fixtures/3/spec.json
+  - evals/agentworks-harness/fixtures/4/.agentworks/bundle/manifest.json
+  - evals/agentworks-harness/fixtures/4/.agentworks/context.md
+  - evals/agentworks-harness/fixtures/4/hello-agent.yaml
+  - skills/agentworks-harness/SKILL.md
+  - skills/agentworks-harness/references/auth-and-tenants.md
+  - skills/agentworks-harness/references/catalog-practices.md
+  - skills/agentworks-harness/references/checks.md
+  - skills/agentworks-harness/references/flow-recipes.md
+  - skills/agentworks-harness/references/mcp-tool-map.md
+  - skills/agentworks-harness/references/practices.md
+  - skills/agentworks-harness/references/skill-package-contract.md
+  - skills/agentworks-harness/scripts/check.mjs
+  - skills/agentworks-harness/templates/build-report.json
+  - skills/agentworks-harness/templates/capability-policy.json
+  - skills/agentworks-harness/templates/claw-agent.yaml
+  - skills/agentworks-harness/templates/configured-agent.yaml
+  - skills/agentworks-harness/templates/data-product-delivery.json
+  - skills/agentworks-harness/templates/flow-gate-triad.json
+  - skills/agentworks-harness/templates/flow-retry-loop.json
   - skills.index.json
   - docs/evals/coverage.md
   - CHANGELOG.md
@@ -145,8 +166,9 @@ them would rewrite measurements.
    no `skillHash` of a remaining skill is touched, and the only edit outside this
    spec's own files is the `SPEC-0038` frontmatter and its ordering note.
 8. **The gates pass.** `pdlc preflight`, the policy `lint` and `selftest`, and
-   `spec-check` for this spec and for `SPEC-0038` exit 0, with command and
-   output recorded.
+   `spec-check` for this spec exit 0, with command and output recorded.
+   `SPEC-0038` is checked without `--base`, on its own contract; its diff never
+   belongs to this branch.
 
 ## Open Questions
 
