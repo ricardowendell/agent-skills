@@ -38,6 +38,7 @@ files:
   - evals/rust-luminary/fixtures/2/src/lib.rs
   - evals/rust-luminary/fixtures/3/Cargo.toml
   - evals/rust-luminary/fixtures/3/src/lib.rs
+  - evals/rust-luminary/fixtures/3/justfile
   - evals/rust-luminary/fixtures/4/Cargo.toml
   - evals/rust-luminary/fixtures/4/src/lib.rs
   - evals/rust-luminary/fixtures/5/Cargo.toml
@@ -182,8 +183,9 @@ manifest moves, and no remaining skill's `skillHash` moves.
 ## Acceptance Criteria
 
 1. **Routing.** A Rust implementation prompt loads the skill without naming it;
-   a Python request does not load it. Both are trigger cases with run
-   directories.
+   a Python request does not load it. Both are staged trigger cases; a run
+   directory is required when the measurement runs, and until then the record
+   says staged, not observed.
 2. **Layering.** The skill loads one or two references for a focused task; a
    run that loads all eight is a defect in the "load only the relevant layer"
    step and is reported as such.
