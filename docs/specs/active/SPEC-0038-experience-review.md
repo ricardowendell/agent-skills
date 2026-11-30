@@ -1,7 +1,7 @@
 ---
 id: SPEC-0038
 title: Review the experience that was actually built
-status: ready
+status: implemented
 priority: P1
 task: TASK-60
 milestone: V0.12.0
