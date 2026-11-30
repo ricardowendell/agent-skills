@@ -4,14 +4,14 @@ title: 'skill: revisao de experiencia (read-only) com evidencia e limites'
 status: To Do
 assignee: []
 created_date: '2026-11-08T00:48:00Z'
-updated_date: '2026-11-10T15:06:00Z'
+updated_date: '2026-11-30T13:03:00Z'
 labels: []
 dependencies:
   - TASK-56
   - TASK-61
 references:
   - https://github.com/ricardowendell/agent-skills/issues/10
-priority: low
+priority: high
 type: task
 ordinal: 60000
 ---
@@ -48,6 +48,14 @@ created: 2026-11-08T02:12:00Z
 ---
 
 Repriorizada em 2026-11-08: medium -> low, e a SPEC-0038 foi para paused/P3. Base: mesma demanda medida da TASK-58 (ui-refactor, 1 projeto, lacuna 0), mesmo oraculo ausente (TASK-61) e um contrato de preview que o repo nao tem. Reabre com consumidor + decisao do oraculo.
+
+---
+
+created: 2026-11-30T13:03:19.550Z
+
+---
+
+Regroomed em 2026-11-30 para V0.12.0. O bloqueio do oraculo foi resolvido pela SPEC-0077 (opcao b: sem caminho visual no runner; a release declara revisao humana e nunca uma taxa de aprovacao visual medida), e o preview passa a ser do projeto consumidor: URL autorizada ou preview local; sem ele o resultado e cobertura parcial. SPEC-0038 voltou para ready com: quatro rotulos de certeza, fixtures compartilhadas com a SPEC-0036 (defeito semeado, controle limpo, elemento ambiguo, variantes schema-bound), comparacao A/B/C contra o incumbent e as referencias pinadas (Impeccable, Emil 64eb3de, Vercel, Anthropic) e o braco opcional pstack de driver persistente, registrado como adopted/inconclusive/no-go sem runtime novo. Prioridade alinhada ao issue #10 (P1); esta spec vem antes da SPEC-0036.
 
 ---
 <!-- COMMENTS:END -->
