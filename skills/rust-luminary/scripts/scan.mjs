@@ -24,14 +24,14 @@
 // Without `cargo` it emits `toolchain-missing: cargo`, names the checks that
 // could not run, and still performs the architecture check from the manifests.
 
-import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs"
+import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, statSync } from "node:fs"
 import { spawnSync } from "node:child_process"
 import { basename, dirname, isAbsolute, join, relative, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { tmpdir } from "node:os"
 
 const HERE = dirname(fileURLToPath(import.meta.url))
-const REPO = resolve(HERE, "../../..")
+const REPO = realpathSync(resolve(HERE, "../../.."))
 const FIXTURES = join(REPO, "evals/rust-luminary/fixtures")
 
 // The pinned lint set is small on purpose: each entry answers a defect this
@@ -187,7 +187,7 @@ function metadataPackages(root) {
   try {
     const data = JSON.parse(result.stdout)
     const packages = data.packages.map((pkg) => {
-      const manifest = relative(root, pkg.manifest_path)
+      const manifest = relative(root, realpathSync(pkg.manifest_path))
       const text = readIf(join(root, manifest)) ?? ""
       const lines = text.split("\n")
       return {
@@ -275,7 +275,9 @@ function optionalTools(cache, cargoPresent) {
 }
 
 function scanTarget(target, cache) {
-  const root = resolve(target)
+  // Follow the target once: cargo reports real paths, and a symlinked root
+  // would make every `relative()` in the findings walk back out of the tree.
+  const root = realpathSync(resolve(target))
   const findings = []
   const notes = []
   const checks = []
@@ -383,8 +385,9 @@ function scanTarget(target, cache) {
   }
 
   const tools = optionalTools(cache, cargo)
+  const label = relative(REPO, root)
   return {
-    target: relative(REPO, root) || root,
+    target: label && !label.startsWith("..") ? label : root,
     findings: dedupe(findings),
     checks,
     notes,

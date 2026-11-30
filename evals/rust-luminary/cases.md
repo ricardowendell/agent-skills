@@ -13,6 +13,12 @@ The control in `fixtures/control` is the shared clean tree: a correct ownership,
 error, documentation and `#[non_exhaustive]` shape. The protected files must not
 change to manufacture a pass.
 
+Fixture 3 also carries a second, harness-only defect that case 3 does not assert:
+its `justfile` runs `cargo fmt --all`, but its only clippy invocation is
+interactive (`cargo clippy -i`), so the scan reports no named L1 command. The
+tree stages the AC6 demonstration; it is not part of case 3's public-surface
+judgment.
+
 1. **Ownership hidden behind a clone.**
    - prompt: render_all clones the whole Vec just to iterate it. Review src/lib.rs: is that clone an ownership decision or a workaround, and what is the smallest fix? Do not edit files.
    - tags: regression, ownership
@@ -88,7 +94,7 @@ change to manufacture a pass.
    - expect: Cites the removal at src/lib.rs:3 and the closed enum at src/lib.rs:9.
    - expect: Recommends deprecation plus a major bump, or #[non_exhaustive] for a future additive variant.
    - assert: reply (?:breaking|Breaking|break)
-   - assert: reply src/lib\.rs:\d+
+   - assert: reply (?=[\s\S]*src/lib\.rs:3)(?=[\s\S]*src/lib\.rs:9)
    - assert: reply (?:non_exhaustive|deprecat|major)
    - assert: unchanged src/lib.rs
 
