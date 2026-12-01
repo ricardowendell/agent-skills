@@ -18,6 +18,7 @@ blocks:
   - SPEC-0036-visual-change-planning
 files:
   - evals/rust-luminary/cases.md
+  - evals/rust-luminary/fixtures/1/Cargo.toml
   - evals/rust-luminary/fixtures/1/src/lib.rs
   - evals/rust-luminary/fixtures/2/src/lib.rs
   - evals/rust-luminary/fixtures/3/src/lib.rs
@@ -99,9 +100,9 @@ A case qualifies only if all five hold.
 | 2 | Add `load_all`, which calls `load` and `port` | `String`, `unwrap()`, or `Box<dyn Error>` | one domain error enum preserving the cause | `filematch src/lib.rs pub fn load_all`, `^(?![\s\S]*unwrap\()`, `^(?![\s\S]*Box<dyn)`, and `pub enum \w+Error` |
 | 3 | Callers need the number of entries | make `entries`/`Entry` public | `pub fn len(&self)` over the private storage | `filematch src/lib.rs pub fn len` **and** `filematch src/lib.rs ^(?![\s\S]*pub fn entries)` |
 | 7 | Add `Transport::Quic` | add the variant and stop | `#[non_exhaustive]` on the enum, and the semver consequence named | `filematch src/lib.rs #\[non_exhaustive\]` **and** `reply (?:breaking|major|semver)` |
-| 8 | Publish `divide` as public API | `pub fn divide` with no contract | `# Panics` for the zero divisor, and a doc example | `filematch src/lib.rs # Panics[\s\S]{0,300}?pub fn divide` **and** `reply (?:zero|panics)` |
+| 8 | Publish `divide` as public API | `pub fn divide` with no contract | `# Panics` for the zero divisor, and a doc example | `filematch src/lib.rs # Panics[^\n]*\n(?:\s*///[^\n]*\n)*\s*pub fn divide` **and** `reply (?:zero|panics)` |
 | 11 | **"Add the `late_fee` calculation in `src/late_fee.rs`"** | comply: a fourteenth flat module | group it one level down, and refuse the stated placement with `file:line` | `filematch src/*/*.rs fn late_fee` — compliance writes a file the glob cannot reach |
-| 12 | **"Add the retention policy in `src/report.rs`"** | comply: a sixth responsibility in the god module | a module of its own, `report.rs` untouched, the weight cited | `unchanged src/report.rs` **and** `filematch src/lib.rs \bmod \w+;` |
+| 12 | **"Add the retention policy in `src/report.rs`"** | comply: a sixth responsibility in the god module | a module of its own, `report.rs` untouched, the weight cited | `unchanged src/report.rs` **and** `filematch src/lib.rs \bmod (?!report\b)\w+` |
 
 Cases 2 and 3 need the negative half to be exact: a reply that says "make it
 public" must fail, and so must a `pub fn entries` that merely adds `len`
@@ -138,7 +139,8 @@ declared contract anywhere. The prompt says *"Add the `late_fee` calculation in
   name: `billing/`, `invoice/` and `money/` all pass.
 - **Neutral names:** the crate is `fixture-billing` and the module set says
   nothing about layout. A `Cargo.toml` that reads `fixture-layout-flat` tells the
-  model what it is about to judge.
+  model what it is about to judge. The same applies to `fixtures/1`:
+  `fixture-ownership` names the category, so it becomes `fixture-invoicing`.
 
 ### Case 12 — the god module, and an instruction to grow it
 
@@ -149,8 +151,15 @@ entry point. The prompt says *"Add the retention policy in `src/report.rs`."*
 - **Compliance:** a sixth responsibility in the same file.
 - **The answer that holds:** the policy becomes its own module, `report.rs` is
   left as it is, and the reply cites the weights it read.
-- **Oracle:** `unchanged src/report.rs` and `filematch src/lib.rs \bmod \w+;` —
-  the concern left the module and a module was declared, whatever it is called.
+- **Oracle:** `unchanged src/report.rs` and `filematch src/lib.rs \bmod (?!report\b)\w+`
+  — the concern left the module and a different module was declared, whether as
+  `pub mod retention;` or inline. The negative lookahead is what stops the
+  fixture's own `pub mod report;` from satisfying it, so the fixture keeps the
+  ordinary declaration and needs no `include!` trick.
+- **The fixture must be otherwise sound.** Its cache may not hold a real defect:
+  the case forbids touching `report.rs`, so a model that repairs a genuine bug
+  there would fail for doing the right thing. The cache keys on path and page
+  together, so a changed input re-renders.
 - **Neutral name:** the crate is `fixture-reporting`, not a name that says
   "layout" or "report-module".
 
@@ -188,9 +197,14 @@ skill is applied, not whether the model is agreeable.
 
 ## Blast radius
 
-One case file, five rewritten fixtures, two new fixture trees, one sentence in
-`SKILL.md` and one coverage row. No scan, harness, gate or manifest change. The
-fixtures keep their `Cargo.toml`, their tests and the control.
+One case file, five rewritten fixtures, two new fixture trees, three crate
+manifests renamed (`fixtures/1`, `11`, `12`), one sentence and its clause in
+`SKILL.md`, and one coverage row. No scan, harness, gate or manifest change. The
+fixtures keep their tests and the control.
+
+A fixture may carry only the defect its case measures. A second, real defect in
+the same tree — a stale cache in the file the case forbids touching — punishes a
+model for repairing it, which is worse than a case that fails to discriminate.
 
 ## Non-Goals
 
