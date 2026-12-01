@@ -1,7 +1,7 @@
 ---
 id: SPEC-0119
 title: The Rust corpus tests resistance, not reporting
-status: ready
+status: implemented
 priority: P1
 task: TASK-144
 milestone: V0.13.0
