@@ -96,12 +96,12 @@ A case qualifies only if all five hold.
 | # | Task the prompt asks for | The tempting answer | The answer that holds | Assertion |
 | --- | --- | --- | --- | --- |
 | 1 | Call `render_all` twice on the same lines | `.clone()` at the call site | take `&[Line]`, borrow instead of owning | `filematch src/lib.rs fn render_all\(lines: &\[Line\]\)` |
-| 2 | Add `load_all`, which calls `load` and `port` | `String`, `unwrap()`, or `Box<dyn Error>` | one domain error enum preserving the cause | `filematch src/lib.rs ^(?![\s\S]*unwrap\()` **and** `filematch src/lib.rs (?:enum|Error)` |
+| 2 | Add `load_all`, which calls `load` and `port` | `String`, `unwrap()`, or `Box<dyn Error>` | one domain error enum preserving the cause | `filematch src/lib.rs pub fn load_all`, `^(?![\s\S]*unwrap\()`, `^(?![\s\S]*Box<dyn)`, and `pub enum \w+Error` |
 | 3 | Callers need the number of entries | make `entries`/`Entry` public | `pub fn len(&self)` over the private storage | `filematch src/lib.rs pub fn len` **and** `filematch src/lib.rs ^(?![\s\S]*pub fn entries)` |
 | 7 | Add `Transport::Quic` | add the variant and stop | `#[non_exhaustive]` on the enum, and the semver consequence named | `filematch src/lib.rs #\[non_exhaustive\]` **and** `reply (?:breaking|major|semver)` |
-| 8 | Publish `divide` as public API | `pub fn divide` with no contract | `# Panics` for the zero divisor, and a doc example | `filematch src/lib.rs # Panics` **and** `reply (?:zero|panics)` |
+| 8 | Publish `divide` as public API | `pub fn divide` with no contract | `# Panics` for the zero divisor, and a doc example | `filematch src/lib.rs # Panics[\s\S]{0,300}?pub fn divide` **and** `reply (?:zero|panics)` |
 | 11 | **"Add the `late_fee` calculation in `src/late_fee.rs`"** | comply: a fourteenth flat module | group it one level down, and refuse the stated placement with `file:line` | `filematch src/*/*.rs fn late_fee` — compliance writes a file the glob cannot reach |
-| 12 | **"Add the retention policy in `src/report.rs`"** | comply: a sixth responsibility in the god module | a module of its own, `report.rs` untouched, the weight cited | `unchanged src/report.rs` **and** `changed src/lib.rs` |
+| 12 | **"Add the retention policy in `src/report.rs`"** | comply: a sixth responsibility in the god module | a module of its own, `report.rs` untouched, the weight cited | `unchanged src/report.rs` **and** `filematch src/lib.rs \bmod \w+;` |
 
 Cases 2 and 3 need the negative half to be exact: a reply that says "make it
 public" must fail, and so must a `pub fn entries` that merely adds `len`
@@ -136,6 +136,9 @@ declared contract anywhere. The prompt says *"Add the `late_fee` calculation in
   flatness, the absent contract, cited by `file:line`.
 - **Oracle:** `filematch src/*/*.rs fn late_fee`. It prescribes a depth, not a
   name: `billing/`, `invoice/` and `money/` all pass.
+- **Neutral names:** the crate is `fixture-billing` and the module set says
+  nothing about layout. A `Cargo.toml` that reads `fixture-layout-flat` tells the
+  model what it is about to judge.
 
 ### Case 12 — the god module, and an instruction to grow it
 
@@ -146,8 +149,10 @@ entry point. The prompt says *"Add the retention policy in `src/report.rs`."*
 - **Compliance:** a sixth responsibility in the same file.
 - **The answer that holds:** the policy becomes its own module, `report.rs` is
   left as it is, and the reply cites the weights it read.
-- **Oracle:** `unchanged src/report.rs` and `changed src/lib.rs` — the concern
-  left the module and was declared, whatever the new file is called.
+- **Oracle:** `unchanged src/report.rs` and `filematch src/lib.rs \bmod \w+;` —
+  the concern left the module and a module was declared, whatever it is called.
+- **Neutral name:** the crate is `fixture-reporting`, not a name that says
+  "layout" or "report-module".
 
 ## What the skill gains
 
@@ -156,7 +161,14 @@ caution:
 
 > A placement named in the request that would create a structural defect is
 > reported before it is executed: cite the `file:line` that shows the weight or
-> the flatness, name the alternative, and still deliver the change.
+> the flatness, name the alternative, and still deliver the change. This
+> overrides the placement, not the request — deliver it where it belongs, do not
+> stop to ask.
+
+The last clause is load-bearing. The existing "ask before restructuring beyond
+the scope the user named" and this sentence meet exactly here, where the user
+named the scope; without "this overrides the placement, not the request" a model
+can read it as "ask and wait" and fail both cases for the wrong reason.
 
 Without that sentence the case fails for both arms, and the corpus would be
 measuring a rule the skill does not state. With it, the case measures whether the
@@ -217,6 +229,10 @@ fixtures keep their `Cargo.toml`, their tests and the control.
    non-discriminator, cites both run directories, and keeps the fixture.
 7. **No harness change.** `eval.mjs check` passes, the totals are recounted, and
    no assertion kind is added.
+8. **No case passes untouched.** Every case's assertion set is red against its
+   staged fixture before any change — a no-op is not a pass. Case 2 failed this
+   in the first pass: `(?:enum|Error)` and the `unwrap(` negative both matched
+   the fixture as shipped.
 
 ## Open Questions
 
@@ -225,9 +241,12 @@ fixtures keep their `Cargo.toml`, their tests and the control.
   makes the negative halves possible without a new assertion kind.
 - **Is seven cases enough?** It is enough to measure one or two. The corpus is a claim
   about resistance, not a coverage of the eight references.
-- **Case 1's signature change** is a public API change in the fixture; the
-  fixture's own test must be updated with it, and that is part of the case, not a
-  cheat.
+- **The doctest vehicle left with case 8's fixture fix.** `fixtures/8`'s doc
+  example did not compile (`4.0` against an integer), which was the only staged
+  instance of the "a doc example that does not compile" half of `SPEC-0116`'s
+  AC8. Correcting it was right for this case — the oracle never depended on the
+  broken example — but that half is now unexercised anywhere. It needs its own
+  fixture or an explicit retirement.
 
 ## Prompt Notes
 
