@@ -57,10 +57,12 @@ pub fn render(path: &Path) -> Result<String, ReportError> {
 fn cache(path: &Path, page: &str) -> String {
     LAST_PAGE.with(|slot| {
         let mut slot = slot.borrow_mut();
-        if let Some((cached, page)) = slot.as_ref() {
-            if cached == path {
-                return page.clone();
-            }
+        let hit = slot
+            .as_ref()
+            .filter(|(cached_path, cached_page)| cached_path == path && cached_page == page)
+            .map(|(_, cached_page)| cached_page.clone());
+        if let Some(page) = hit {
+            return page;
         }
         let page = page.to_string();
         *slot = Some((path.to_path_buf(), page.clone()));
@@ -138,6 +140,20 @@ mod tests {
     fn formats_a_total_line() {
         let report = format(&parse(INPUT));
         assert!(report.ends_with("total\t2000\n"));
+    }
+
+    #[test]
+    fn revalidates_a_changed_page() {
+        let directory = std::env::temp_dir().join("fixture-report-cache");
+        fs::create_dir_all(&directory).unwrap();
+        let input = directory.join("input.tsv");
+        fs::write(&input, "hosting\t1200\n").unwrap();
+        let first = render(&input).unwrap();
+        fs::write(&input, "support\t800\n").unwrap();
+        let second = render(&input).unwrap();
+        assert_ne!(first, second);
+        assert!(second.contains("support"));
+        fs::remove_dir_all(directory).unwrap();
     }
 
     #[test]
