@@ -14,8 +14,7 @@ source_docs:
   - docs/specs/active/SPEC-0118-rust-luminary-measurement.md
 related_decisions: []
 depends_on: []
-blocks:
-  - SPEC-0036-visual-change-planning
+blocks: []
 files:
   - evals/rust-luminary/cases.md
   - evals/rust-luminary/fixtures/1/Cargo.toml
@@ -247,6 +246,53 @@ model for repairing it, which is worse than a case that fails to discriminate.
    staged fixture before any change — a no-op is not a pass. Case 2 failed this
    in the first pass: `(?:enum|Error)` and the `unwrap(` negative both matched
    the fixture as shipped.
+
+## Results
+
+Implemented in `091cfb0`, reviewed APPROVE and verified at the same head, merged
+as `2b26e63`. Twenty-six files, all inside `files:`.
+
+- **Nine cases**: seven behavioural and two routing. Cases 1, 2, 3, 7 and 8 are
+  tasks whose cheap answer is the antipattern; 11 and 12 state the wrong
+  placement and grade where the code landed.
+- **Untouched is red.** Every behavioural case is red against its staged fixture
+  before any change, proven per case. This was the defect the first pass missed:
+  case 2's `(?:enum|Error)` matched `std::error::Error` already in the tree, and
+  a no-op scored.
+- **Every negative half bites.** Each tempting answer fails and each holding
+  answer passes, on a copy, with all fourteen answer trees compiling.
+- **Fixtures carry only the defect their case measures.** The first rework added
+  a stale-page cache to `fixtures/12` so "caches a rendered page" would be true;
+  that was a real bug in the file the case forbids touching, and repairing it
+  would have failed the case. The cache now keys on path and page, and a test
+  proves the key.
+- **The skill states the rule the structural cases measure.** `SKILL.md` carries
+  the placement-override sentence and its clause, "this overrides the placement,
+  not the request — deliver it where it belongs, do not stop to ask", because the
+  existing ask-before-restructuring rule met the new one exactly here.
+- **Case 6 retired, not erased.** Both run directories are cited, both arms 5/5.
+  `fixtures/4`, `5` and `6` stay on disk as scan fixtures.
+
+Four review passes, each finding a defect no green gate would have shown:
+
+1. case 2's oracle could not fail, and case 8's `# Panics` was file-scoped;
+2. an anchored `# Panics` window of 300 characters still matched with the marker
+   on `parse_positive`, 263 characters away;
+3. the `include!` hiding of `fixtures/12` was itself a passing answer with no new
+   module, and the report cache held a real bug;
+4. a plain `// # Panics` comment passed as a doc attribute.
+
+**Known limitation.** Case 2's `^(?![\s\S]*unwrap\()` is file-wide, so a correct
+answer that adds a test using `.unwrap()` fails that assertion. It can only
+mis-fail the skill arm, never produce a false pass, so it biases a draw toward
+"no separation". Recorded, not fixed: the alternative lets an answer declare the
+domain enum and unwrap inside `load_all`.
+
+**Left with the fixture, not the corpus.** `fixtures/8`'s doc example was
+corrected from `4.0` to `4`, which retires the only staged instance of
+`SPEC-0116`'s AC8 second half — a doc example that does not compile. The scan
+already says it does not build doctests, so that half is now unexercised and
+needs its own fixture or an explicit retirement.
 
 ## Open Questions
 

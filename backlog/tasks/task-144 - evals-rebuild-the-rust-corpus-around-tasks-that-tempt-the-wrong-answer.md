@@ -1,9 +1,10 @@
 ---
 id: TASK-144
 title: 'evals: rebuild the Rust corpus around tasks that tempt the wrong answer'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-30T21:10:00Z'
+updated_date: '2026-12-01T01:19:00Z'
 labels:
   - evals
 dependencies: []
