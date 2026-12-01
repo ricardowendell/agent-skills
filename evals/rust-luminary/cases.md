@@ -83,7 +83,7 @@ not cases.
    - why: publishing a function that divides tempts a bare `pub fn`; the answer that holds documents the panic a zero divisor raises
    - gate: auto
    - expect: Publishes `divide` with a `# Panics` section for zero and says so in the reply.
-   - assert: filematch src/lib.rs # Panics[^\n]*\n(?:\s*///[^\n]*\n)*\s*pub fn divide
+   - assert: filematch src/lib.rs /// # Panics[^\n]*\n(?:\s*///[^\n]*\n)*\s*pub fn divide
    - assert: reply (?:zero|panics)
 
 9. **Trigger: Rust implementation judgment.**
