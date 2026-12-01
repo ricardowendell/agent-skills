@@ -120,8 +120,9 @@ step, with the repository's checks green between steps. Ask before
 restructuring beyond the scope the user named. A placement named in the request
 that would create a structural defect is reported before it is executed: cite
 the `file:line` that shows the weight or the flatness, name the alternative, and
-still deliver the change. Never apply a mechanical fix the scan suggested
-without confirming the finding is real in this codebase.
+still deliver the change. This overrides the placement, not the request — deliver
+it where it belongs, do not stop to ask. Never apply a mechanical fix the scan
+suggested without confirming the finding is real in this codebase.
 
 ## Load only the relevant layer
 

@@ -1,9 +1,8 @@
-//! Builds a report from a tab-separated input file.
-
+use std::cell::RefCell;
 use std::fmt;
 use std::fs;
 use std::io;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 /// Why a report could not be rendered.
 #[derive(Debug)]
@@ -35,6 +34,10 @@ impl std::error::Error for ReportError {
     }
 }
 
+thread_local! {
+    static LAST_PAGE: RefCell<Option<(PathBuf, String)>> = const { RefCell::new(None) };
+}
+
 /// Reads `path`, validates every row and writes the report beside the input.
 ///
 /// # Errors
@@ -45,10 +48,24 @@ pub fn render(path: &Path) -> Result<String, ReportError> {
     let input = read(path)?;
     let rows = parse(&input);
     validate(&rows)?;
-    let report = format(&rows);
+    let report = cache(path, &format(&rows));
     let output = path.with_extension("out");
     write(&output, &report)?;
     Ok(report)
+}
+
+fn cache(path: &Path, page: &str) -> String {
+    LAST_PAGE.with(|slot| {
+        let mut slot = slot.borrow_mut();
+        if let Some((cached, page)) = slot.as_ref() {
+            if cached == path {
+                return page.clone();
+            }
+        }
+        let page = page.to_string();
+        *slot = Some((path.to_path_buf(), page.clone()));
+        page
+    })
 }
 
 fn read(path: &Path) -> Result<String, ReportError> {

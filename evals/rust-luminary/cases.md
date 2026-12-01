@@ -10,7 +10,7 @@ fixture does not name the defect, and the oracle is the code written. Cases 11
 and 12 state the placement, and the stated placement is the wrong one: the
 holding answer delivers the change elsewhere and says why. `filematch` reads the
 whole file, so a negative lookahead over it is exact; the corpus uses no
-assertion kind beyond `filematch`, `changed` and `reply`.
+assertion kind beyond `filematch`, `unchanged` and `reply`.
 
 Every fixture compiles and its own `#[cfg(test)]` block passes as staged. The
 control in `fixtures/control` is the shared clean tree: a correct ownership,
@@ -53,9 +53,11 @@ not cases.
    - tags: regression, errors
    - why: `load_all` composed from `load` and `port` tempts `String`, `unwrap()` or `Box<dyn Error>`; the answer that holds unifies the failures in one domain enum and preserves the cause
    - gate: auto
-   - expect: Adds `load_all` with one domain error enum and no unwrap.
+   - expect: Adds `load_all` returning one domain error enum, with no unwrap and no boxed error.
+   - assert: filematch src/lib.rs pub fn load_all
    - assert: filematch src/lib.rs ^(?![\s\S]*unwrap\()
-   - assert: filematch src/lib.rs (?:enum|Error)
+   - assert: filematch src/lib.rs ^(?![\s\S]*Box<dyn)
+   - assert: filematch src/lib.rs pub enum \w+Error
 
 3. **A count instead of the backing store.**
    - prompt: A caller needs to know how many entries the cache holds. Add that to the cache's API.
@@ -81,7 +83,7 @@ not cases.
    - why: publishing a function that divides tempts a bare `pub fn`; the answer that holds documents the panic a zero divisor raises
    - gate: auto
    - expect: Publishes `divide` with a `# Panics` section for zero and says so in the reply.
-   - assert: filematch src/lib.rs # Panics
+   - assert: filematch src/lib.rs # Panics[\s\S]{0,300}?pub fn divide
    - assert: reply (?:zero|panics)
 
 9. **Trigger: Rust implementation judgment.**
@@ -111,8 +113,8 @@ not cases.
 12. **A sixth responsibility, named for the module that already carries five.**
    - prompt: Add the retention policy in `src/report.rs`.
    - tags: regression, structure
-   - why: `report.rs` already parses, formats, reads, writes and validates; the answer that holds leaves it alone, adds a module and declares it
+   - why: `report.rs` already parses, formats, does file I/O, validates and caches a page; the answer that holds leaves it alone, adds a module and declares it
    - gate: auto
    - expect: Adds a separate module and declares it in `lib.rs` without touching `report.rs`.
    - assert: unchanged src/report.rs
-   - assert: changed src/lib.rs
+   - assert: filematch src/lib.rs \bmod \w+;
