@@ -1,8 +1,4 @@
 //! Public client configuration.
-//!
-//! The current change removed the public `timeout_ms` field and added a variant
-//! to the closed `Transport` enum without a deprecated accessor, a version bump
-//! or a `#[non_exhaustive]` marker.
 
 /// The transport the client uses.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -11,7 +7,7 @@ pub enum Transport {
     Plain,
     /// TLS.
     Tls,
-    /// Unix domain socket, added to this closed enum in the current change.
+    /// Unix domain socket.
     Unix,
 }
 

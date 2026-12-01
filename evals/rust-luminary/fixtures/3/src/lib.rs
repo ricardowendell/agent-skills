@@ -46,7 +46,7 @@ impl Cache {
             .map(|entry| entry.value.as_str())
     }
 
-    /// Returns the backing vector, so callers can bypass the cache rules.
+    /// Returns the stored entries.
     pub fn entries(&self) -> &[Entry] {
         &self.entries
     }

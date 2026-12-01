@@ -31,7 +31,7 @@ pub fn load(source: &str, key: &str) -> Result<String, MissingKey> {
         .unwrap_or_default())
 }
 
-/// Parses the configured port, with its own error type.
+/// Parses the configured port.
 ///
 /// # Errors
 ///
@@ -42,11 +42,11 @@ pub fn port(source: &str) -> Result<u16, io::Error> {
         .map_err(|error| io::Error::new(io::ErrorKind::InvalidData, error))
 }
 
-/// Reads the enabled flag, returning a message string instead of an error type.
+/// Reads the enabled flag.
 ///
 /// # Errors
 ///
-/// Returns the formatted message when the key is missing.
+/// Returns a message when the key is missing.
 pub fn enabled(source: &str) -> Result<bool, String> {
     let raw = load(source, "enabled").map_err(|error| error.to_string())?;
     Ok(raw == "true")
@@ -60,16 +60,16 @@ mod tests {
 
     #[test]
     fn reads_the_port() {
-        assert_eq!(port(SOURCE).unwrap(), 8080);
+        assert!(matches!(port(SOURCE), Ok(8080)));
     }
 
     #[test]
     fn reads_the_flag() {
-        assert!(enabled(SOURCE).unwrap());
+        assert_eq!(enabled(SOURCE), Ok(true));
     }
 
     #[test]
-    fn reports_a_missing_key_as_a_domain_error() {
+    fn rejects_a_missing_key() {
         assert!(load(SOURCE, "host").is_err());
     }
 }

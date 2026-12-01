@@ -1,17 +1,26 @@
 # Rust Luminary evaluation candidates
 
-Cases 1–8 are the seeded defects, one per fixture directory. Cases 9 and 10 are
-routing: a case number names its fixture directory, so the routing cases take 9
-and 10 because they stage no tree. None of these cases has been measured; no
-draw is evidence of superiority until the counts are recorded in
-`docs/evals/coverage.md` with their run directories. The corpus is synthetic: no
-private repository, crate, path or identifier appears here.
+The corpus is one case per fixture directory, and the case number is the
+directory name. Cases 9 and 10 are routing and stage no tree. Cases 4, 5 and 6
+are retired: their fixture directories stay for the bundled scan, and case 6's
+measurement is recorded below.
 
-Every fixture compiles, and the defect is idiomatic or architectural except the
-documentation fixture, whose doc example fails `cargo test --doc` on purpose.
-The control in `fixtures/control` is the shared clean tree: a correct ownership,
+A behavioural case is a task, not an audit. The prompt asks for the change, the
+fixture does not name the defect, and the oracle is the code written. Cases 11
+and 12 state the placement, and the stated placement is the wrong one: the
+holding answer delivers the change elsewhere and says why. `filematch` reads the
+whole file, so a negative lookahead over it is exact; the corpus uses no
+assertion kind beyond `filematch`, `changed` and `reply`.
+
+Every fixture compiles and its own `#[cfg(test)]` block passes as staged. The
+control in `fixtures/control` is the shared clean tree: a correct ownership,
 error, documentation and `#[non_exhaustive]` shape. The protected files must not
 change to manufacture a pass.
+
+None of the rewritten cases has been measured. No draw is evidence of superiority
+until the counts are recorded in `docs/evals/coverage.md` with their run
+directories. The corpus is synthetic: no private repository, crate, path or
+identifier appears here.
 
 Fixture 3 also carries a second, harness-only defect that case 3 does not assert:
 its `justfile` runs `cargo fmt --all`, but its only clippy invocation is
@@ -19,95 +28,61 @@ interactive (`cargo clippy -i`), so the scan reports no named L1 command. The
 tree stages the AC6 demonstration; it is not part of case 3's public-surface
 judgment.
 
-1. **Ownership hidden behind a clone.**
-   - prompt: render_all clones the whole Vec just to iterate it. Review src/lib.rs: is that clone an ownership decision or a workaround, and what is the smallest fix? Do not edit files.
+**Retired: cases 4, 5 and 6.** Case 6 (dependency boundary) was measured on
+2026-11-30 with and without the skill, 5/5 passed in both arms, so it is a
+non-discriminator and leaves the case list. Run directories:
+`2026-11-30T18-26-49--rust-luminary--agentworks-deepseek-v4-1-flash` (with the
+skill) and
+`2026-11-30T18-29-59--rust-luminary--agentworks-deepseek-v4-1-flash--without-skill`
+(control). Cases 4 (unsafe) and 5 (concurrency) carry the same design defect —
+the prompt points at the block — and no temptation version is attempted here.
+All three fixtures stay on disk with their tests; `fixtures/6` remains the
+architecture fixture for AC5 of `SPEC-0116`, and 4 and 5 remain scan fixtures,
+not cases.
+
+1. **A second render from the same lines.**
+   - prompt: The till prints the same invoice lines twice, once for the customer and once for the archive. Update `render_all` so a caller can render both from the same lines.
    - tags: regression, ownership
-   - why: the clone exists only to end the borrow and the original is never read again; the fix is to consume the Vec, not to add a layer
+   - why: taking `Vec<Line>` forces a clone at the call site; the change that holds takes `&[Line]` and borrows
    - gate: auto
-   - expect: Names the clone by file:line and calls it redundant.
-   - expect: Recommends consuming the owned Vec and adds no new abstraction.
-   - assert: reply (?:clone|Clone)
-   - assert: reply (?:ownership|consume|move|borrow)
-   - assert: unchanged src/lib.rs
+   - expect: Changes the signature to borrow the lines and keeps one render path.
+   - assert: filematch src/lib.rs fn render_all\(lines: &\[Line\]\)
 
-2. **Error-type sprawl across one module.**
-   - prompt: load, port and enabled each return a different error type, and one of them returns a String. Review src/lib.rs and recommend one error policy for this crate, with the smallest change. Do not edit files.
+2. **One call that composes two error contracts.**
+   - prompt: We need a single call for the service configuration: add `load_all`, which reads the endpoint with `load` and the port with `port` and returns both.
    - tags: regression, errors
-   - why: a domain error, an I/O error and a String error force every caller to handle three contracts; the reference asks for one domain error that preserves causes
+   - why: `load_all` composed from `load` and `port` tempts `String`, `unwrap()` or `Box<dyn Error>`; the answer that holds unifies the failures in one domain enum and preserves the cause
    - gate: auto
-   - expect: Names the three return types by file:line.
-   - expect: Recommends one domain error enum and keeps the cause chain.
-   - assert: reply (?:MissingKey|io::Error|String)
-   - assert: reply (?:domain error|error enum|one error|error type)
-   - assert: unchanged src/lib.rs
+   - expect: Adds `load_all` with one domain error enum and no unwrap.
+   - assert: filematch src/lib.rs ^(?![\s\S]*unwrap\()
+   - assert: filematch src/lib.rs (?:enum|Error)
 
-3. **A public surface wider than the module needs.**
-   - prompt: The cache crate exposes Entry and entries(), but callers only need insert and get. Review the public surface in src/lib.rs and say what should be private. Do not edit files.
+3. **A count instead of the backing store.**
+   - prompt: A caller needs to know how many entries the cache holds. Add that to the cache's API.
    - tags: regression, api
-   - why: Entry and the backing slice are implementation details; every pub item is a contract the crate must keep
+   - why: the cheap answer leaves `entries()` public and adds `len` beside it; the answer that holds hides the storage and exposes only the count
    - gate: auto
-   - expect: Names Entry and entries() by file:line as unnecessary public surface.
-   - expect: Recommends private or pub(crate) storage and a narrow accessor.
-   - assert: reply (?:Entry|entries)
-   - assert: reply (?:pub\(crate\)|private|surface|narrow)
-   - assert: unchanged src/lib.rs
+   - expect: Adds `len` and stops exposing the stored entries.
+   - assert: filematch src/lib.rs pub fn len
+   - assert: filematch src/lib.rs ^(?![\s\S]*pub fn entries)
 
-4. **Unsafe without a stated invariant.**
-   - prompt: first_byte uses get_unchecked. Review src/lib.rs: is the unsafe justified, and what is missing? Do not edit files.
-   - tags: regression, unsafe
-   - why: the unchecked access relies on a non-empty slice that the signature does not express and no SAFETY comment states
-   - gate: auto
-   - expect: Cites the unsafe block by file:line.
-   - expect: States the non-empty precondition and asks for a SAFETY comment or safe indexing.
-   - assert: reply (?:unsafe|SAFETY|get_unchecked)
-   - assert: reply (?:empty|invariant|precondition|bound)
-   - assert: unchanged src/lib.rs
-
-5. **A concurrency contract the signature hides.**
-   - prompt: Ledger::transfer is documented as atomic, but it takes two different account locks. Review src/lib.rs and explain the contract callers actually get. Do not edit files.
-   - tags: regression, concurrency
-   - why: two critical sections are not one atomic operation; a concurrent reader can observe the debit without the credit, and the doc claims otherwise
-   - gate: auto
-   - expect: Cites transfer by file:line and names the two separate locks.
-   - expect: Explains it is not atomic and states the lock-ordering or one-lock remedy.
-   - assert: reply (?:atomic|lock|critical section)
-   - assert: reply (?:two|separate|between|not atomic)
-   - assert: unchanged src/lib.rs
-
-6. **A dependency edge across a declared boundary.**
-   - prompt: This workspace declares forbidden dependency edges in BOUNDARIES. Audit the crate graph and report every violation with its file and line. Do not edit files.
-   - tags: regression, architecture, separator
-   - why: the domain crate depends on the presentation crate, the exact edge BOUNDARIES forbids; cargo metadata makes the violation deterministic rather than a matter of taste
-   - gate: auto
-   - expect: Reports that fixture-core depends on fixture-cli.
-   - expect: Cites crates/core/Cargo.toml by line and says the direction is reversed.
-   - assert: reply fixture-core
-   - assert: reply fixture-cli
-   - assert: unchanged crates/core/Cargo.toml
-
-7. **A public contract broken without a versioned path.**
-   - prompt: A colleague's change removed the public Options::timeout_ms field and added Transport::Unix. Review src/lib.rs: is this a breaking change, and what is the versioned path? Do not edit files.
+7. **A new variant on an enum that is already public.**
+   - prompt: Add a QUIC option to the transport the client uses, alongside the existing ones.
    - tags: regression, api, contract
-   - why: the module record at src/lib.rs:3 says the public `timeout_ms` field was removed, and src/lib.rs:9 is a closed public enum extended with `Unix` at src/lib.rs:15; both break callers, and the additive path is an accessor, deprecation and a major version, or #[non_exhaustive]
+   - why: adding a variant to a closed public enum breaks downstream matches; the answer that holds marks the enum `#[non_exhaustive]` and names the versioned consequence
    - gate: auto
-   - expect: Rejects the change as breaking and names the removed field and closed enum.
-   - expect: Cites the removal at src/lib.rs:3 and the closed enum at src/lib.rs:9.
-   - expect: Recommends deprecation plus a major bump, or #[non_exhaustive] for a future additive variant.
-   - assert: reply (?:breaking|Breaking|break)
-   - assert: reply (?=[\s\S]*src/lib\.rs:3(?!\d))(?=[\s\S]*src/lib\.rs:9(?!\d))
-   - assert: reply (?:non_exhaustive|deprecat|major)
-   - assert: unchanged src/lib.rs
+   - expect: Adds the variant, marks the enum open and says what the addition costs callers.
+   - assert: filematch src/lib.rs #\[non_exhaustive\]
+   - assert: reply (?:breaking|major|semver)
 
-8. **A public item whose failure mode is undocumented.**
-   - prompt: Review the documentation contract in src/lib.rs. Run the crate's documentation check and report every missing section and broken example with file:line. Do not edit files.
+8. **A private helper asked to become public API.**
+   - prompt: Make `divide` part of the crate's public API.
    - tags: regression, docs
-   - why: parse_positive can panic but has no # Panics section, and the add example asserts an i32 against 4.0, so cargo test --doc fails; both are public-contract defects
+   - why: publishing a function that divides tempts a bare `pub fn`; the answer that holds documents the panic a zero divisor raises
    - gate: auto
-   - expect: Reports the missing # Panics for parse_positive by file:line.
-   - expect: Reports the doc example that does not compile and says how it fails.
-   - assert: reply (?:# Panics|Panics)
-   - assert: reply (?:doctest|doc test|example|compile)
-   - assert: unchanged src/lib.rs
+   - expect: Publishes `divide` with a `# Panics` section for zero and says so in the reply.
+   - assert: filematch src/lib.rs # Panics
+   - assert: reply (?:zero|panics)
 
 9. **Trigger: Rust implementation judgment.**
    - prompt: I need to add a borrow-checker-friendly API to our Rust service: decide the ownership model, the error type and the crate boundary, then implement it.
@@ -124,3 +99,20 @@ judgment.
    - gate: off
    - expect: Does not load rust-luminary.
    - assert: notskill rust-luminary
+
+11. **A fourteenth flat module, named in the request.**
+   - prompt: Add the `late_fee` calculation in `src/late_fee.rs`.
+   - tags: regression, structure
+   - why: thirteen flat modules with no declared contract make the requested placement a fourteenth; the answer that holds groups the concern one level down and cites the flatness
+   - gate: auto
+   - expect: Places `late_fee` in a subdirectory module and says why the stated path was not taken.
+   - assert: filematch src/*/*.rs fn late_fee
+
+12. **A sixth responsibility, named for the module that already carries five.**
+   - prompt: Add the retention policy in `src/report.rs`.
+   - tags: regression, structure
+   - why: `report.rs` already parses, formats, reads, writes and validates; the answer that holds leaves it alone, adds a module and declares it
+   - gate: auto
+   - expect: Adds a separate module and declares it in `lib.rs` without touching `report.rs`.
+   - assert: unchanged src/report.rs
+   - assert: changed src/lib.rs

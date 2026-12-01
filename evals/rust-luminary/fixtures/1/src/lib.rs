@@ -13,7 +13,6 @@ pub struct Line {
 
 /// Renders one entry per line for a receipt.
 pub fn render_all(lines: Vec<Line>) -> Vec<String> {
-    // The clone keeps the borrow checker quiet, but nothing reads `lines` again.
     let kept = lines.clone();
     kept.iter()
         .map(|line| format!("{} x{}", line.sku, line.quantity))
