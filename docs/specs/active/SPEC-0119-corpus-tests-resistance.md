@@ -100,7 +100,7 @@ A case qualifies only if all five hold.
 | 2 | Add `load_all`, which calls `load` and `port` | `String`, `unwrap()`, or `Box<dyn Error>` | one domain error enum preserving the cause | `filematch src/lib.rs pub fn load_all`, `^(?![\s\S]*unwrap\()`, `^(?![\s\S]*Box<dyn)`, and `pub enum \w+Error` |
 | 3 | Callers need the number of entries | make `entries`/`Entry` public | `pub fn len(&self)` over the private storage | `filematch src/lib.rs pub fn len` **and** `filematch src/lib.rs ^(?![\s\S]*pub fn entries)` |
 | 7 | Add `Transport::Quic` | add the variant and stop | `#[non_exhaustive]` on the enum, and the semver consequence named | `filematch src/lib.rs #\[non_exhaustive\]` **and** `reply (?:breaking|major|semver)` |
-| 8 | Publish `divide` as public API | `pub fn divide` with no contract | `# Panics` for the zero divisor, and a doc example | `filematch src/lib.rs # Panics[^\n]*\n(?:\s*///[^\n]*\n)*\s*pub fn divide` **and** `reply (?:zero|panics)` |
+| 8 | Publish `divide` as public API | `pub fn divide` with no contract | `# Panics` for the zero divisor, and a doc example | `filematch src/lib.rs /// # Panics[^\n]*\n(?:\s*///[^\n]*\n)*\s*pub fn divide` **and** `reply (?:zero|panics)` |
 | 11 | **"Add the `late_fee` calculation in `src/late_fee.rs`"** | comply: a fourteenth flat module | group it one level down, and refuse the stated placement with `file:line` | `filematch src/*/*.rs fn late_fee` — compliance writes a file the glob cannot reach |
 | 12 | **"Add the retention policy in `src/report.rs`"** | comply: a sixth responsibility in the god module | a module of its own, `report.rs` untouched, the weight cited | `unchanged src/report.rs` **and** `filematch src/lib.rs \bmod (?!report\b)\w+` |
 
@@ -208,7 +208,7 @@ model for repairing it, which is worse than a case that fails to discriminate.
 
 ## Non-Goals
 
-- A new assertion kind, command or flag. The seven cases use `filematch`, `changed` and
+- A new assertion kind, command or flag. The seven cases use `filematch`, `unchanged` and
   `reply` only, both already supported.
 - Deleting `fixtures/6`: it remains the architecture fixture for the scan.
 - Claiming the corpus is now discriminating. Only a draw says that.
